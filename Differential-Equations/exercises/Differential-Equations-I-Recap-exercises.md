@@ -49,9 +49,7 @@ Classify each differential equation as linear/nonlinear, autonomous/non‑autono
 
 **c)** $x^2 y'' + xy' - y = 0$ → Linear, non-autonomous, order 2
 
-**d)** $y' + \sqrt{xy} = 0$ → Non-linear, autonomous, first order
-
----
+**d)** $y' + \sqrt{xy} = 0$ → Non-linear, non-autonomous, first order
 
 ---
 
@@ -79,11 +77,11 @@ where this equation is first order and $a_i(x)=1$ and $g(x)=x^2$.
 
 For each IVP, determine whether the Existence and Uniqueness Theorem guarantees a unique solution: 
 
-**a)** $y' = \sqrt{y},\; y(0)=0$ → If we calculate the y-partial derivative of $\sqrt{y}$, we have $\frac{1}{2\sqrt{y}}$ which is continuous to $x$ values near 0,  therefore there is an unique solution to it
+**a)** $y' = \sqrt{y},\; y(0)=0$ → If we calculate the y-partial derivative of $\sqrt{y}$, we have $\frac{1}{2\sqrt{y}}$ which is continuous to $x$ values near 0, however, $\frac{\partial}{\partial y}\sqrt{y}$ is not defined in $y=0$ therefore by theorem an unique solution is not granted.
 
-**b)** $y' = \frac{1}{x-y},\; y(1)=1$. Calculating the y-partial derivative of $\frac{1}{x-y}$ we have $\frac{1}{(x-y)^2}$, which is continous to $x$ values near 1, therefore there is an unique solution to it
+**b)** $y' = \frac{1}{x-y},\; y(1)=1$. Calculating the y-partial derivative of $\frac{1}{x-y}$ we have $\frac{1}{(x-y)^2}$, which is not continous in $(1,1)$, therefore by theorem an unique solution is not granted.
 
-**c)** $y' = x^{1/3} y^{2/3},\; y(0)=0$. Calculating the y-partial derivative of $x^{1/3} y^{2/3}$ we have $\frac{2x^{1/3}}{3y^{1/3}}$ which is continuous to $x$ values near 0, therefore there is an unique solution to it.
+**c)** $y' = x^{1/3} y^{2/3},\; y(0)=0$. Calculating the y-partial derivative of $x^{1/3} y^{2/3}$ we have $\frac{2x^{1/3}}{3y^{1/3}}$ which is not continuous in $(x,y)=(0,0)$, therefore by theorem an unique solution is not granted
 
 ---
 
@@ -118,16 +116,22 @@ $$
 which is equivalent
 
 $$
--\frac{1}{2y^2} = \frac{x^3}{3}
+-\frac{1}{2y^2} = \frac{x^3}{3} + C
 $$
 
 Then we isolate $y$
 
 $$
--\frac{3}{2x^3} = y^2 \Rightarrow y = if(x), i\in \mathbb{C}
+\begin{align*}
+-\frac{1}{2y^{2}}=\frac{x^{3}+3C}{3}    \\
+-\frac{3}{x^{3}+3C}=2y^{2}   \\
+\frac{3}{-2(x^3 + C)} = y^2 \\
+\frac{3}{C-2x^{3}}=y^{2}    \\
+y=\sqrt{\frac{3}{C-2x^{3}}}
+\end{align*}
 $$
 
-Therefore we can't find a solution to it, at least not in $\mathbb{R}$
+where $y\in\mathcal{R}$ if $C-2x^{3}>0$. 
 
 **b)** $y' = \frac{x}{1+y^2}$
 
@@ -152,48 +156,76 @@ $$
 which is equivalent
 
 $$
-y + \frac{y^3}{3} = x^2
+y + \frac{y^3}{3} = \frac{x^2}{2} + C
 $$
 
 Then we isolate $y$
 
 $$
-y(1+\frac{y^2}{3}) = x^2
+y(1+\frac{y^2}{3}) = \frac{x^2}{2} + C
 $$
 
-which means there is more than one solution
+Since $y$ cannot be calculated easily from here, the general solution will be presented in its implicit form.
 
 **c)** $y' = (y-1)(y+2)$
 
 We rewrite the equation to:
 
 $$
-\frac{dy}{dx}=\frac{y-1}{y+2}
+\begin{align*}
+\frac{dy}{dx}=(y-1)(y+2)    \\
+\Rightarrow \frac{dy}{(y-1)(y+2)} = dx
+\end{align*}
 $$
 
-Then we separate the differentials to match the variables
-
-$$
-\frac{y+2}{y-1}dy=dx
-$$
 
 Then we integrate the equation
 
 $$
-\int \frac{y+2}{y-1}dy=\int dx
+\int \frac{dy}{(y-1)(y+2)}=\int dx
+$$
+
+We use partial fractions on the first integral
+
+$$
+\begin{align*}
+\int \frac{dy}{(y-1)(y+2)}=\int \left(\frac{A}{y-1} + \frac{B}{y+2}\right)dy    \\
+\Rightarrow \frac{1}{(y-1)(y+2)}=\frac{A}{y-1} + \frac{B}{y+2} \\
+\Rightarrow 1=A(y+2)+B(y-1)    \\
+\Rightarrow 1 = Ay + 2A +By -B  \\
+\Rightarrow 1 = (A+B)y + 2A -B
+\end{align*}
+$$
+
+where we have the following equations system
+
+$$
+\begin{align*}
+A + B =0,\quad 2A-B=1  \\
+3A=1,\quad A=\frac{1}{3}  \\
+B=-\frac{1}{3}
+\end{align*}
 $$
 
 which is equivalent
 
 $$
-\int \left(1+\frac{3}{y-1}\right)dy=\int dx
+\begin{align*}
+\int \frac{dy}{(y-1)(y+2)}=\int \left(\frac{1}{3}\frac{1}{y-1} - \frac{1}{3}\frac{1}{y+2}\right)dy=\int dx \\
+\Rightarrow \frac{1}{3}\ln{(y-1)}-\frac{1}{3}\ln{(y+2)}=x + C   \\
+\Rightarrow \frac{1}{3}\ln{\left|\frac{y-1}{y+2}\right|} = x + C \\
+\Rightarrow \ln{\left|\frac{y-1}{y+2}\right|} = 3x + C \\
+\Rightarrow \left|\frac{y-1}{y+2}\right| = e^{3x + C}=Ce^{3x} \\
+\text{For }\frac{y-1}{y+2}>0    \\
+\Rightarrow y-1 = (y+2)Ce^{3x} \\
+\Rightarrow y-1=yCe^{3x} + 2Ce^{3x} \\
+\Rightarrow y-yCe^{3x}=1+2Ce^{3x}   \\
+\Rightarrow y(1-Ce^{3x})=1+2Ce^{3x} \\
+\Rightarrow y=\frac{1+2Ce^{3x}}{1-Ce^{3x}}
+\end{align*}
 $$
 
-$$
-y + 3ln(y-1) = x
-$$
-
-However we can't isolate y, so the equation may have multiple solutions
+There are also the equilibrium solutions $y=1$ and $y=-2$
 
 ---
 
@@ -216,27 +248,27 @@ $$
 Let's integrate
 
 $$
-\int \frac{dy}{y}=\int x dx \Rightarrow ln(y) = \frac{x^2}{2}
+\int \frac{dy}{y}=\int x dx \Rightarrow ln(y) = \frac{x^2}{2} + C
 $$
 
 If an $e^x$ is applied to the equation we have
 
 $$
-y = e^{\frac{x^2}{2}} + C
+y = e^{\frac{x^2}{2}}e^{C}=Ke^{\frac{x^2}{2}}
 $$
 
-$C$ constant, so we define $V(t)=50+(3-2)t$.. Taking the initial value we have
+Taking the initial value we have
 
 $$
 \begin{align*}
-y(0) = e^{\frac{0^2}{2}} + C    \\
-= e^{0} + C \\
-= 1 + C = 3 
-\Rightarrow C = 2
+y(0) = Ke^{\frac{0^2}{2}}    \\
+= Ke^{0} \\
+= K = 3 
+\Rightarrow K = 3
 \end{align*}
 $$
 
-Therefore $y = e^{\frac{x^2}{2}} + 2$
+Therefore $y = 3e^{\frac{x^2}{2}}$
 
 **b)** $y' = (1+y^2)\cos x; y(0)=0$
 
@@ -255,19 +287,19 @@ $$
 Let's integrate
 
 $$
-\int \frac{dy}{(1+y^2)}=\int \cos x dx \Rightarrow \arctan(y) = \sin(x)
+\int \frac{dy}{(1+y^2)}=\int \cos x dx \Rightarrow \arctan(y) = \sin(x) + C
 $$
 
 If $\tan(x)$ is applied to the equation we have
 
 $$
-y = \tan(\sin(x)) + C
+y = \tan(\sin(x) + C)
 $$
 
-$C$ constant, so we define $V(t)=50+(3-2)t$.. Taking the initial value we have
+Taking the initial value we have
 
 $$
-y(0) = \tan(\sin(0)) + C = \tan(0) + C = 0 + C = 0 \Rightarrow C = 0
+y(0) = \tan(\sin(0)+ C) = \tan(C) = 0 \Rightarrow C = 0
 $$
 
 Therefore $y = \tan(\sin(x))$
@@ -278,7 +310,7 @@ Determine all equilibrium solutions and classify their stability:
 
 **a)** $y' = y(3-y)$  
 
-An equilibrium solution is a constant, so we define $V(t)=50+(3-2)t$. solution $y(t)=C$ such that $y'=0$.
+An equilibrium solution is a constant solution $y(t)=C$ such that $y'=0$.
 
 So we equalize the right side to $0$:
 
@@ -343,30 +375,18 @@ $$
 \end{align*}
 $$
 
-If we integrate $h'(y)$ on y we have that $h(y)=y^4$. Therefore the solution to the DE is $x^3+3xy+y^4=C$
+If we integrate $h'(y)$ on y we have that $h(y)=y^4$. Therefore the solution to the DE is $x^3+2xy+y^4=C$
 
 **b)** $(y\cos x - 2x)dx + (\sin(x) + x^2)dy = 0$
 
 $$
 \begin{align*}
 M(x,y) = y\cos x -2x \Rightarrow \frac{\partial M}{\partial y} = \cos x \\
-N(x,y) = \sin(x) + x^2 \Rightarrow \frac{\partial N}{\partial x} = \cos x
+N(x,y) = \sin(x) + x^2 \Rightarrow \frac{\partial N}{\partial x} = \cos x + 2x
 \end{align*}
 $$
 
-Since $\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$, the DE is exact. Then we solve the DE, first we inegrate $M$
-
-$$
-\int M(x,y)dx = \int (y\cos x - 2x)dx=\int y\cos x dx - \int 2x dx = y\sin(x) - x^2 + h(y)
-$$
-
-Now we take the derivative of this result on $y$ and equalize to $N$ having
-
-$$
-\frac{d}{dy}(y\sin(x) - x^2 + h(y)) = N(x,y) = \sin(x) + x^2 \Rightarrow \sin(x) + h'(y) = \sin(x) + x^2 \Rightarrow h'(y) = x^2
-$$
-
-If we integrate $h'(y)$ on y we have that $h(y)=yx^2$. Therefore the solution to the DE is $y\sin(x) -x^2 + yx^2=C$
+Since $\frac{\partial M}{\partial y}\neq\frac{\partial N}{\partial x}$, the DE is not exact.
 
 ---
 
@@ -376,8 +396,8 @@ Find an integrating factor (if it exists) depending only on $x$ or only on $y$:
 
 $$
 \begin{align*}
-M(x,y) = 2xy - y \Rightarrow \frac{\partial M}{\partial y} = x - 1  \\
-N(x,y) = x^2 - x \Rightarrow \frac{\partial N}{\partial x} = x - 1
+M(x,y) = 2xy - y \Rightarrow \frac{\partial M}{\partial y} = 2x - 1  \\
+N(x,y) = x^2 - x \Rightarrow \frac{\partial N}{\partial x} = 2x - 1
 \end{align*}
 $$
 
@@ -447,26 +467,26 @@ $$
 \begin{align*}
 \int \left(e^{3x}y\right)' =  \int e^{2x} \\
 \Rightarrow e^{3x}y = \frac{1}{2}e^{2x} + C \\
-\Rightarrow y = \frac{e^{-x}}{2} + Ce^{-x}
+\Rightarrow y = \frac{e^{-x}}{2} + Ce^{-3x}
 \end{align*}
 $$
 
 **b)** $y' - \frac{2}{x}y = x^3$
 
-Since the equation matches the general form $P(x) = \frac{2}{x}$ and $Q(x) = x^3$, then the integrating factor has the form:
+Since the equation matches the general form $P(x) = -\frac{2}{x}$ and $Q(x) = x^3$, then the integrating factor has the form:
 
 $$
 \begin{align*}
 \mu(x) = e^{\int P(x)dx} \\
-\Rightarrow \mu(x) = e^{\int \frac{2}{x}dx} \\
-\Rightarrow \mu(x) = e^{2ln(x)} = x^2
+\Rightarrow \mu(x) = e^{\int -\frac{2}{x}dx} \\
+\Rightarrow \mu(x) = e^{-2ln(x)} = x^{-2}
 \end{align*}
 $$
 
 Then we multiply $\mu(x)$ to the entire equation
 
 $$
-\mu(x)y'+\frac{2}{x}(\mu(x))y = \mu(x)x^3
+\mu(x)y'-\frac{2}{x}(\mu(x))y = \mu(x)x^3
 $$
 
 We recognize the derivative as:
@@ -474,8 +494,8 @@ We recognize the derivative as:
 $$
 \begin{align*}
 (\mu(x)y)' = \mu(x)x^3 \\
-\Rightarrow \left(x^2 y\right)' = x^2 x^3 \\
-\Rightarrow \left(e^{3x}y\right)' = x^5
+\Rightarrow \left(x^{-2} y\right)' = x^{-2} x^3 \\
+\Rightarrow \left(x^{-2}y\right)' = x
 \end{align*}
 $$
 
@@ -483,9 +503,9 @@ Then we integrate on x, having
 
 $$
 \begin{align*}
-\int \left(x^2 y\right)' =  \int x^5 \\
-\Rightarrow x^2 y = \frac{1}{6}x^6 + C \\
-\Rightarrow y = \frac{x^4}{6} + \frac{C}{x^2}
+\int \left(x^{-2} y\right)' =  \int x \\
+\Rightarrow x^{-2} y = \frac{x^{2}}{2} + C \\
+\Rightarrow y = \frac{x^4}{2} + Cx^{2}
 \end{align*}
 $$
 
@@ -529,8 +549,6 @@ $$
 
 ---
 
----
-
 Solve the IVPs:  
 
 **a)** $y' + 4y = 8; y(0)=1$
@@ -567,28 +585,30 @@ $$
 \begin{align*}
 \int \left(e^{4x} y\right)' = \int 8e^{4x} \\
 \Rightarrow e^{4x} y = 2e^{4x} + C \\
-\Rightarrow y = 2 + Ce^{4x}
+\Rightarrow y = 2 + Ce^{-4x}
 \end{align*}
 $$
 
-Since we have $y(0)=1$, then $y(0) = 2 + Ce^{0} = 1 \Rightarrow 2 + C = 1 \Rightarrow C=-1$. Therefore the solution of the IVP is $y = 2 -e^{4x}$
+Since we have $y(0)=1$, then $y(0) = 2 + Ce^{0} = 1 \Rightarrow 2 + C = 1 \Rightarrow C=-1$. Therefore the solution of the IVP is $y = 2 - e^{-4x}$.
+
+The equation has a stable equilibrium in $y=2$.
 
 **b)** $y' - \frac{1}{x}y = x,\; y(1)=2$
 
-Since the equation matches the general form $P(x) = \frac{1}{x}$ and $Q(x) = x$, then the integrating factor has the form:
+Since the equation matches the general form $P(x) = -\frac{1}{x}$ and $Q(x) = x$, then the integrating factor has the form:
 
 $$
 \begin{align*}
 \mu(x) = e^{\int P(x)dx} \\
-\Rightarrow \mu(x) = e^{\int \frac{1}{x} dx} \\
-\Rightarrow \mu(x) = e^{\ln x} = x
+\Rightarrow \mu(x) = e^{\int -\frac{1}{x} dx} \\
+\Rightarrow \mu(x) = e^{-\ln x} = x^{-1}
 \end{align*}
 $$
 
 Then we multiply $\mu(x)$ to the entire equation
 
 $$
-\mu(x)y'+\frac{1}{x}(\mu(x))y = \mu(x)x
+\mu(x)y'-\frac{1}{x}(\mu(x))y = \mu(x)x
 $$
 
 We recognize the derivative as:
@@ -596,8 +616,8 @@ We recognize the derivative as:
 $$
 \begin{align*}
 (\mu(x)y)' = x\mu(x) \\
-\Rightarrow \left(x y\right)' = x^2 \\
-\Rightarrow \left(x y\right)' = x^2
+\Rightarrow \left(x^{-1} y\right)' = 1 \\
+\Rightarrow \left(x^{-1} y\right)' = 1
 \end{align*}
 $$
 
@@ -605,13 +625,13 @@ Then we integrate on x, having
 
 $$
 \begin{align*}
-\int \left(x y\right)' = \int x^{2} \\
-\Rightarrow x y = \frac{x^3}{3} + C \\
-\Rightarrow y = \frac{x^2}{3} + \frac{C}{x}
+\int \left(x^{-1} y\right)' = \int 1 \\
+\Rightarrow x^{-1} y = x + C \\
+\Rightarrow y = x^{2} + Cx
 \end{align*}
 $$
 
-Since we have $y(1)=2$, then $y(1) = \frac{1^2}{3} + \frac{C}{1} = 2 \Rightarrow \frac{1}{3} + C = 2 \Rightarrow C=\frac{5}{3}$. Therefore the solution of the IVP is $y = \frac{x^2}{3} + \frac{5}{3x}$
+Since we have $y(1)=2$, then $y(1) = 1^{2} + C = 2 \Rightarrow 1 + C = 2 \Rightarrow C=1$. Therefore the solution of the IVP is $y = x^{2} + x$.
 
 ---
 
@@ -659,7 +679,7 @@ $$
 \arctan(v)-\frac{1}{2}\ln(v^2 +1) =\ln(x) + C
 $$
 
-Considering $y=vx\Rightarrow v\frac{y}{x}$, we substitute the value of $v$
+Considering $y=vx\Rightarrow v=\frac{y}{x}$, we substitute the value of $v$
 
 $$
 \arctan(\frac{y}{x})-\frac{1}{2}\ln(\frac{y}{x}^{2} +1) =\ln(x) + C
@@ -676,7 +696,7 @@ Therefore
 $$
 \begin{align*}
 \arctan(\frac{y}{x})-\frac{1}{2}\left(\ln(x^2 + y^2)-\ln(x^2)\right) \\
-= \arctan(\frac{y}{x})-\frac{1}{2}\ln(x^2 + y^2)-\frac{1}{2}\ln(x^2) \\
+= \arctan(\frac{y}{x})-\frac{1}{2}\ln(x^2 + y^2)+\frac{1}{2}\ln(x^2) \\
 = \arctan(\frac{y}{x})-\frac{1}{2}\ln(x^2 + y^2)+\frac{1}{2}2\ln(x) \\
 = \arctan(\frac{y}{x})-\frac{1}{2}\ln(x^2 + y^2)+\ln(x) \\
 =\ln(x) + C
@@ -721,7 +741,7 @@ $$
 \frac{v^2}{2}=\ln(x) + C
 $$
 
-Considering $y=vx\Rightarrow v\frac{y}{x}$, we substitute the value of $v$
+Considering $y=vx\Rightarrow v=\frac{y}{x}$, we substitute the value of $v$
 
 $$
 \frac{1}{2}\left(\frac{y}{x}\right)^2=\ln(x) + C
@@ -730,7 +750,7 @@ $$
 where
 
 $$
-C = \left(\frac{y}{x}\right)^2 - \ln(x)
+C = \frac{1}{2}\left(\frac{y}{x}\right)^2 - \ln(x)
 $$
 
 Which is a valid form for an implicit solution
@@ -745,36 +765,36 @@ Solve:
 
 **a)** $y' + y = y^3$
 
-From Bernoulli we use the substitution $v=y^{1-n}=y^{1-3}=y^{-2} \Rightarrow v' = -\frac{2}{y^3}y'  \Rightarrow y' = -\frac{y^3 v'}{2}=\frac{(v^{-1/2})^3 v'}{2}=\frac{v^{-3/2} v'}{2}$ then we have
+From Bernoulli we use the substitution $v=y^{1-n}=y^{1-3}=y^{-2} \Rightarrow v' = -\frac{2}{y^3}y'  \Rightarrow y' = -\frac{y^3 v'}{2}=-\frac{(v^{-1/2})^3 v'}{2}=-\frac{v^{-3/2} v'}{2}$ then we have
 
 $$
-\frac{v^{-3/2} v'}{2} + v^{-1/2}=v^{-3/2}
+-\frac{v^{-3/2} v'}{2} + v^{-1/2}=v^{-3/2}
 $$
 
-Then we dvide the equation by $v^{-3/2}$ having
+Then we dvide the equation by $-v^{-3/2}$ having
 
 $$
-\frac{v'}{2} + v= 1 \Rightarrow v' +2v = 2
+\frac{v'}{2} - v= -1 \Rightarrow v' - 2v = -2
 $$
 
-This last equation can be solved using the integrating factor with $P(x)=2$ and $Q(x)=2$. Now we calculate the integrating factor:
+This last equation can be solved using the integrating factor with $P(x)=-2$ and $Q(x)=-2$. Now we calculate the integrating factor:
 
 $$
-\mu(x) = e^{\int P(x)dx}=e^{\int 2dx}=e^{2x}
+\mu(x) = e^{\int P(x)dx}=e^{\int -2dx}=e^{-2x}
 $$
 
 Then we multiply $\mu(x)$ to the entire equation
 
 $$
-\mu(x)v'+2(\mu(x))v = 2\mu(x)
+\mu(x)v'-2(\mu(x))v = -2\mu(x)
 $$
 
 We recognize the derivative as:
 
 $$
 \begin{align*}
-(\mu(x)v)' = 2\mu(x) \\
-\Rightarrow \left(e^{2x}v\right)' = 2e^{2x} 
+(\mu(x)v)' = -2\mu(x) \\
+\Rightarrow \left(e^{-2x}v\right)' = -2e^{-2x} 
 \end{align*}
 $$
 
@@ -782,9 +802,9 @@ Then we integrate on x, having
 
 $$
 \begin{align*}
-\int \left(e^{2x}v\right)' = \int 2e^{2x} \\
-\Rightarrow e^{2x}v = e^{2x} + C \\
-\Rightarrow v = 1 + Ce^{-2x}
+\int \left(e^{-2x}v\right)' = \int -2e^{-2x} \\
+\Rightarrow e^{-2x}v = e^{-2x} + C \\
+\Rightarrow v = 1 + Ce^{2x}
 \end{align*}
 $$
 
@@ -792,8 +812,8 @@ Then we substitute the value of $v=y^{-2}$ having
 
 $$
 \begin{align*}
-y^{-2} = 1 +Ce^{-2x}    \\
-\Rightarrow y = \left(1 +Ce^{-2x}\right)^{-1/2}
+y^{-2} = 1 +Ce^{2x}    \\
+\Rightarrow y = \left(1 +Ce^{2x}\right)^{-1/2}
 \end{align*}
 $$
 
@@ -808,27 +828,27 @@ $$
 Then we multiply the equation by $\sqrt(v)$ having
 
 $$
-v' - 2v = 3 
+\frac{v'}{2} - 2v = 3,\quad v' - 4v = 6 
 $$
 
-This last equation can be solved using the integrating factor with $P(x)=-2$ and $Q(x)=3$. Now we calculate the integrating factor:
+This last equation can be solved using the integrating factor with $P(x)=-4$ and $Q(x)=6$. Now we calculate the integrating factor:
 
 $$
-\mu(x) = e^{\int P(x)dx}=e^{\int -2dx}=e^{-2x}
+\mu(x) = e^{\int P(x)dx}=e^{\int -4dx}=e^{-4x}
 $$
 
 Then we multiply $\mu(x)$ to the entire equation
 
 $$
-\mu(x)v'-2(\mu(x))v = 3\mu(x)
+\mu(x)v'-4(\mu(x))v = 6\mu(x)
 $$
 
 We recognize the derivative as:
 
 $$
 \begin{align*}
-(\mu(x)v)' = 3\mu(x) \\
-\Rightarrow \left(e^{-2x}v\right)' = 2e^{-2x}
+(\mu(x)v)' = 6\mu(x) \\
+\Rightarrow \left(e^{-4x}v\right)' = 6e^{-4x}
 \end{align*}
 $$
 
@@ -836,9 +856,9 @@ Then we integrate on x, having
 
 $$
 \begin{align*}
-\int \left(e^{-2x}v\right)' = \int 3e^{-2x} \\
-\Rightarrow e^{-2x}v = \frac{3}{2}e^{-2x} + C \\
-\Rightarrow v = \frac{3}{2} + Ce^{2x}
+\int \left(e^{-4x}v\right)' = \int 6e^{-4x} \\
+\Rightarrow e^{-4x}v = -\frac{3}{2}e^{-4x} + C \\
+\Rightarrow v = -\frac{3}{2} + Ce^{4x}
 \end{align*}
 $$
 
@@ -846,8 +866,8 @@ Then we substitute the value of $v=y^{2}$ having
 
 $$
 \begin{align*}
-y^{2} = \frac{3}{2} +Ce^{2x}    \\
-\Rightarrow y = \left(1 +Ce^{-2x}\right)^{1/2}
+y^{2} = -\frac{3}{2} +Ce^{4x}    \\
+\Rightarrow y = \left(-\frac{3}{2} +Ce^{4x}\right)^{1/2}
 \end{align*}
 $$
 
@@ -860,10 +880,10 @@ $$
 Solve the Riccati equation given a particular solution $y_p = x$:  
 
 $$
-y' = y^2 - xy + x^2
+y' = y^2 - xy + 1
 $$
 
-The Riccati form can be identified as $a(x)=1, b(x)=-x$ and $c(x)=x^2$, and we have the particular solution $y_p = x$, Then we apply the substitution $y = y_p + \frac{1}{v}$, where $y'=y_{p}'-\frac{v'}{v^2}= 1- \frac{v'}{v^2}$. Substituting this result in the original equation we have:
+The Riccati form can be identified as $a(x)=1, b(x)=-x$ and $c(x)=1$, and we have the particular solution $y_p = x$, Then we apply the substitution $y = y_p + \frac{1}{v}$, where $y'=y_{p}'-\frac{v'}{v^2}= 1- \frac{v'}{v^2}$. Substituting this result in the original equation we have:
 
 $$
 \begin{align*}
@@ -900,7 +920,7 @@ $$
 \begin{align*}
 \int \left(e^{\frac{x^2}{2}}v\right)' = \int -e^{\frac{x^2}{2}}    \\
 \Rightarrow e^{\frac{x^2}{2}}v = \int -e^{\frac{x^2}{2}} + C \\
-\Rightarrow v = E(x) + Ce^{\frac{x^2}{2}}
+\Rightarrow v = (E(x) + C)e^{-\frac{x^2}{2}}
 \end{align*}
 $$
 
@@ -908,8 +928,9 @@ where $E(x)=\int -e^{\frac{x^2}{2}}$. Then we substitute the value of $v=\frac{1
 
 $$
 \begin{align*}
-y-y_p = \frac{1}{E(x) + Ce^{\frac{x^2}{2}}} \\
-\Rightarrow y = \frac{1}{E(x) + Ce^{\frac{x^2}{2}}} + y_p
+y-y_p = \frac{e^{\frac{x^2}{2}}}{(E(x) + C)} \\
+\Rightarrow y = \frac{e^{\frac{x^2}{2}}}{(E(x) + C)} + y_p \\
+\Rightarrow y = \frac{e^{\frac{x^2}{2}}}{(E(x) + C)} + x \\
 \end{align*}
 $$
 
@@ -929,6 +950,18 @@ Using Clairaut, we identify $f(y')=(y')^2$, So, the solution will have the form
 
 $$
 y=Cx + C^2
+$$
+
+If we derive respect of C, we have
+
+$$
+x+2C = 0,\quad C=-\frac{x}{2}
+$$
+
+Substituting in the first equation
+
+$$
+y=-x\frac{x}{2}+\left(-\frac{x}{2}\right)^{2}=-\frac{x^{2}}{2}+\frac{x^{2}}{4}=-\frac{x^{2}}{4}
 $$
 
 ---
@@ -964,15 +997,15 @@ We take the characteristic equation as
 
 $$
 \begin{align*}
-r^2 + 4r =0 \\
-\Rightarrow r(r+4) = 0
+r^2 + 4 =0 \\
+\Rightarrow r=\pm 2i
 \end{align*}
 $$
 
-Then we have the roots $r=0$ and $r=-4$
+Then we have the roots $r=2i$ and $r=-2i$
 
 $$
-y = C_1 e^{0x} + C_2 e^{-4x} = C_1 + C_2 e^{-4x}
+y = C_1 \cos{(2x)} + C_2 \sin{(2x)}
 $$
 
 **c)** $y''' - 3y'' + 3y' - y = 0$
@@ -1001,39 +1034,37 @@ We take the characteristic equation as
 
 $$
 \begin{align*}
-r^2 + r = 0 \\
-\Rightarrow r(r+1) = 0
+r^2 + 1 = 0 \\
+\Rightarrow r = \pm i
 \end{align*}
 $$
 
-Then we have the roots $r=-1$ and $r=0$
+Then we have the roots $r=\pm i$.
 
 $$
-y = C_1 e^{-x} + C_2 e^{0x} = C_1 e^{-x} + C_2
+y = C_1\cos{(x)} + C_2\sin{(x)}
 $$
 
 Remembering the IVP $y(0)=2,\; y'(0)=1$
 
 $$
-y(0) = C_1 e^{-0} + C_2 = C_1 + C_2 = 2
+y(0) = C_1\cos{(0)} + C_2\sin{(0)} = C_1 = 2
 $$
 
 If we calculate the derivative of the solution we have 
 
 $$
 \begin{align*}
-y'(x) = -C_1 e^{-x} \\
-\Rightarrow y'(0) = -C_1 e^{-0} = 1 \\
-\Rightarrow -C_1 = 1    \\
-\Rightarrow C_1 = -1
+y'(x) = -C_1\sin{(x)} + C_2\cos{(x)} \\
+\Rightarrow y'(0) = -C_1\sin{(0)} + C_2\cos{(0)}=1 \\
+\Rightarrow C_2 = 1
 \end{align*}
 $$
 
-Substituting the valñue of $C_1$ we have $C_2 = 3$.
 Therefore the solution to the equation is
 
 $$
-y = -e^{-x} + 3
+y = 2\cos{(x)} + \sin{(x)}
 $$
 
 **b)** $y'' - 4y' + 4y = 0,\; y(0)=0,\; y'(0)=3$
@@ -1053,7 +1084,7 @@ $$
 y = C_1 e^{2x} + C_2 xe^{2x}
 $$
 
-Remembering the IVP $y(0)=2$
+Remembering the IV $y(0)=0$
 
 $$
 y(0) = C_1 e^{2(0)} + C_2 (0)e^{2(0)} = C_1 = 0
@@ -1179,15 +1210,15 @@ $$
 Since the non-homogeneous part is $e^{2x}$ we should find a solution with it, but that solution is already considered in $y_h$, then we take
 
 $$
-y_p = x(e^{2x})
+y_p = Ax(e^{2x})
 $$
 
 Then we derivate $y_p$
 
 $$
 \begin{align*}
-y_{p}' = e^{2x} + 2x e^{2x} \\
-y_{p}'' = 2e^{2x} + 2\left[e^{2x} + 2x e^{2x}\right] = 4e^{2x}+ 4xe^{2x}
+y_{p}' = Ae^{2x} + 2Axe^{2x} \\
+y_{p}'' = 2Ae^{2x} + 2A\left[e^{2x} + 2xe^{2x}\right] = 4Ae^{2x}+ 4Axe^{2x}
 \end{align*}
 $$
 
@@ -1196,8 +1227,9 @@ Substituting in the original equation we have
 $$
 \begin{align*}
 y'' - 3y' + 2y = e^{2x} \\
-\Rightarrow 4e^{2x} + 4x e^{2x} - 3e^{2x} - 6x e^{2x} + 2x e^{2x} = e^{2x}  \\
-\Rightarrow e^{2x}=e^{2x}   \\
+\Rightarrow 4Ae^{2x} + 4Axe^{2x} - 3Ae^{2x} - 6Axe^{2x} + 2Axe^{2x} = e^{2x}  \\
+\Rightarrow Ae^{2x}=e^{2x}   \\
+\Rightarrow A=1
 \end{align*}
 $$
 
@@ -1272,7 +1304,7 @@ $$
 Finally the General Solution is 
 
 $$
-y=C_1\sin(x)+C_2\cos(x)+\frac{3}{4}x^2 -\frac{3}{8}
+y=C_1\sin{(2x)}+C_2\cos{(2x)}+\frac{3}{4}x^2 -\frac{3}{8}
 $$
 
 ---
@@ -1314,9 +1346,37 @@ $$
 y_p = C_2 xe^{x} + C_4 + C_5 x
 $$
 
-**b)** $y''' = \sin(x)$
+Since we have no Initial Values $y_c$ constants remain free, however we must calculate $y_p$ constants. Let
 
-Considering $g(x)=\sin(x)$, we propose the anihiliator $D^2 + 1$. Then we apply it in the ODE
+$$
+\begin{align*}
+y_p=Axe^{x} + B + Ex    \\
+y_p'=Ae^{x} +Axe^{x} + E = Ae^{x}(x+1) + E \\
+y_p''=Ae^{x}(x+1)+Ae^{x}=Ae^{x}(x+2)
+\end{align*}
+$$
+
+Substituting in the original equation we have
+
+$$
+\begin{align*}
+y_p'' - y_p = Ae^{x}(x+2) - Axe^{x} - B - Ex    \\
+\Rightarrow 2Ae^{x} - B - Ex = e^{x} + x    \\
+\Rightarrow 2A=1\rightarrow\quad A=\frac{1}{2}  \\
+\Rightarrow B=0 \\
+\Rightarrow E=-1
+\end{align*}
+$$
+
+Therefore the general solution is
+
+$$
+y=C_{1}e^{x}+C_{3}e^{-x}+\frac{1}{2}xe^{x}- x
+$$
+
+**b)** $y''' = \sin{(x)}$
+
+Considering $g(x)=\sin{(x)}$, we propose the anihiliator $D^2 + 1$. Then we apply it in the ODE
 
 $$
 A(D)L(D)y = 0 \Rightarrow (D^2+1)(D^3)y=0
@@ -1331,7 +1391,7 @@ $$
 The root we can see in that equation is $r = 0$ with multiplicity 3, and $r = \pm i$. So the general solution has the form.
 
 $$
-y = C_1 + C_2 x + C_3 x^{2} + C_4\cos(x) + C_5\sin(x)
+y = C_1 + C_2 x + C_3 x^{2} + C_4\cos{(x)} + C_5\sin{(x)}
 $$
 
 which we can identify the homogeneous solution as
@@ -1343,7 +1403,34 @@ $$
 and the particular solution
 
 $$
-y_p = C_4\cos(x) + C_5\sin(x)
+y_p = C_4\cos{(x)} + C_5\sin{(x)}
+$$
+
+Having $y_p$, we derivate for substitution in the original problem. So, let
+
+$$
+\begin{align*}
+y_p = A\cos{(x)} + B\sin{(x)}   \\
+y_p' =-A\sin{(x)} + B\cos{(x)}   \\
+y_p'' = -A\cos{(x)} - B\sin{(x)}    \\
+y_p''' = A\sin{(x)} - B\cos{(x)} 
+\end{align*}
+$$
+
+Then
+
+$$
+\begin{align*}
+y_p'''= A\sin{(x)} - B\cos{(x)} = \sin{(x)} \\
+\Rightarrow A = 1   \\
+\Rightarrow B = 0
+\end{align*}
+$$
+
+Therefore, the general solution is
+
+$$
+y = C_{1} + C_{2}x + C_{3}x^{2} + \cos{(x)}
 $$
 
 ---
@@ -1474,7 +1561,7 @@ u_1' = \frac{W_1}{W} = \frac{\frac{1}{x}e^{-x}}{2}=\frac{1}{2x}e^{-x} \\
 \end{align*}
 $$
 
-since, primitive doesn't exist for this function and
+We recognize the exponential integral $Ei$, so we leave it as is.
 
 $$
 \begin{align*}
@@ -1546,7 +1633,7 @@ x^{2}r(r-1)x^{r-2} -3xrx^{r-1} + 5x^{r} = 0 \\
 \end{align*}
 $$
 
-So we have a solution $y= C_{1}x^{2}\cos(\ln(x)) + C_{2}x^{2}\sin(\ln(-x))$.
+So we have a solution $y= C_{1}x^{2}\cos{(\ln{(x)})} + C_{2}x^{2}\sin{(\ln{(x)})}$.
 
 Since RHS is $x^{3}$, we try $y_p = Ax^{3}$, $y' = 3Ax^{2}, y'' = 6Ax$ and substitute in the equation
 
@@ -1560,7 +1647,7 @@ x^{2}(6Ax)-3x(3Ax^{2})+5(Ax^{3}) = x^{3}    \\
 \end{align*}
 $$
 
-Then $y_p = \frac{1}{2}x{3}$ and $y=C_{1}x^{2}\cos(\ln(x)) + C_{2}x^{2}\sin(\ln(-x)) + \frac{1}{2}x{3}$
+Then $y_p = \frac{1}{2}x^{3}$ and $y=C_{1}x^{2}\cos{(\ln{(x)})} + C_{2}x^{2}\sin{(\ln{(x)})} + \frac{1}{2}x^{3}$
 
 ---
 
@@ -1633,6 +1720,8 @@ y = \frac{1}{1-Ce^{x}}
 \end{align*}
 $$
 
+To finish this exercise let $f(y)=y^{2}-y$, then $f'(y)=2y-1$, we see that the equilibrium are $y=0$ and $y=1$ so $f'(0)=-1 < 0$ and $f'(1)=1>0$, which means that for $y=0$ is asintotically stable and for $y=1$ is unstable.
+
 **b)** $y' = y(4 - y^2)$
 
 This equation is separable perse, so we can re-write the equation as:
@@ -1647,7 +1736,7 @@ $$
 Then, we integrate the equation
 
 $$
-\int \frac{dy}{y(y-1)} = \int dx
+\int \frac{dy}{y(4 - y^2)} = \int dx
 $$
 
 To integrate the first element of the equation we use the method of partial fractions, thus:
@@ -1677,31 +1766,17 @@ Thus, the integral has the following form
 $$
 \begin{align*}
 \int \left(\frac{1}{4y} - \frac{1}{8(2+y)} + \frac{1}{8(2-y)}\right)dy = \int dx   \\
-\Rightarrow \ln{4y}-\ln{8(2+y)}+\ln{8(2-y)} = x + C    \\
-\Rightarrow \ln{32y(2-y)}-\ln{8(2+y)} = x + C    \\
-\Rightarrow \ln{\frac{32y(2-y)}{8(2+y)}} = x + C    \\
-\Rightarrow \ln{\frac{4y(2-y)}{(2+y)}} = x + C
+\Rightarrow \frac{1}{4}\ln{(y)}-\frac{1}{8}\ln{(2+y)}-\frac{1}{8}\ln{(2-y)} = x + C    \\
+\Rightarrow \frac{1}{8}\left[2\ln{y}-\ln{(2+y)}-\ln{(2-y)}\right] = x + C    \\
+\Rightarrow \frac{1}{8}\ln{\left|\frac{y^{2}}{4-y^{2}}\right|} = x + C    \\
+\Rightarrow \ln{\left|\frac{y^{2}}{4-y^{2}}\right|} = 8x + 8C    \\
+\Rightarrow \left|\frac{y^{2}}{4-y^{2}}\right|=e^{8C}e^{8x} \\
+\Rightarrow \left|\frac{y^{2}}{4-y^{2}}\right|=Ce^{8x} \\
+\Rightarrow y^{2}=\frac{4Ce^{8x}}{1+Ce^{8x}}
 \end{align*}
 $$
 
-If we apply exponential function to the equation, we have:
-
-$$
-\begin{align*}
-\frac{4y(2-y)}{(2+y)} = e^{x + C} = Ce^{x}   \\
-\Rightarrow 8y -4y^2 =2Ce^{x}+yCe^{x}   \\
-\Rightarrow 4y^{2}+(Ce^{x}-8)y + 2Ce^{x}
-\end{align*}
-$$
-
-We have then a cadratic equation, so we apply the general formula to get $y$
-
-$$
-\begin{align*}
-y = \frac{-(Ce^{x}-8)\pm \sqrt{(Ce^{x}-8)^2 -4(4)(2Ce^{x})}}{2(4)}    \\
-y = \frac{-(Ce^{x}-8)\pm \sqrt{(Ce^{x}-8)^2 -32Ce^{x}}}{8}
-\end{align*}
-$$
+Now, let's classify the equilibriums. Let $f(y)=y(4 - y^2)$, $f'(y)=(4-y^{2})+y(-2y)=4-3y^{2}$. For $y=0$ it is unstable, and for $y=\pm 2$, is asyntotically stable.
 
 ---
 
@@ -1709,7 +1784,7 @@ Solve the nonlinear ODE:
 
 **a)** $y'' = y^2$
 
-Let $v=\frac{dx}{dy}=y'$, then $y'' = \frac{dv}{dx}$
+Let $v=\frac{dy}{dx}=y'$, then $y'' = \frac{dv}{dx}$
 
 However by the chain rule:
 
@@ -1766,7 +1841,7 @@ Where G(y) is a function that represents a primitive more alike to what we are t
 
 **b)** $y'' + y^3 = 0$
 
-Let $v=\frac{dx}{dy}=y'$, then $y'' = \frac{dv}{dx}$
+Let $v=\frac{dy}{dx}=y'$, then $y'' = \frac{dv}{dx}$
 
 However by the chain rule:
 
@@ -1794,9 +1869,9 @@ $$
 \begin{align*}
 \int vdv = \int -y^{3}dy \\
 \Rightarrow \frac{v^{2}}{2} = -\frac{y^{4}}{4} +  C  \\
-\Rightarrow v^{2}=\frac{1}{2}y^{4} + C \\
-\Rightarrow v = \sqrt{\frac{1}{2}y^{4} + C}    \\
-\Rightarrow y' = \sqrt{\frac{1}{2}y^{4} + C}
+\Rightarrow v^{2}=-\frac{1}{2}y^{4} + C \\
+\Rightarrow v = \pm\sqrt{C - \frac{1}{2}y^{4}}    \\
+\Rightarrow y' = \pm\sqrt{C - \frac{1}{2}y^{4}}
 \end{align*}
 $$
 
@@ -1804,8 +1879,8 @@ Which again is separable, so we have
 
 $$
 \begin{align*}
-\frac{dy}{dx} = \sqrt{\frac{1}{2}y^{4} + C} \\
-\frac{dy}{\sqrt{\frac{1}{2}y^{4} + C}} = dx
+\frac{dy}{dx} = \pm\sqrt{C - \frac{1}{2}y^{4}} \\
+\frac{dy}{\pm\sqrt{C- \frac{1}{2}y^{4}}} = dx
 \end{align*}
 $$
 
@@ -1813,7 +1888,7 @@ Then, we integrate the equation
 
 $$
 \begin{align*}
-\int \frac{dy}{\sqrt{\frac{1}{2}y^{4} + C}} = \int dx   \\
+\int \frac{dy}{\sqrt{C-\frac{1}{2}y^{4}}} = \int dx   \\
 \Rightarrow x = G(y) + K
 \end{align*}
 $$
@@ -1880,7 +1955,7 @@ $$
 \mathbf{x}
 $$
 
-Since $A$ is a constant, so we define $V(t)=50+(3-2)t$. matrix, then we will solve the characteristic equation
+Since $A$ is a constant we will solve the characteristic equation
 
 $$
 \begin{align*}
@@ -1957,7 +2032,7 @@ v_{2}
 \end{align*}
 $$
 
-which means any vector of the form $v=\begin{pmatrix}1  \\ 1\end{pmatrix}$ with $t\neq 0$ is a valid eigenvector.
+which means any vector of the form $v=\begin{pmatrix}1  \\ 1\end{pmatrix}$ with any nonzero multiple.
 
 For $\lambda_{2} = 2$
 
@@ -2012,7 +2087,7 @@ Now, for each real eigenvalue we will build the fundamental set of solutions, th
 $$
 \begin{align*}
 \lambda_{1}= 3\Rightarrow x_{1}(t)=e^{\lambda t}\begin{pmatrix}1  \\ 1\end{pmatrix}=\begin{pmatrix}e^{3t}  \\ e^{3t}\end{pmatrix} \\
-\lambda_{2}= 2\Rightarrow x_{1}(t)=e^{\lambda t}\begin{pmatrix}1  \\ 0\end{pmatrix}=\begin{pmatrix}e^{2t}  \\ 0\end{pmatrix} \\
+\lambda_{2}= 2\Rightarrow x_{2}(t)=e^{\lambda t}\begin{pmatrix}1  \\ 0\end{pmatrix}=\begin{pmatrix}e^{2t}  \\ 0\end{pmatrix} \\
 \end{align*}
 $$
 
@@ -2039,7 +2114,7 @@ $$
 \mathbf{x}
 $$
 
-Since $A$ is a constant, so we define $V(t)=50+(3-2)t$. matrix, then we will solve the characteristic equation
+Since $A$ is a constant we will solve the characteristic equation
 
 $$
 \begin{align*}
@@ -2306,11 +2381,11 @@ $$
 \begin{align*}
 (k+2)(k+1)a_{k+2}-a_{k-1}=0 \\
 \Rightarrow a_{k+2}=\frac{a_{k-1}}{(k+2)(k+1)}  \\
-\Rightarrow a_{k+3}=\frac{a_{k}}{(k+3)(k+2)},\quad k\geq 3  \\
+\Rightarrow a_{k+3}=\frac{a_{k}}{(k+3)(k+2)},\quad k\geq 0  \\
 \end{align*}
 $$
 
-Now we have to build the solution in a series form, we know $a_{0}, a_{1}$ are constant, so we define $V(t)=50+(3-2)t$., $a_{2}=0$. The next ones are calculated with recurrence.
+Now we have to build the solution in a series form, we know $a_{0}, a_{1}$ are constant, $a_{2}=0$. The next ones are calculated with recurrence.
 
 For $k=0$, $a_{3}=\frac{a_{0}}{3*2}=\frac{a_{0}}{6}$.
 
@@ -2377,7 +2452,7 @@ $$
 y'' + y=0  \\
 \Rightarrow \sum_{k\geq 0}(k+2)(k+1)a_{k+2}x^{k} + \sum_{k\geq 0}a_{k}x^{k}=0   \\
 \Rightarrow \sum_{k\geq 0}(k+2)(k+1)a_{k+2}x^{k} + \sum_{k\geq 0}a_{k}x^{k}=0   \\
-\Rightarrow \sum_{k\geq 0}\left[(k+2)(k+1)a_{k+2}+a_{k}\right]x^{k}
+\Rightarrow \sum_{k\geq 0}\left[(k+2)(k+1)a_{k+2}+a_{k}\right]x^{k}=0
 \end{align*}
 $$
 
@@ -2445,7 +2520,7 @@ And finally let $k=n$ in the second and third series
 $$
 \begin{align*}
 \sum_{n\geq 1}na_{n}x^{n} +\sum_{n\geq 0} a_{n}x^{n} \\
-=\sum_{k\geq 1}ka_{n}x^{n}\sum_{k\geq 0}a_{k}x^{k}
+=\sum_{k\geq 1}ka_{n}x^{n} + \sum_{k\geq 0}a_{k}x^{k}
 \end{align*}
 $$
 
@@ -2460,7 +2535,7 @@ $$
 
 Now we have to build the solution in a series form. For $k=0$, $(2)(1)a_{2} + a_{k}=0\Rightarrow a_{2}=-\frac{a_{0}}{2}$.
 
-For $k\geq 1,\quad (k+2)(k+1)a_{k+2}+(k+1)a_{k}=0\Rightarrow a_{k+2}=-\frac{a_{k}}{(k+2)}$. Which means $a_{0}$ and $a_{1}$ are constant, so we define $V(t)=50+(3-2)t$..
+For $k\geq 1,\quad (k+2)(k+1)a_{k+2}+(k+1)a_{k}=0\Rightarrow a_{k+2}=-\frac{a_{k}}{(k+2)}$. Which means $a_{0}$ and $a_{1}$ are constant.
 
 
 ---
@@ -2502,7 +2577,7 @@ If we substitute we have
 $$
 \begin{align*}
 x^2 y'' + xy' + y = 0  \\
-\Rightarrow x^{2}\sum_{n\geq 2}(n+r)(n+r-1)a_{n}x^{n+r-2} +x\sum_{n\geq 0} (n+r)a_{n}x^{n+r-1} + \sum_{n\geq 0} a_n x^{n+r}=0   \\
+\Rightarrow x^{2}\sum_{n\geq 0}(n+r)(n+r-1)a_{n}x^{n+r-2} +x\sum_{n\geq 0} (n+r)a_{n}x^{n+r-1} + \sum_{n\geq 0} a_n x^{n+r}=0   \\
 \Rightarrow \sum_{n\geq 0}(n+r)(n+r-1)a_{n}x^{n+r} +\sum_{n\geq 0} (n+r)a_{n}x^{n+r} + \sum_{n\geq 0} a_n x^{n+r}=0   \\
 \Rightarrow \sum_{n\geq 0}a_{n}x^{n+r}\left((n+r)(n+r-1)+(n+r)+1\right) =0   \\
 \Rightarrow \sum_{n\geq 0}a_{n}x^{n+r}\left(n^{2}+nr-n+nr+r^{2}-r +n+r+1\right) =0   \\
@@ -2614,10 +2689,10 @@ $$
 
 For a fixed $r=1$, $n\neq 0$, so $a_{n}=0,\quad \forall n\geq 1$.
 
-The only non-zero coefficient is $a_{0}$ which means
+The only non-zero coefficient is $a_{0}$ which means, and considering $r=1$ is a double root
 
 $$
-y(x)=a_{0}x^{r}=C_{1}x
+y(x)=C_{1}x + C_{2}x\ln{(x)}
 $$
 
 
@@ -2634,7 +2709,7 @@ First Volume is not constant, so we define $V(t)=50+(3-2)t$.
 Let $y(t)=$ salt (kg).
 
 $$
-y' = \text{rate in} - \text{rate out} =0.2(3)-\frac{y(t)}{V(t)}
+y' = \text{rate in} - \text{rate out} =0.2(3)-\frac{y(t)}{V(t)}(2)
 $$
 
 $$
@@ -2650,19 +2725,19 @@ $$
 We use the integrating factor $\mu(x)=e^{\int \frac{2dx}{50+t}}=e^{\ln{(50+t)^{2}}}=(50+t)^{2}$. Then we multiply the integrant factor to the equation.
 
 $$
-(50+t)^{2}y' +(50+t)^{2}\frac{2y}{50+t}=(50+t)^{2}\frac{1}{5}
+(50+t)^{2}y' +(50+t)^{2}\frac{2y}{50+t}=(50+t)^{2}\frac{3}{5}
 $$
 
-Then we recognize the derivative $(\mu y)'=((50+t)^{2} y)' =(50+t)^{2}\frac{1}{5}$. Then, let's integrate the equation.
+Then we recognize the derivative $(\mu y)'=((50+t)^{2} y)' =(50+t)^{2}\frac{3}{5}$. Then, let's integrate the equation.
 
 $$
-(50+t)^{2}y=\int \frac{3}{5}(50+t)^{2}dt=\frac{1}{5}\int (50+t)^{2} dt
+(50+t)^{2}y=\int \frac{3}{5}(50+t)^{2}dt=\frac{3}{5}\int (50+t)^{2} dt
 $$
 
 Let $u=50+t,\quad du=dt$
 
 $$
-(50+t)^{2}y=\frac{1}{5}\int u^{2}du=\frac{1}{5}\left(\frac{u^{3}}{3}\right)=\frac{1}{5}(50+t)^{3} + C
+(50+t)^{2}y=\frac{3}{5}\int u^{2}du=\frac{3}{5}\left(\frac{u^{3}}{3}\right)=\frac{1}{5}(50+t)^{3} + C
 $$
 
 $$
@@ -2877,7 +2952,7 @@ $$
 By general formula, the roots are in the form
 
 $$
-r=\frac{-\frac{R}{L}\pm\sqrt{\left(\frac{R}{L}\right)^{2}-\frac{4}{CL}}}{2L}
+r=\frac{-\frac{R}{L}\pm\sqrt{\left(\frac{R}{L}\right)^{2}-\frac{4}{CL}}}{2}
 $$
 
 As we don't know the magnitude of the values $R$, $C$ or $L$ we can't know whether the result of this equation has real or complex roots, however depending on the discriminant, one of the following cases can happen.
@@ -2905,13 +2980,13 @@ $$
 Second derivative would be
 
 $$
-I_{p}''=-B\omega\sin{(\omega t)}-A\omega\cos{(\omega t)}
+I_{p}''=-B\omega^{2}\sin{(\omega t)}-A\omega^{2}\cos{(\omega t)}
 $$
 
 We substitute in the DE
 
 $$
-L(-B\omega\sin{(\omega t)}-A\omega\cos{(\omega t)})+R(B\omega\cos{(\omega t)}-A\omega\sin{(\omega t)})+\frac{A\cos{(\omega t)}+B\sin{(\omega t)}}{C}=E_{0}\omega\cos{(\omega t)}
+L(-B\omega^{2}\sin{(\omega t)}-A\omega^{2}\cos{(\omega t)})+R(B\omega\cos{(\omega t)}-A\omega\sin{(\omega t)})+\frac{A\cos{(\omega t)}+B\sin{(\omega t)}}{C}=E_{0}\omega\cos{(\omega t)}
 $$
 
 Here we can see the system of linear equations:
@@ -2950,37 +3025,37 @@ $$
 Then we substitute in the first equation
 
 $$
-R\frac{RA\omega}{K}+AK=E_{0}
+R\omega\frac{RA\omega}{K}+AK=E_{0}\omega
 $$
 
 which can be written as
 
 $$
-A\left(\frac{R^{2}}{K}+K\right)=E_{0}
+A\left(\frac{R^{2}\omega^{2}+K^{2}}{K}\right)=E_{0}\omega
 $$
 
 having
 
 $$
-A = \frac{E_{0}}{\left(\frac{R^{2}}{K}+K\right)}
+A = \frac{E_{0}\omega K}{R^{2}\omega^{2}+ K^{2}}
 $$
 
 and
 
 $$
-B=R\omega\frac{E_{0}}{\left(R^{2}+K^{2}\right)}
+B=\frac{R\omega^{2}E_{0}}{R^{2}\omega^{2}+K^{2}}
 $$
 
 Then the particular solution is
 
 $$
-I_p = \frac{E_{0}}{\left(\frac{R^{2}}{K}+K\right)}\cos{(\omega t)}+R\omega\frac{E_{0}}{\left(R^{2}+K^{2}\right)}\sin{(\omega t)}
+I_p = \frac{E_{0}\omega K}{R^{2}\omega^{2}+ K^{2}}\cos{(\omega t)}+\frac{R\omega^{2}E_{0}}{R^{2}\omega^{2}+K^{2}}\sin{(\omega t)}
 $$
 
 Finally the solution is
 
 $$
-I = I_h + I_p=e^{\alpha x}(C_{1}\cos{(\beta x)}+C_{2}\sin{(\beta x)})+\frac{E_{0}}{\left(\frac{R^{2}}{K}+K\right)}\cos{(\omega t)}+R\omega\frac{E_{0}}{\left(R^{2}+K^{2}\right)}\sin{(\omega t)}
+I = I_h + I_p=e^{\alpha t}(C_{1}\cos{(\beta t)}+C_{2}\sin{(\beta t)})+\frac{E_{0}\omega K}{R^{2}\omega^{2}+ K^{2}}\cos{(\omega t)}+\frac{R\omega^{2}E_{0}}{R^{2}\omega^{2}+K^{2}}\sin{(\omega t)}
 $$
 
 ---
