@@ -23,8 +23,8 @@ Compute the Laplace transform of each function:
 
     $$
     \begin{align*}
-    \mathcal{L}\{t^{3}\}(s)=\frac{3!}{s^{3}}    \\
-    =\frac{6}{s^{3}}
+    \mathcal{L}\{t^{3}\}(s)=\frac{3!}{s^{4}}    \\
+    =\frac{6}{s^{4}}
     \end{align*}
     $$
 
@@ -32,8 +32,8 @@ Compute the Laplace transform of each function:
 
     $$
     \begin{align*}
-    \mathcal{L}\{e^{-4t}\}(s)=\int_{0}^{\infty}e^{-(s-4)t}dt    \\
-    = \frac{1}{s-4},\quad s>4
+    \mathcal{L}\{e^{-4t}\}(s)=\int_{0}^{\infty}e^{-(s+4)t}dt    \\
+    = \frac{1}{s+4},\quad s > -4
     \end{align*}
     $$
 
@@ -68,7 +68,7 @@ Compute the Laplace transform of each function:
     $$
     \begin{align*}
     \mathcal{L}\{t e^{2t}\}(s)=\frac{1}{2-s}\left[0-\frac{1}{s-2}\right]   \\
-    = \frac{1}{2-s}\left[\frac{1}{s-2}\right] \\
+    = \frac{1}{s-2}\left[\frac{1}{s-2}\right] \\
     = \frac{1}{(s-2)^{2}}
     \end{align*}
     $$
@@ -130,17 +130,23 @@ For each function, determine whether the Laplace transform exists. Justify using
 
 4. $f(t) = \frac{1}{t+2}$
 
-    $f$ behaves like $\frac{1}{t}$ which grows slower than the exponential function for all $M,\alpha >0$, therefore, the Laplace transform exists for $s>0$
+    $\frac{1}{t+2}$ is continous and bounded in $[0, \infty)$:
+
+    $$
+    \left| \frac{1}{t+2} \right|\leq\frac{1}{2}=\frac{1}{2}e^{0t}
+    $$
+
+    which is 0 exponential order, therefore, it exists for $s>0$.
 
 5. f(t) = e^{-5t}\sin(3t)
 
-    Sin function oscilates between 0 and 1, which means 
+    Sin function oscilates between -1 and 1, which means 
 
     $$
-    f(t)\leq e^{-5t}
+    |f(t)|\leq e^{-5t}
     $$
 
-    which actually fits in the exponential order definition, therefore, the Laplace transform exists for $s>-5$
+    which actually fits in the 5 exponential order definition, therefore, the Laplace transform exists for $s>-5$
 
 ---
 
@@ -333,7 +339,7 @@ Given $F(s)=\mathcal{L}\{f(t)\}$, compute:
 3. $\mathcal{L}\{t e^{-3t}\}$
 
     $$
-    \mathcal{L}\{t e^{-3t}\}= -F'(s)=-\frac{1}{s-(-3)}=-\frac{1}{s+3}
+    \mathcal{L}\{t e^{-3t}\}= -F'(s)=-\frac{d}{ds}\frac{1}{s-(-3)}=-\frac{d}{ds}\frac{1}{s+3}=\frac{1}{(s+3)^{2}}
     $$
 
 ---
@@ -371,13 +377,13 @@ Find:
     as we demonstrated in Section 2.1. On the other hand
 
     $$
-    \frac{2}{(s+2)^{2}+16}=\mathcal{L}\{e^{-2t}\sin{(4t)}\}(s)
+    \frac{2}{(s+2)^{2}+16}=\frac{1}{2}\frac{4}{(s+2)^{2}+16}=\mathcal{L}\{e^{-2t}\sin{(4t)}\}(s)
     $$
 
     Therefore, $f(t)$ is
 
     $$
-    f(t)= e^{-2t}\cos{(4t)}-e^{-2t}\sin{(4t)}=e^{-2t}\left(\cos{(4t)}-\sin{(4t)}\right)
+    f(t)= e^{-2t}\cos{(4t)}-e^{-2t}\frac{1}{2}\sin{(4t)}=e^{-2t}\left(\cos{(4t)}-\frac{1}{2}\sin{(4t)}\right)
     $$
 
 3. $\mathcal{L}^{-1}\left\{\frac{5}{(s-3)^3}\right\}$
@@ -511,7 +517,7 @@ Compute the Laplace transform:
     \begin{align*}
     \mathcal{L}\{f(t)\}(s)=\mathcal{L}\{u(t-1)\sin{(t-1)}\}(s)    \\
     =e^{-s}\mathcal{L}\{\sin{t}\}(s) \\
-    =e^{-2s}\left[\frac{1}{s^{2}+1}\right]
+    =e^{-s}\left[\frac{1}{s^{2}+1}\right]
     \end{align*}
     $$
 
@@ -1054,7 +1060,7 @@ $$
 \text{so}   \\
 F(s)=\frac{s}{s^{2}+9}  \\
 \Rightarrow \mathcal{L}^{-1}\{F(s)\}=\cos{(3t)} \\
-\therefore \mathcal{L}^{-1}\left\{\frac{s+1}{(s+1)^2+9}\right\}=e^{t}\cos{(3t)}
+\therefore \mathcal{L}^{-1}\left\{\frac{s+1}{(s+1)^2+9}\right\}=e^{-t}\cos{(3t)}
 \end{align*}
 $$
 
@@ -1165,7 +1171,7 @@ Let's apply Laplace
 $$
 \begin{align*}
 \mathcal{L}\{y''\}+2\mathcal{L}\{y'\}+5\mathcal{L}\{y\}=\mathcal{L}\{u(t-1)e^{-(t-1)}\} \\
-\text{by shifting}
+\text{by shifting}  \\
 (s^{2}Y)+2(sY)+5Y=e^{-s}\mathcal{L}\{e^{-t}\}(s)    \\
 \Rightarrow (s^{2}+2s+5)Y=e^{-s}\frac{1}{s+1}   \\
 \Rightarrow Y=e^{-s}\frac{1}{(s+1)((s^{2}+2s+5))}   \\
@@ -1177,8 +1183,8 @@ A+B=0,\quad 2A+B+C=0,\quad 5A+C=1\rightarrow C=1-5A \\
 \rightarrow B=3A-1, \rightarrow 4A=1\rightarrow A=\frac{1}{4}   \\
 B=-\frac{1}{4},\quad C=-\frac{1}{4} \\
 \therefore Y=e^{-s}\frac{1}{(s+1)((s^{2}+2s+5))}=e^{-s}\left[\frac{1}{4}\frac{1}{s+1}-\frac{1}{4}\frac{s+1}{s^{2}+2s+5}\right]  \\
-=e^{-s}\left[\frac{1}{4}\frac{1}{s+1}-\frac{1}{4}\frac{s+2-2+1}{(s+2)^{2}+1}\right]  \\
-=e^{-s}\frac{1}{4}\left[\frac{1}{s+1}-\frac{s+2}{(s+2)^{2}+1}+\frac{1}{(s+2)^{2}+1}\right]
+=e^{-s}\left[\frac{1}{4}\frac{1}{s+1}-\frac{1}{4}\frac{s+2-2+1}{(s+1)^{2}+4}\right]  \\
+=e^{-s}\frac{1}{4}\left[\frac{1}{s+1}-\frac{s+2}{(s+2)^{2}+1}+\frac{1}{(s+1)^{2}+4}\right]
 \end{align*}
 $$
 
@@ -1191,13 +1197,13 @@ $$
 where
 
 $$
-f(t)=e^{-t}-e^{2t}(\cos{(t)}+\sin{(t)})
+f(t)=e^{-t}-e^{-t}(1-\cos{(2t)})
 $$
 
 Finally
 
 $$
-y(t)=\frac{1}{4}u(t-1)e^{-(t-1)}-e^{2(t-1)}(\cos{(t-1)}+\sin{(t-1)})
+y(t)=\frac{1}{4}u(t-1)e^{-(t-1)}-e^{2(t-1)}(1-\cos{(2(t-1))})
 $$
 
 ---
