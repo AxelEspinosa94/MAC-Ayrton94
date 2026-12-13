@@ -138,6 +138,14 @@ $$
 
 ---
 
+## **Equilibrium Solutions**
+
+### **Definition**
+
+An equilibrium solution is a constant solution $y(x)=c$. Since a constant has a derivative equal to $0$, it must convert the right side of the DE $y'=f(x,y)$ to $0$
+
+---
+
 ## **Exact Differential Equations**
 
 ### **Definition**
@@ -517,7 +525,7 @@ $$
 
 Solution:  
 General: $y = Cx + f(C)$  
-Singular: envelope.
+Singular: envelope. We have to derivate respect of C. The envelope is a curve that touches all the lines that belong to the line family which is the general solution of Clairaut
 
 ---
 
