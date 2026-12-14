@@ -1,0 +1,576 @@
+
+---
+
+# **Differential Equations II — Systems and PDEs: Exercises**
+*Extraordinary-exam level. Organized by syllabus topic, aligned with the Systems and PDE notes. Worked solutions are in the separate solutions file.*
+
+---
+
+# **Part 2 — Systems of Differential Equations**
+
+---
+
+## **2.1 Conversion to first-order systems**
+
+### **Exercise 2.1**
+Rewrite each equation (or system) as a first-order system in matrix form $\mathbf{X}' = A\mathbf{X} + \mathbf{F}(t)$. Include initial conditions when given.
+
+**a)** $y'' - 3y' + 2y = e^{t}$
+
+Let $x_{1}=y,\quad x_{2}=y'$, then $x_{1}'=x_{2}$ and $x_{2}'=y''=3y'-2y+e^{t}$. Then.
+
+$$
+\begin{align*}
+\begin{pmatrix}x_{1}    \\  x_{2}\end{pmatrix}'=\begin{pmatrix}0 && 1   \\ -2 && 3\end{pmatrix}\begin{pmatrix}x_{1}    \\  x_{2}\end{pmatrix}+\begin{pmatrix}0    \\  e^{t}\end{pmatrix}
+\end{align*}
+$$
+
+**b)** $y''' + 2y'' - y' + 4y = \sin{(t)}$
+
+First $y'''=\sin{(t)} - 2y'' + y' - 4y$. Let $x_{1}=y,\quad x_{2}=y',\quad x_{3}=y''$. Then $x_{1}'=x_{2}$ and $x_{2}'=x_{3}$ and $x_{3}'=y'''=\sin{(t)} - 2y'' + y' - 4y$:
+
+$$
+\begin{align*}
+\begin{pmatrix}x_{1}\\ x_{2} \\ x_{3}\end{pmatrix}'=\begin{pmatrix}0 && 1 && 0\\ 0 && 0 && 1\\ -4 && 1 && -2\end{pmatrix}\begin{pmatrix}x_{1}\\ x_{2} \\ x_{3}\end{pmatrix}+\begin{pmatrix}0\\ 0 \\ \sin{(t)}\end{pmatrix}
+\end{align*}
+$$
+
+**c)** $2y'' + 4y' + 6y = 0,\quad y(0) = 1,\quad y'(0) = -1$
+
+We divide by 2 and we have $y'' + 2y' + 3y = 0$, then $y''=- 3y - 2y'$. Then
+
+$$
+\begin{align*}
+\begin{pmatrix}x_{1}\\ x_{2}\end{pmatrix}'=\begin{pmatrix}0 && 1\\ -3 && -2\end{pmatrix}\begin{pmatrix}x_{1}\\ x_{2}\end{pmatrix}
+\end{align*}
+$$
+
+$$
+\mathbf X(0)=\begin{pmatrix}1\\ -1\end{pmatrix}
+$$
+
+**d)** $x'' = -3x + y,\quad y'' = 2x - 2y$
+
+Let $z_{1}=x,\quad z_{2}=x',\quad z_{3}=y,\quad z_{4}=y'$.
+
+$$
+\begin{pmatrix}
+0 && 1 && 0 && 0    \\
+-3 && 0 && 1 && 0   \\
+0 && 0 && 0 && 1    \\
+2 && 0 && -2 && 0
+\end{pmatrix}
+$$
+
+---
+
+## **2.2 Elimination method**
+
+### **Exercise 2.2**
+Solve by systematic elimination.
+
+**a)** $x' = x + 2y,\quad y' = 4x + 3y$
+
+We write the problem in the operator form:
+
+$$
+\begin{align*}
+(D-1)x-2y=0   \\
+(D-3)y-4x=0
+\end{align*}
+$$
+
+From the first equation $y=\frac{1}{2}(D-1)x$, so we substitute in the second one and we have
+
+$$
+\begin{align*}
+\frac{1}{2}(x''-x')=4x + \frac{3}{2}(x'-x)  \\
+\text{We multiply by 2} \\
+(x''-x')=8x+3x' -3x \\ 
+x''=4x' + 5x \\
+x'' -4x' - 5x    =0\\
+\end{align*}
+$$
+
+As a higher-order DE we will use the characteristic equation
+
+$$
+\begin{align*}
+r^{2}-4r - 5=0  \\
+\text{By factorization} \\
+r=-5\quad\text{and}\quad r=1
+\end{align*}
+$$
+
+So, the general solution is $x=C_{1}e^{5t}+C_{2}e^{-t}$.
+
+If we substitute $x$ value in the first equation, we have
+
+$$
+\begin{align*}
+y =\frac{1}{2}(x' - x)=\frac{1}{2}(5C_{1}e^{5t}-C_{2}e^{-t}-C_{1}e^{5t}-C_{2}e^{-t})  \\
+=\frac{1}{2}(4C_{1}e^{5t}-2C_{2}e^{-t}) \\
+= 2C_{1}e^{5t}-C_{2}e^{-t}
+\ed{align*}
+$$
+
+Therefore $x=C_{1}e^{5t}+C_{2}e^{-t}$ and $y= 2C_{1}e^{5t}-C_{2}e^{-t}$.
+
+**b)** $x' = -y + t,\quad y' = x - t$
+
+Let's derivate the first equation as
+
+$$
+x'' = -y' + 1\rightarrow y'=1-x''
+$$
+
+And let's substitute in the second one
+
+$$
+1 - x'' = x -t\rightarrow x'' + x = t + 1
+$$
+
+Since is a non-homogeneus higher-order DE, we first solve the homogeneus part
+
+$$
+\begin{align*}
+x'' + x\Rightarrow\quad r^{2}+1\rightarrow\quad r=\pm i \\
+\Rightarrow x_{c}=C_{1}\cos{(t)}+C_{2}\sin{(t)}
+\end{align*}
+$$
+
+For the particular solution we propose $x_{p}=At + B$. Then $x_{p}'=A,\quad x_{p}''=0$, then $x'' + x= 0 + x_{p}=At+B=t+1$, where $A=1,\quad B=1$, therefore $x_{p}=t+1$.
+
+Then $x=C_{1}\cos{(t)}+C_{2}\sin{(t)} + t + 1$. Let's differentiate $x$ and substitute in $y=t- x'$.
+
+$$
+\begin{align*}
+x' = -C_{1}\sin{(t)}+C_{2}\cos{(t)} + 1 \\
+\Rightarrow y=t-x'=t-(-C_{1}\sin{(t)}+C_{2}\cos{(t)} + 1)   \\
+\Rightarrow y=t + C_{1}\sin{(t)}-C_{2}\cos{(t)}-1
+\end{align*}
+$$
+
+**c)** $x' = 3x - y,\quad y' = x + y,\quad x(0) = 1,\quad y(0) = 0$
+
+We have $x=y'-y$, and we substitute in the first equation
+
+$$
+y''-y' = 3y' -3y -y\Rightarrow y''-4y' +4y=0
+$$
+
+We use the characteristic equation as
+
+$$
+r^{2}-4r+4=0\Rightarrow (r-2)^{2}=0
+$$
+
+We have that $r=2$ with multiplicity $2$, so
+
+$$
+y=C_{1}e^{2t}+C_{2}te^{2t}
+$$
+
+We then substitute in $x=y'-y$, then $x=2C_{1}e^{2t}+C_{2}e^{2t}+2C_{2}te^{2t}-C_{1}e^{2t}-C_{2}te^{2t}=C_{1}e^{2t}+C_{2}e^{2t}+C_{2}te^{2t}=e^{2t}(C_{1}+C_{2}+tC_{2})$.
+
+By the IV.
+
+$$
+\begin{align*}
+x(0)=e^{2(0)}(C_{1}+C_{2}+(0)C_{2})=C_{1}+C_{2}=1   \\
+y(0)=C_{1}e^{2(0)}+C_{2}(0)e^{2(0)}=C_{1}=0 \\
+\Rightarrow C_{2}=1
+\end{align*}
+$$
+
+Therefore $x=e^{2t}(t+1)$ and $y=te^{2t}$.
+
+---
+
+## **2.3 General theory**
+
+### **Exercise 2.3**
+
+**a)** Write in matrix form: $x' = 3x - 2y + e^{t},\quad y' = x + 4y - t$.
+
+$$
+\begin{align*}
+\begin{pmatrix}x \\ y\end{pmatrix}'=\begin{pmatrix}3 && -2\\ 1 && 4\end{pmatrix}\begin{pmatrix}x\\ y\end{pmatrix}+\begin{pmatrix}e^{t}\\ -t\end{pmatrix}
+\end{align*}
+$$
+
+**b)** Verify that
+
+$$
+\mathbf{X}_1 = \begin{pmatrix} 1 \\ 2 \end{pmatrix}e^{5t},\qquad \mathbf{X}_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{-t}
+$$
+
+are solutions of $\mathbf{X}' = \begin{pmatrix} 1 & 2 \\ 4 & 3 \end{pmatrix}\mathbf{X}$, compute their Wronskian, and decide whether they form a fundamental set. Write the general solution and a fundamental matrix.
+
+$$
+\begin{align*}
+\mathbf{X}_1 = \begin{pmatrix} 1 \\ 2 \end{pmatrix}e^{5t}   \\
+\mathbf{X}_{1}' = \begin{pmatrix} 5 \\ 10 \end{pmatrix}e^{5t}   \\
+A\mathbf{X}_{1} = \begin{pmatrix} 1 & 2 \\ 4 & 3 \end{pmatrix}\begin{pmatrix} 1 \\ 2 \end{pmatrix}e^{5t}   \\
+=\begin{pmatrix}5\\ 10\end{pmatrix}e^{5t}
+\end{align*}
+$$
+
+Which means it is solution. On the other hand:
+
+$$
+\begin{align*}
+\mathbf{X}_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{-t}   \\
+\mathbf{X}_{1}' = \begin{pmatrix} -1 \\ 1 \end{pmatrix}e^{-t}   \\
+A\mathbf{X}_{2} = \begin{pmatrix} 1 & 2 \\ 4 & 3 \end{pmatrix}\begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{-t}   \\
+=\begin{pmatrix}-1\\ 1\end{pmatrix}e^{5t}
+\end{align*}
+$$
+
+Which means is solution as well.
+
+Let's calculate the Wronskian
+
+$$
+\begin{align*}
+\begin{vmatrix}e^{5t} && e^{-t}\\ 2e^{5t} && -e^{-t}\end{vmatrix}=-e^{4t}-(2e^{4t})=-3e^{4t}\neq 0
+\end{align*}
+$$
+
+So, the general solution is
+
+$$
+\mathbf{X}=C_{1}\begin{pmatrix}1\\ 2\end{pmatrix}e^{5t} + C_{2}\begin{pmatrix}1\\ -1\end{pmatrix}e^{-t}
+$$
+
+Therefore, the fundamental set is 
+
+$$
+\Phi(t)=\begin{pmatrix}e^{5t} && e^{-t}\\ 2e^{5t} && -e^{-t}\end{pmatrix}
+$$
+
+**c)** Use the Wronskian to decide whether each pair is linearly independent on $(-\infty, \infty)$:
+
+1. $\mathbf{X}_1 = \begin{pmatrix} \cos t \\ -\sin t \end{pmatrix},\quad \mathbf{X}_2 = \begin{pmatrix} \sin t \\ \cos t \end{pmatrix}$
+
+$$
+\begin{align*}
+\begin{vmatrix}\cos{(t)} && \sin{(t)} \\ -\sin{(t)} && \cos{(t)} \end{vmatrix}=\cos{(t)}^{2}+\sin{(t)}^{2}=1\neq 0
+\end{align*}
+$$
+
+Therefore are linearly independent.
+
+2. $\mathbf{X}_1 = \begin{pmatrix} e^{t} \\ 2e^{t} \end{pmatrix},\quad \mathbf{X}_2 = \begin{pmatrix} 3e^{t} \\ 6e^{t} \end{pmatrix}$
+
+$$
+\begin{align*}
+\begin{vmatrix}e^{t} && 3e^{t} \\ 2e^{t} && 6e^{t} \end{vmatrix}=6e^{2t}-6e^{2t}=0
+\end{align*}
+$$
+
+Therefore are not linearly independent.
+
+**d)** Using the general solution from (b), solve the IVP with $\mathbf{X}(0) = \begin{pmatrix} 3 \\ 0 \end{pmatrix}$.
+
+Let's recall the General Solution
+
+$$
+\mathbf{X}=C_{1}\begin{pmatrix}1\\ 2\end{pmatrix}e^{5t} + C_{2}\begin{pmatrix}1\\ -1\end{pmatrix}e^{-t}
+$$
+
+Then
+
+$$
+\begin{align*}
+\mathbf{X}(0)=C_{1}\begin{pmatrix}1\\ 2\end{pmatrix}e^{5(0)} + C_{2}\begin{pmatrix}1\\ -1\end{pmatrix}e^{-(0)}=\begin{pmatrix} 3 \\ 0 \end{pmatrix} \\
+\Rightarrow C_{1}\begin{pmatrix}1\\ 2\end{pmatrix} + C_{2}\begin{pmatrix}1\\ -1\end{pmatrix}=\begin{pmatrix} 3 \\ 0 \end{pmatrix}   \\
+\Rightarrow \begin{pmatrix}C_{1}+C_{2}\\ 2C_{1}-C_{2}\end{pmatrix}=\begin{pmatrix} 3 \\ 0 \end{pmatrix}
+\end{align*}
+$$
+
+We have the following equations system
+
+$$
+\begin{align*}
+C_{1}+C_{2}=3   \\
+2C_{1}-C_{2}=0
+\end{align*}
+$$
+
+Where $3C_{1}=3\equiv C_{1}=1$, and $C_{2}=2$. Therefore, the general solution is
+
+$$
+\mathbf{X}=\begin{pmatrix}1\\ 2\end{pmatrix}e^{5t} + 2\begin{pmatrix}1\\ -1\end{pmatrix}e^{-t}=\begin{pmatrix}1\\ 2\end{pmatrix}e^{5t} + \begin{pmatrix}2\\ -2\end{pmatrix}e^{-t}
+$$
+
+---
+
+## **2.4 Homogeneous systems**
+
+### **Exercise 2.4**
+Find the general solution (or the solution of the IVP). For (a), (d) and (f) also classify the equilibrium at the origin.
+
+**a)** $\mathbf{X}' = \begin{pmatrix} 2 & 3 \\ 2 & 1 \end{pmatrix}\mathbf{X}$
+
+**b)** $\mathbf{X}' = \begin{pmatrix} 1 & 1 \\ 4 & -2 \end{pmatrix}\mathbf{X},\quad \mathbf{X}(0) = \begin{pmatrix} 0 \\ 5 \end{pmatrix}$
+
+**c)** $\mathbf{X}' = \begin{pmatrix} 3 & -18 \\ 2 & -9 \end{pmatrix}\mathbf{X}$
+
+**d)** $\mathbf{X}' = \begin{pmatrix} 6 & -1 \\ 5 & 4 \end{pmatrix}\mathbf{X}$
+
+**e)** $\mathbf{X}' = \begin{pmatrix} 1 & -2 & 2 \\ -2 & 1 & -2 \\ 2 & -2 & 1 \end{pmatrix}\mathbf{X}$ (hint: $\lambda = -1$ is a double eigenvalue)
+
+**f)** $\mathbf{X}' = \begin{pmatrix} -1 & 2 \\ -2 & -1 \end{pmatrix}\mathbf{X},\quad \mathbf{X}(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$
+
+---
+
+## **2.5 Eigenvalues and eigenvectors with a CAS**
+
+### **Exercise 2.5**
+Use SymPy (or any CAS) to obtain the eigenvalues and eigenvectors, then write the general solution by hand from the output.
+
+**a)** $\mathbf{X}' = \begin{pmatrix} -4 & 1 & 1 \\ 1 & 5 & -1 \\ 0 & 1 & -3 \end{pmatrix}\mathbf{X}$
+
+**b)** Convert $y''' + 6y'' + 11y' + 6y = 0$ to a first-order system, find the eigenvalues and eigenvectors of its matrix with a CAS, write the general solution of the system, and read off $y(t)$.
+
+---
+
+## **2.6 Nonhomogeneous systems**
+
+### **Exercise 2.6 — Undetermined coefficients**
+
+**a)** $\mathbf{X}' = \begin{pmatrix} -1 & 2 \\ -1 & 1 \end{pmatrix}\mathbf{X} + \begin{pmatrix} -8 \\ 3 \end{pmatrix}$
+
+**b)** $\mathbf{X}' = \begin{pmatrix} 6 & 1 \\ 4 & 3 \end{pmatrix}\mathbf{X} + \begin{pmatrix} 6t \\ -10t + 4 \end{pmatrix}$
+
+**c)** $\mathbf{X}' = \begin{pmatrix} 4 & \frac{1}{3} \\ 9 & 6 \end{pmatrix}\mathbf{X} + \begin{pmatrix} -3 \\ 10 \end{pmatrix}e^{t}$
+
+### **Exercise 2.7 — Variation of parameters**
+
+**a)** $\mathbf{X}' = \begin{pmatrix} 3 & -3 \\ 2 & -2 \end{pmatrix}\mathbf{X} + \begin{pmatrix} 4 \\ -1 \end{pmatrix}$
+
+**b)** $\mathbf{X}' = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\mathbf{X} + \begin{pmatrix} \sec t \\ 0 \end{pmatrix},\quad -\frac{\pi}{2} < t < \frac{\pi}{2}$
+
+---
+
+## **2.7 Laplace transform for systems**
+
+### **Exercise 2.8**
+Solve using the Laplace transform.
+
+**a)** $x' = -x + y,\quad y' = 2x,\quad x(0) = 0,\quad y(0) = 1$
+
+**b)** $x' = x - 2y,\quad y' = 5x - y,\quad x(0) = -1,\quad y(0) = 2$
+
+**c)** $x' = -y,\quad y' = x + \mathcal{U}(t - \pi),\quad x(0) = 0,\quad y(0) = 0$ (here $\mathcal{U}$ is the unit step)
+
+**d)** $x'' + x - y = 0,\quad y'' + y - x = 0,\quad x(0) = 0,\; x'(0) = -2,\; y(0) = 0,\; y'(0) = 1$
+
+---
+
+## **2.8 Applications**
+
+### **Exercise 2.9 — Mixing**
+Tank A and tank B each contain 50 L of liquid. Pure water enters tank A at 3 L/min. Mixture flows from A to B at 4 L/min and from B back to A at 1 L/min; mixture is drained from B at 3 L/min. Initially tank A contains 25 kg of dissolved salt and tank B contains pure water.
+
+**a)** Set up the IVP for the amounts of salt $x_1(t)$, $x_2(t)$.
+
+**b)** Solve it.
+
+**c)** When is the amount of salt in tank B at its maximum, and how much is it?
+
+### **Exercise 2.10 — Coupled springs**
+Two unit masses are connected in a line by three springs with constant $k = 1$ (wall–mass–mass–wall), so that
+
+$$
+x_1'' = -2x_1 + x_2,\qquad x_2'' = x_1 - 2x_2.
+$$
+
+The first mass is displaced one unit and both are released from rest: $x_1(0) = 1$, $x_2(0) = 0$, $x_1'(0) = x_2'(0) = 0$. Find $x_1(t)$, $x_2(t)$ and the natural frequencies of the system.
+
+### **Exercise 2.11 — Electrical network**
+The currents in a two-loop network satisfy
+
+$$
+i_1' = -3i_1 + i_2 + 6,\qquad i_2' = i_1 - 3i_2 + 2,\qquad i_1(0) = i_2(0) = 0.
+$$
+
+Find $i_1(t)$, $i_2(t)$ and the steady-state currents.
+
+---
+
+# **Part 3 — Introduction to Partial Differential Equations**
+
+---
+
+## **3.1 Classical problems**
+
+### **Exercise 3.1**
+Write the boundary value problem (PDE, boundary conditions, initial conditions) that models each situation. Do not solve.
+
+**a)** A thin rod of length $L$ with diffusivity $k$, initial temperature $f(x)$, whose two ends are kept at $0°$.
+
+**b)** The same rod, but with both ends insulated.
+
+**c)** A string of length $L$ fixed at both ends, released from rest from the initial shape $f(x)$.
+
+**d)** The steady-state temperature in a rectangular plate $0 < x < a$, $0 < y < b$ whose left, right and bottom edges are kept at $0°$ and whose top edge is kept at temperature $f(x)$.
+
+---
+
+## **3.2 Classification**
+
+### **Exercise 3.2**
+State the order, and whether the equation is linear or nonlinear; if linear, whether it is homogeneous.
+
+**a)** $u_t = ku_{xx}$
+
+**b)** $u_{xx} + u_{yy} = \sin x$
+
+**c)** $uu_x + u_y = 0$
+
+**d)** $u_{tt} = c^2u_{xx} - u_t$
+
+### **Exercise 3.3**
+Classify as hyperbolic, parabolic or elliptic.
+
+**a)** $u_{xx} + 3u_{xy} + u_{yy} = 0$
+
+**b)** $u_{xx} - 2u_{xy} + u_{yy} = 0$
+
+**c)** $u_{xx} + 2u_{xy} + 5u_{yy} = 0$
+
+**d)** $u_{xx} = 9u_{xy}$
+
+**e)** $u_t = ku_{xx}$
+
+**f)** $yu_{xx} + u_{yy} = 0$ (depends on the region)
+
+---
+
+## **3.3 Concept of solution. Integral surfaces**
+
+### **Exercise 3.4**
+Verify that the given function is a solution of the PDE.
+
+**a)** $u = e^{-4t}\sin 2x$;  $u_t = u_{xx}$
+
+**b)** $u = \sin(x - ct) + (x + ct)^2$;  $u_{tt} = c^2u_{xx}$
+
+**c)** $u = \ln(x^2 + y^2)$;  $u_{xx} + u_{yy} = 0$ for $(x,y) \neq (0,0)$
+
+**d)** $u = x^2 - y^2$;  $u_{xx} + u_{yy} = 0$
+
+### **Exercise 3.5**
+**a)** Show that $z = f(x^2 + y^2)$ is an integral surface of $yz_x - xz_y = 0$ for every differentiable $f$. What kind of surfaces are these?
+
+**b)** Show that $u = f\left(\dfrac{y}{x}\right)$ satisfies $xu_x + yu_y = 0$ for every differentiable $f$.
+
+---
+
+## **3.4 Easily integrable equations**
+
+### **Exercise 3.6**
+Find the general solution $u(x,y)$ by integration.
+
+**a)** $u_x = 2xy$
+
+**b)** $u_{xy} = 0$
+
+**c)** $u_{yy} = 6y$
+
+**d)** $u_{xy} = x + y$
+
+**e)** $u_{xx} - u = 0$
+
+**f)** $u_{xy} + u_x = 0$
+
+**g)** $u_x = 3x^2 + y,\quad u(0,y) = \sin y$
+
+---
+
+## **3.5 Linear second-order equations**
+
+### **Exercise 3.7**
+**a)** Verify that $u_1 = e^{-t}\sin x$ and $u_2 = e^{-4t}\sin 2x$ solve $u_t = u_{xx}$, and check directly that $u = 3u_1 - 5u_2$ is also a solution. Which principle does this illustrate?
+
+**b)** Find the general solution of $u_{xx} - 3u_{xy} + 2u_{yy} = 0$ by trying $u = f(y + mx)$.
+
+**c)** Find the general solution of $u_{xx} - 2u_{xy} + u_{yy} = 0$.
+
+---
+
+## **3.6 Separation of variables**
+
+### **Exercise 3.8 — Product solutions**
+Find product solutions $u = X(x)Y(y)$.
+
+**a)** $u_x = u_y$
+
+**b)** $xu_x = yu_y$
+
+### **Exercise 3.9 — Heat equation (parabolic)**
+
+**a)** $u_t = u_{xx},\; 0 < x < \pi;\quad u(0,t) = u(\pi,t) = 0;\quad u(x,0) = 3\sin 2x - \sin 5x$
+
+**b)** $u_t = u_{xx},\; 0 < x < \pi;\quad u(0,t) = u(\pi,t) = 0;\quad u(x,0) = 100$
+
+**c)** $u_t = u_{xx},\; 0 < x < \pi;\quad u_x(0,t) = u_x(\pi,t) = 0;\quad u(x,0) = x$. What is the limit of $u$ as $t \to \infty$?
+
+### **Exercise 3.10 — Wave equation (hyperbolic)**
+
+**a)** $u_{tt} = 4u_{xx},\; 0 < x < \pi;\quad u(0,t) = u(\pi,t) = 0;\quad u(x,0) = \sin 3x,\; u_t(x,0) = 2\sin x$
+
+**b)** $u_{tt} = u_{xx},\; 0 < x < \pi;\quad u(0,t) = u(\pi,t) = 0;\quad u(x,0) = x(\pi - x),\; u_t(x,0) = 0$
+
+### **Exercise 3.11 — Laplace's equation (elliptic)**
+On the square $0 < x < \pi$, $0 < y < \pi$ with $u(0,y) = u(\pi,y) = 0$ and $u(x,0) = 0$:
+
+**a)** $u(x,\pi) = \sin x$
+
+**b)** $u(x,\pi) = 100$
+
+---
+
+## **3.7 Boundary value problems with the Laplace transform**
+
+### **Exercise 3.12**
+Solve using the Laplace transform in $t$.
+
+**a)** $u_t = u_{xx},\; 0 < x < 1;\quad u(0,t) = u(1,t) = 0;\quad u(x,0) = 3\sin 2\pi x$
+
+**b)** $u_{tt} = 4u_{xx},\; 0 < x < 1;\quad u(0,t) = u(1,t) = 0;\quad u(x,0) = 0,\; u_t(x,0) = 2\sin 3\pi x$
+
+**c)** Semi-infinite string: $u_{tt} = 4u_{xx},\; x > 0,\; t > 0;\quad u(0,t) = \sin t;\quad u(x,0) = 0,\; u_t(x,0) = 0;\quad u$ bounded as $x \to \infty$.
+
+**d)** Semi-infinite rod: $u_t = u_{xx},\; x > 0,\; t > 0;\quad u(0,t) = u_0;\quad u(x,0) = u_1;\quad u$ bounded as $x \to \infty$ ($u_0, u_1$ constants). Use $\mathcal{L}^{-1}\left\{\dfrac{e^{-a\sqrt{s}}}{s}\right\} = \operatorname{erfc}\left(\dfrac{a}{2\sqrt{t}}\right)$.
+
+---
+
+## **3.8 Applications**
+
+### **Exercise 3.13 — Vibrations**
+A string of length 2 m is fixed at both ends; waves travel along it with speed $c = 3$ m/s. It is released from rest from the shape
+
+$$
+u(x,0) = 0.1\sin\frac{\pi x}{2} + 0.02\sin\frac{3\pi x}{2}.
+$$
+
+**a)** Find $u(x,t)$.
+
+**b)** Find the fundamental frequency (in Hz) and the frequency of the other mode present.
+
+**c)** Where are the nodes of the higher mode?
+
+### **Exercise 3.14 — Heat flow**
+A rod of length 1 with $k = 1$ is initially at $0°$. From $t = 0$ on, the end $x = 0$ is kept at $0°$ and the end $x = 1$ at $100°$.
+
+**a)** Find the steady-state temperature.
+
+**b)** Find $u(x,t)$.
+
+### **Exercise 3.15 — Potential**
+Find the bounded electrostatic potential $u(x,y)$ in the semi-infinite strip $0 < x < \pi$, $y > 0$, if the two vertical sides are grounded, $u(0,y) = u(\pi,y) = 0$, and the base is held at constant potential $u(x,0) = V_0$.
+
+---
