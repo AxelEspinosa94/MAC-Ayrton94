@@ -313,15 +313,104 @@ Find the general solution (or the solution of the IVP). For (a), (d) and (f) als
 
 **a)** $\mathbf{X}' = \begin{pmatrix} 2 & 3 \\ 2 & 1 \end{pmatrix}\mathbf{X}$
 
+$$
+\begin{align*}
+|A-\lambda I|=\left|\begin{pmatrix}2 & 3\\ 2 & 1\end{pmatrix}-\lambda\begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix}\right|  \\
+\Rightarrow |A-\lambda I|=\begin{vmatrix}2-\lambda & 3\\ 2 & 1-\lambda\end{vmatrix} \\
+\Rightarrow |A-\lambda I|=(2-\lambda)(1-\lambda) -6=2-2\lambda-\lambda+\lambda^{2}-6=\lambda^{2}-3\lambda-4=0   \\
+\Rightarrow \lambda^{2}-3\lambda-4=(\lambda-4)(\lambda+1)   \\  
+\equiv \lambda=4\quad \lambda=-1
+\end{align*}
+$$
+
+- $\lambda_{1}=4\rightarrow (A-4I)\mathbf{K}=\begin{pmatrix}2-4 & 3\\ 2 & 1-4\end{pmatrix}\mathbf{K}=\begin{pmatrix}-2 & 3\\ 2 & -3\end{pmatrix}\mathbf{K}=\begin{pmatrix}-2k_{1}+3k_{2}\\ 2k_{1}-k_{2}\end{pmatrix}=0$, which means $\mathbf{K}=\begin{pmatrix}3\\ 2\end{pmatrix}$
+
+- $\lambda_{1}=-1\rightarrow (A+I)\mathbf{K}=\begin{pmatrix}2+1 & 3\\ 2 & 1+1\end{pmatrix}\mathbf{K}=\begin{pmatrix}3 & 3\\ 2 & 2\end{pmatrix}\mathbf{K}=\begin{pmatrix}3k_{1}+3k_{2}\\ 2k_{1}+2k_{2}\end{pmatrix}=0$, which means $k_{1}=-k_{2}$ $\mathbf{K}=\begin{pmatrix}1\\ -1\end{pmatrix}$
+
+$$
+\mathbf{X}=C_{1}\begin{pmatrix}3\\ 2\end{pmatrix}e^{4t} + C_{2}\begin{pmatrix}1\\ -1\end{pmatrix}e^{-t}
+$$
+
 **b)** $\mathbf{X}' = \begin{pmatrix} 1 & 1 \\ 4 & -2 \end{pmatrix}\mathbf{X},\quad \mathbf{X}(0) = \begin{pmatrix} 0 \\ 5 \end{pmatrix}$
+
+$$
+\begin{align*}
+|A-\lambda I|=\left|\begin{pmatrix}1 & 1\\ 4 & -2\end{pmatrix}-\lambda\begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix}\right|  \\
+\Rightarrow |A-\lambda I|=\begin{vmatrix}1-\lambda & 1\\ 4 & -2-\lambda\end{vmatrix} \\
+\Rightarrow |A-\lambda I|=(1-\lambda)(-2-\lambda) -4 = -2-\lambda+2\lambda+\lambda^{2}-4=\lambda^{2}+\lambda-6=0   \\
+\Rightarrow \lambda^{2}+\lambda-6=(\lambda+3)(\lambda-2)   \\  
+\equiv \lambda=-3\quad \lambda=2
+\end{align*}
+$$
+
+- $\lambda_{1}=-3\rightarrow (A+3I)\mathbf{K}=\begin{pmatrix}1+3 & 1\\ 4 & -2+3\end{pmatrix}\mathbf{K}=\begin{pmatrix}4 & 1\\ 4 & 1\end{pmatrix}\mathbf{K}=\begin{pmatrix}4k_{1}+k_{2}\\ 4k_{1}-k_{2}\end{pmatrix}=0$, which means $\mathbf{K}=\begin{pmatrix}1\\ 1\end{pmatrix}$
+
+- $\lambda_{1}=2\rightarrow (A-2I)\mathbf{K}=\begin{pmatrix}1-2 & 1\\ 4 & -2-2\end{pmatrix}\mathbf{K}=\begin{pmatrix}-1 & 1\\ 4 & -4\end{pmatrix}\mathbf{K}=\begin{pmatrix}-k_{1}+k_{2}\\ 4k_{1}-4k_{2}\end{pmatrix}=0$, which means $\mathbf{K}=\begin{pmatrix}1\\ -4\end{pmatrix}$
+
+$$
+\mathbf{X}=C_{1}\begin{pmatrix}1\\ 1\end{pmatrix}e^{-3t} + C_{2}\begin{pmatrix}1\\ -4\end{pmatrix}e^{2t}
+$$
 
 **c)** $\mathbf{X}' = \begin{pmatrix} 3 & -18 \\ 2 & -9 \end{pmatrix}\mathbf{X}$
 
+$$
+\begin{align*}
+|A-\lambda I|=\left|\begin{pmatrix} 3 & -18 \\ 2 & -9 \end{pmatrix}-\lambda\begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix}\right|  \\
+\Rightarrow |A-\lambda I|=\begin{vmatrix}3-\lambda & -18\\ 2 & -9-\lambda\end{vmatrix} \\
+\Rightarrow |A-\lambda I|=(3-\lambda)(-9-\lambda) + 36 = -27 - 3\lambda + 9\lambda + \lambda^{2} + 36 = \lambda^{2} + 6\lambda + 9 = 0   \\
+\Rightarrow \lambda^{2} + 6\lambda +9 = (\lambda+3)^{2} = 0   \\  
+\equiv \lambda=-3\quad\text{double}
+\end{align*}
+$$
+
+- $\lambda =-3\rightarrow (A+3I)\mathbf{K}=\begin{pmatrix}3+3 & -18\\ 2 & -9+3\end{pmatrix}\mathbf{K}=\begin{pmatrix}6 & -18\\ 2 & -6\end{pmatrix}\mathbf{K}=0$, which means $\mathbf{K}=\begin{pmatrix}3\\ 1\end{pmatrix}$
+
+The generalized eigenvector is $(A+3I)\mathbf{P}=K$, which means $6p_1 - 18p_2 = 3$ and $2p_1 -6p_2=1$, if $p_2 = 0$, then $p_1=\frac{1}{2}$, therefore
+
+$$
+\mathbf{X}=C_{1}\begin{pmatrix}3\\ 1\end{pmatrix}e^{-3t} + C_{2}\left[\begin{pmatrix}3\\ 1\end{pmatrix}te^{-3t} + \begin{pmatrix}\frac{1}{2}\\ 0\end{pmatrix}e^{-3t}\right]
+$$
+
 **d)** $\mathbf{X}' = \begin{pmatrix} 6 & -1 \\ 5 & 4 \end{pmatrix}\mathbf{X}$
+
+$\lambda^2 - 10\lambda + 29 = 0 \Rightarrow \lambda = 5 \pm 2i$.
+
+For $\lambda = 5 + 2i$: first row of $(A - \lambda I)\mathbf{K} = \mathbf{0}$ is $(1 - 2i)k_1 - k_2 = 0$, so $\mathbf{K} = \begin{pmatrix} 1 \\ 1 - 2i \end{pmatrix}$, with $\mathbf{B}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$, $\mathbf{B}_2 = \begin{pmatrix} 0 \\ -2 \end{pmatrix}$.
+
+$$
+\mathbf{X} = c_1e^{5t}\begin{pmatrix} \cos 2t \\ \cos 2t + 2\sin 2t \end{pmatrix} + c_2e^{5t}\begin{pmatrix} \sin 2t \\ \sin 2t - 2\cos 2t \end{pmatrix}
+$$
+
+Complex eigenvalues with $\alpha = 5 > 0$ → **unstable spiral (spiral source)**.
 
 **e)** $\mathbf{X}' = \begin{pmatrix} 1 & -2 & 2 \\ -2 & 1 & -2 \\ 2 & -2 & 1 \end{pmatrix}\mathbf{X}$ (hint: $\lambda = -1$ is a double eigenvalue)
 
+$\det(A - \lambda I) = -(\lambda + 1)^2(\lambda - 5)$.
+
+- $\lambda = -1$: $A + I = \begin{pmatrix} 2 & -2 & 2 \\ -2 & 2 & -2 \\ 2 & -2 & 2 \end{pmatrix}$, a single equation $k_1 - k_2 + k_3 = 0$ → two independent eigenvectors: $\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$, $\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$.
+- $\lambda = 5$: $A - 5I = \begin{pmatrix} -4 & -2 & 2 \\ -2 & -4 & -2 \\ 2 & -2 & -4 \end{pmatrix} \Rightarrow \mathbf{K} = \begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}$.
+
+$$
+\mathbf{X} = c_1\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}e^{-t} + c_2\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}e^{-t} + c_3\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}e^{5t}
+$$
+
+(The repeated eigenvalue is not defective because $A$ is symmetric, so no $te^{-t}$ term appears.)
+
 **f)** $\mathbf{X}' = \begin{pmatrix} -1 & 2 \\ -2 & -1 \end{pmatrix}\mathbf{X},\quad \mathbf{X}(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$
+
+For $\lambda = -1 + 2i$: $-2ik_1 + 2k_2 = 0 \Rightarrow \mathbf{K} = \begin{pmatrix} 1 \\ i \end{pmatrix}$, $\mathbf{B}_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$, $\mathbf{B}_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$.
+
+$$
+\mathbf{X} = c_1e^{-t}\begin{pmatrix} \cos 2t \\ -\sin 2t \end{pmatrix} + c_2e^{-t}\begin{pmatrix} \sin 2t \\ \cos 2t \end{pmatrix}
+$$
+
+$\mathbf{X}(0) = \begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$:
+
+$$
+\mathbf{X} = e^{-t}\begin{pmatrix} \cos 2t \\ -\sin 2t \end{pmatrix}
+$$
+
+$\alpha = -1 < 0$ → **stable spiral (spiral sink)**, asymptotically stable.
 
 ---
 
