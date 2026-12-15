@@ -25,6 +25,21 @@
 
 ---
 
+> **Running example.** Many examples in Units 1 and 2 use the **house graph** $H$: vertices $1, \dots, 5$ and edges
+> $$e_1 = 12,\quad e_2 = 23,\quad e_3 = 34,\quad e_4 = 41,\quad e_5 = 15,\quad e_6 = 25.$$
+> ```
+>        5
+>       / \
+>    e5/   \e6
+>     /     \
+>    1 ——e1—— 2
+>    |         |
+>  e4|         |e2
+>    |         |
+>    4 ——e3—— 3
+> ```
+> A square $1\,2\,3\,4$ with a "roof" vertex $5$ joined to $1$ and $2$: $n = 5$, $e = 6$.
+
 ## **1.1 Graphs, digraphs, multigraphs, pseudographs**
 
 ### **Definition 1.1**
@@ -42,6 +57,18 @@ A **graph** *(gráfica)* $G = (V, E)$ consists of a nonempty finite set $V$ of *
 
 In a digraph the arc $(u, v)$ goes **from** $u$ (tail) **to** $v$ (head). Two arcs are parallel only if they have the same tail and the same head; $(u,v)$ and $(v,u)$ are not parallel.
 
+### **Example 1.2**
+
+Classify each object on $V = \{a, b, c\}$:
+
+1. $E = \{ab, bc, ca\}$: unordered pairs, no repeats, no loops → **simple graph** (the triangle $K_3$).
+2. $E = \{ab, ab, bc\}$: the edge $ab$ appears twice (parallel edges), no loops → **multigraph**.
+3. $E = \{ab, bc, cc\}$: $cc$ is a loop → **pseudograph** (also called general graph).
+4. $E = \{(a,b), (b,a), (b,c)\}$: ordered pairs. $(a,b)$ and $(b,a)$ have opposite directions, so they are **not** parallel → **digraph** (simple).
+5. $E = \{(a,b), (a,b), (b,c)\}$: two arcs with the same tail and head → **multidigraph**.
+
+How to decide: first ask *ordered or unordered?* (digraph or graph), then *repeated pairs?* (multi-), then *loops?* (pseudo-).
+
 ## **1.2 Incidence and adjacency**
 
 - An edge $e = uv$ is **incident** *(incidente)* with its end vertices $u$ and $v$.
@@ -49,6 +76,15 @@ In a digraph the arc $(u, v)$ goes **from** $u$ (tail) **to** $v$ (head). Two ar
 - Two edges are **adjacent** if they share an end vertex.
 
 Incidence relates a vertex with an edge; adjacency relates two objects of the same kind.
+
+### **Example 1.3**
+
+In the house graph $H$:
+
+- $e_5 = 15$ is incident with vertices $1$ and $5$.
+- Vertices $1$ and $2$ are adjacent (edge $e_1$); vertices $1$ and $3$ are **not** adjacent (no edge $13$).
+- Edges $e_1 = 12$ and $e_6 = 25$ are adjacent (common vertex $2$); $e_1$ and $e_3 = 34$ are not adjacent.
+- The edges incident with vertex $1$ are $e_1, e_4, e_5$.
 
 ## **1.3 Degree of a vertex**
 
@@ -58,9 +94,25 @@ The **degree** *(grado)* $d(v)$ is the number of edges incident with $v$, **a lo
 - In a digraph: **out-degree** $d^+(v)$ (arcs leaving $v$) and **in-degree** $d^-(v)$ (arcs entering $v$).
 - **Degree sequence**: the degrees listed in non-increasing order.
 
+### **Example 1.4**
+
+*House graph.* $d(1) = 3$ ($e_1, e_4, e_5$), $d(2) = 3$, $d(3) = 2$, $d(4) = 2$, $d(5) = 2$. Degree sequence: $3, 3, 2, 2, 2$. No isolated or pendant vertices.
+
+*Pseudograph* with edges $ab, ab, bc, cc$: $d(a) = 2$, $d(b) = 3$, $d(c) = 1 + 2 = 3$ (the loop counts twice).
+
+*Digraph* $D$ with arcs $(1,2), (2,1), (2,3), (3,4), (4,3)$:
+
+| $v$ | $d^+(v)$ (out) | $d^-(v)$ (in) |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 | 2 | 1 |
+| 3 | 1 | 2 |
+| 4 | 1 | 1 |
+| **sum** | **5** | **5** |
+
 ## **1.4 Theorems**
 
-### **Theorem 1.2 (Handshaking lemma — *lema del apretón de manos*)**
+### **Theorem 1.5 (Handshaking lemma — *lema del apretón de manos*)**
 
 $$
 \sum_{v \in V} d(v) = 2e.
@@ -68,19 +120,26 @@ $$
 
 **Proof.** Each edge contributes exactly 2 to the sum: one for each end (a loop contributes 2 to the same vertex). ∎
 
-For digraphs: $\sum d^+(v) = \sum d^-(v) = e$.
+For digraphs: $\sum d^+(v) = \sum d^-(v) = e$ (see the table of Example 1.4: both columns add up to $e = 5$).
 
-### **Corollary 1.3 (Odd vertices)**
+### **Corollary 1.6 (Odd vertices)**
 
 In every graph the number of vertices of odd degree is **even**.
 
 **Proof.** Split the sum: $\sum_{d(v)\text{ even}} d(v) + \sum_{d(v)\text{ odd}} d(v) = 2e$. The first sum and the total are even, so the second is even. A sum of odd numbers is even only if it has an even number of terms. ∎
 
-### **Corollary 1.4**
+### **Corollary 1.7**
 
 A $k$-regular graph on $n$ vertices has $e = \dfrac{nk}{2}$ edges; in particular $nk$ must be even.
 
-### **Algorithm 1.5 (Havel–Hakimi)**
+### **Example 1.8**
+
+1. *House graph:* $3 + 3 + 2 + 2 + 2 = 12 = 2 \cdot 6$ ✓, and it has two odd vertices ($1$ and $2$): an even number ✓.
+2. *Can a graph have degrees $3, 3, 3, 2, 1$?* The sum is $12$, even, so the handshaking lemma does not rule it out (it would have $6$ edges). The number of odd vertices is $4$, even ✓. Possible so far; Havel–Hakimi (below) decides for simple graphs.
+3. *Is there a 3-regular graph on 7 vertices?* $nk = 21$ is odd, so **no** (Corollary 1.7).
+4. *A graph has 10 edges and every vertex has degree 4. How many vertices?* $4n = 2 \cdot 10$, so $n = 5$ (it is $K_5$).
+
+### **Algorithm 1.9 (Havel–Hakimi)**
 
 A sequence is **graphical** *(gráfica)* if it is the degree sequence of some **simple** graph.
 
@@ -96,13 +155,27 @@ A sequence is **graphical** *(gráfica)* if it is the degree sequence of some **
 
 To **build** the graph, undo the steps from the last sequence back to the first: each step adds a new vertex joined to the vertices whose degrees were reduced.
 
-**Example 1.6.** $4, 3, 3, 2, 2$ (sum 14, even).
+### **Example 1.10**
+
+$4, 3, 3, 2, 2$ (sum 14, even).
 
 $$
 4,3,3,2,2 \;\to\; 2,2,1,1 \;\to\; 1,0,1 \;\text{(sort: } 1,1,0) \;\to\; 0,0
 $$
 
 All zeros: graphical.
+
+### **Example 1.11**
+
+$5, 5, 4, 3, 2, 1$ (sum 20, even; $d_1 = 5 \le n - 1 = 5$, so the quick checks pass).
+
+$$
+5,5,4,3,2,1 \;\to\; 4,3,2,1,0 \;\to\; 2,1,0,-1
+$$
+
+A negative number appears: **not graphical**. (Intuition: the two vertices of degree 5 must be joined to all the others, so the last vertex would have degree at least 2, not 1.)
+
+And $3, 3, 3, 2, 1$ from Example 1.8: $\;3,3,3,2,1 \to 2,2,1,1 \to 1,0,1 \;(\text{sort } 1,1,0) \to 0,0$: graphical.
 
 ## **1.5 Types of edges**
 
@@ -114,6 +187,10 @@ All zeros: graphical.
 | **In series** *(en serie)* | two adjacent edges whose common vertex has degree exactly 2 |
 
 Merging two edges in series into one (or the reverse, inserting a vertex of degree 2 in an edge, called **subdivision**) does not change planarity; this is used in Kuratowski's theorem (6.4).
+
+### **Example 1.12**
+
+In the house graph, vertex $3$ has degree 2, so $e_2 = 23$ and $e_3 = 34$ are **in series**; the same holds for $e_3, e_4$ (vertex 4) and for $e_5, e_6$ (vertex 5). Edges $e_1$ and $e_5$ are adjacent (vertex 1) but **not** in series, because $d(1) = 3$. Merging $e_5, e_6$ into one edge $12$ would create a pair of **parallel** edges with $e_1$.
 
 ## **1.6 Types of graphs**
 
@@ -134,11 +211,11 @@ Merging two edges in series into one (or the reverse, inserting a vertex of degr
 | **Induced subgraph** *(subgráfica inducida)* | chosen vertices and **all** edges of $G$ among them | |
 | **Complement** $\overline{G}$ | same vertices; $uv$ is an edge iff it is not an edge of $G$ | $e(G) + e(\overline{G}) = \binom{n}{2}$ |
 
-### **Theorem 1.7 (Bipartite characterization)**
+### **Theorem 1.13 (Bipartite characterization)**
 
 A graph is bipartite **iff** it contains no cycle of odd length.
 
-### **Theorem 1.8 (Characterizations of trees)**
+### **Theorem 1.14 (Characterizations of trees)**
 
 For a graph $T$ with $n$ vertices the following are equivalent:
 
@@ -150,9 +227,24 @@ For a graph $T$ with $n$ vertices the following are equivalent:
 
 Every tree with $n \ge 2$ has at least two leaves.
 
+### **Example 1.15 (classifying the house graph)**
+
+| Question | Answer | Why |
+|---|---|---|
+| Simple? | yes | no loops, no parallel edges |
+| Regular? | no | degrees $3, 3, 2, 2, 2$ |
+| Complete? | no | $e = 6 < \binom{5}{2} = 10$ |
+| Connected? | yes | the square plus the roof reach every vertex |
+| Bipartite? | **no** | it has the odd cycle (triangle) $1\,2\,5$ (Theorem 1.13) |
+| Tree? | no | $e = 6 \ne n - 1 = 4$ (it has cycles) |
+
+*Complement.* $\overline{H}$ has $10 - 6 = 4$ edges: the pairs of $\{1,\dots,5\}$ that are **not** edges of $H$, namely $13, 24, 35, 45$. They form the path $1 - 3 - 5 - 4 - 2$, so $\overline{H} \cong P_5$: a **tree** (connected, $e = n - 1$), hence bipartite with $X = \{1, 5, 2\}$, $Y = \{3, 4\}$.
+
+*Subgraphs.* Deleting $e_5$ and $e_6$ gives a spanning subgraph (all 5 vertices kept; vertex 5 becomes isolated). The subgraph **induced** by $\{1, 2, 5\}$ must contain all the edges of $H$ among these vertices: $e_1, e_5, e_6$, the triangle $K_3$.
+
 ## **1.7 Isomorphism**
 
-### **Definition 1.9**
+### **Definition 1.16**
 
 $G$ and $H$ are **isomorphic** *(isomorfas)*, $G \cong H$, if there is a bijection $f\colon V(G) \to V(H)$ such that $uv \in E(G) \iff f(u)f(v) \in E(H)$.
 
@@ -173,6 +265,37 @@ $G$ and $H$ are **isomorphic** *(isomorfas)*, $G \cong H$, if there is a bijecti
 
 A graph is **self-complementary** if $G \cong \overline{G}$; then $e = \frac{1}{2}\binom{n}{2}$, which forces $n \equiv 0$ or $1 \pmod 4$.
 
+**Recommended order of checks** (cheapest first): $n$ and $e$ → degree sequence → connected? → triangles / short cycles → bipartite? Only if everything agrees, look for the bijection, matching vertices of equal degree whose neighbors also have matching degrees.
+
+### **Example 1.17 (not isomorphic)**
+
+$G = C_6$ (a hexagon) and $H = $ two disjoint triangles. Both have $n = 6$, $e = 6$ and degree sequence $2,2,2,2,2,2$, so the first checks agree. But:
+
+- $G$ is connected and $H$ has 2 components, **or**
+- $H$ has triangles and $G$ has none.
+
+One differing invariant is enough: $G \not\cong H$.
+
+### **Example 1.18 (isomorphic)**
+
+$G = C_5$ with edges $12, 23, 34, 45, 51$, and $H$ on $\{a, b, c, d, e\}$ with edges $ac, ce, eb, bd, da$ (a five-pointed star). Both are 2-regular with 5 vertices and 5 edges, connected, with no triangles. Follow the edges of $H$ as a closed walk: $a \to c \to e \to b \to d \to a$. Map $G$'s cycle onto it:
+
+$$
+f(1) = a,\quad f(2) = c,\quad f(3) = e,\quad f(4) = b,\quad f(5) = d.
+$$
+
+Check **every** edge:
+
+| Edge of $G$ | Image | In $E(H)$? |
+|---|---|---|
+| $12$ | $ac$ | ✓ |
+| $23$ | $ce$ | ✓ |
+| $34$ | $eb$ | ✓ |
+| $45$ | $bd$ | ✓ |
+| $51$ | $da$ | ✓ |
+
+$f$ is a bijection and preserves all 5 edges (and $e(G) = e(H)$, so non-edges are preserved too): $G \cong H$. In fact $H = \overline{C_5}$, so $C_5$ is self-complementary ($n = 5 \equiv 1 \pmod 4$ ✓).
+
 ## **1.8 Walks, paths and circuits**
 
 A sequence $v_0, e_1, v_1, e_2, \dots, e_k, v_k$ where each $e_i$ joins $v_{i-1}$ and $v_i$. Its **length** is the number of edges $k$. It is **closed** *(cerrado)* if $v_0 = v_k$ and **open** *(abierto)* otherwise.
@@ -189,13 +312,27 @@ A sequence $v_0, e_1, v_1, e_2, \dots, e_k, v_k$ where each $e_i$ joins $v_{i-1}
 
 In a digraph the same notions are **directed** when every arc is traversed from tail to head, and **undirected** (semi-walk, semi-path) when directions are ignored.
 
-### **Theorem 1.10**
+### **Theorem 1.19**
 
 1. Every $u$–$v$ walk contains a $u$–$v$ path.
 2. If $\delta(G) \ge 2$ then $G$ contains a cycle.
 3. A simple graph with $n$ vertices and $k$ components has at most $\dfrac{(n-k)(n-k+1)}{2}$ edges.
 
 The **distance** $d(u,v)$ is the length of a shortest $u$–$v$ path; the **girth** is the length of a shortest cycle.
+
+### **Example 1.20**
+
+Classify each sequence of vertices in the house graph (check repeated **edges** first, then repeated **vertices**):
+
+| Sequence | Edges used | Repeated edge? | Repeated vertex? | Type (length) |
+|---|---|---|---|---|
+| $5,1,2,5,1$ | $e_5, e_1, e_6, e_5$ | yes ($e_5$) | yes | walk (4) |
+| $5,1,2,3,4,1$ | $e_5, e_1, e_2, e_3, e_4$ | no | yes ($1$) | trail, open (5) |
+| $3,2,1,5$ | $e_2, e_1, e_5$ | no | no | path (3) |
+| $1,2,3,4,1$ | $e_1, e_2, e_3, e_4$ | no | only start = end | cycle (4) |
+| $1,2,5,1$ | $e_1, e_6, e_5$ | no | only start = end | cycle (3) |
+
+Also: $d(3, 5) = 2$ (path $3, 2, 5$), and the girth of $H$ is $3$ (the triangle $1\,2\,5$). Since $\delta(H) = 2$, Theorem 1.19(2) guarantees a cycle ✓. The trail $5,1,2,3,4,1$ contains the path $5, 1$ from $5$ to $1$ (Theorem 1.19(1): cut out the closed part $1,2,3,4,1$).
 
 ---
 
@@ -213,7 +350,7 @@ $$
 a_{ij} = \text{number of edges joining } v_i \text{ and } v_j
 $$
 
-(for digraphs: number of arcs **from** $v_i$ **to** $v_j$).
+(for digraphs: number of arcs **from** $v_i$ **to** $v_j$). A loop at $v_i$ is recorded on the diagonal, $a_{ii} = $ number of loops at $v_i$ (some books write 2 per loop: check your professor's convention).
 
 **Properties (simple undirected graph)**
 
@@ -235,9 +372,47 @@ The entry $(i,j)$ of $A^k$ is the number of walks of length $k$ from $v_i$ to $v
 - $d(v_i, v_j)$ is the smallest $k$ with $(A^k)_{ij} \ne 0$.
 - $G$ is connected iff $(I + A)^{n-1}$ has no zero entry.
 
+### **Example 2.3**
+
+For the house graph (rows and columns in the order $1, 2, 3, 4, 5$): $a_{ij} = 1$ exactly for the pairs $12, 23, 34, 41, 15, 25$ (and their mirror images).
+
+$$
+A = \begin{pmatrix}
+0 & 1 & 0 & 1 & 1 \\
+1 & 0 & 1 & 0 & 1 \\
+0 & 1 & 0 & 1 & 0 \\
+1 & 0 & 1 & 0 & 0 \\
+1 & 1 & 0 & 0 & 0
+\end{pmatrix},\qquad
+A^2 = \begin{pmatrix}
+3 & 1 & 2 & 0 & 1 \\
+1 & 3 & 0 & 2 & 1 \\
+2 & 0 & 2 & 0 & 1 \\
+0 & 2 & 0 & 2 & 1 \\
+1 & 1 & 1 & 1 & 2
+\end{pmatrix},\qquad
+A^3 = \begin{pmatrix}
+2 & 6 & 1 & 5 & 4 \\
+6 & 2 & 5 & 1 & 4 \\
+1 & 5 & 0 & 4 & 2 \\
+5 & 1 & 4 & 0 & 2 \\
+4 & 4 & 2 & 2 & 2
+\end{pmatrix}.
+$$
+
+*How to compute one entry:* $(A^2)_{13}$ = row 1 of $A$ times column 3 of $A$ $= 0\cdot0 + 1\cdot1 + 0\cdot0 + 1\cdot1 + 1\cdot0 = 2$.
+
+**Reading the matrices**
+
+- Row sums of $A$: $3, 3, 2, 2, 2$ = the degrees ✓. Diagonal of $A^2$: $3, 3, 2, 2, 2$ = the degrees again, and $\operatorname{tr}(A^2) = 12 = 2e$ ✓.
+- $(A^2)_{13} = 2$: two walks of length 2 from 1 to 3, namely $1,2,3$ and $1,4,3$. Since $a_{13} = 0$, $d(1,3) = 2$.
+- $(A^2)_{14} = 0$: no walk of length 2 from 1 to 4 (but $a_{14} = 1$, they are adjacent).
+- $(A^3)_{12} = 6$: the walks of length 3 from 1 to 2 are $1,2,1,2$; $1,4,1,2$; $1,5,1,2$; $1,2,3,2$; $1,4,3,2$; $1,2,5,2$.
+- $\operatorname{tr}(A^3) = 2+2+0+0+2 = 6$, so the number of triangles is $6/6 = 1$ (the triangle $1\,2\,5$). $(A^3)_{33} = 0$: vertex 3 lies on no triangle.
+
 ## **2.2 Incidence matrix**
 
-### **Definition 2.3**
+### **Definition 2.4**
 
 For vertices $v_1, \dots, v_n$ and edges $e_1, \dots, e_m$, the **incidence matrix** *(matriz de incidencia)* is the $n \times m$ matrix $M = [m_{ij}]$:
 
@@ -252,9 +427,106 @@ For vertices $v_1, \dots, v_n$ and edges $e_1, \dots, e_m$, the **incidence matr
 - $MM^{T} = D + A$ (undirected), where $D$ is the diagonal matrix of degrees.
 - **Rank:** over $\mathbb{Z}_2$ (and for the directed version, over $\mathbb{R}$) the rank is $n - k$, with $k$ the number of components. A connected graph has rank $n - 1$: deleting any one row gives the **reduced incidence matrix**.
 
+### **Example 2.5**
+
+House graph. Rows = vertices, columns = edges; column $e_j$ has a 1 in the rows of the two ends of $e_j$:
+
+$$
+M = \begin{array}{c|cccccc}
+ & e_1 & e_2 & e_3 & e_4 & e_5 & e_6 \\ \hline
+1 & 1 & 0 & 0 & 1 & 1 & 0 \\
+2 & 1 & 1 & 0 & 0 & 0 & 1 \\
+3 & 0 & 1 & 1 & 0 & 0 & 0 \\
+4 & 0 & 0 & 1 & 1 & 0 & 0 \\
+5 & 0 & 0 & 0 & 0 & 1 & 1
+\end{array}
+$$
+
+- Each column has exactly two 1's (no loops); all columns are different (no parallel edges).
+- Row sums $3, 3, 2, 2, 2$: the degrees.
+- $MM^{T}$: diagonal $= 3, 3, 2, 2, 2$ (degrees, $D$) and off-diagonal entries $= A$. For instance $(MM^T)_{12}$ = row 1 · row 2 $= 1$ (they share one edge, $e_1$).
+- The graph is connected, so $\operatorname{rank}_{\mathbb{Z}_2} M = n - 1 = 4$: adding all 5 rows mod 2 gives the zero row (each column has two 1's), so the rows are dependent, while any 4 of them are independent.
+
+### **Example 2.6 (digraph)**
+
+Digraph $D$ of Example 1.4 with arcs $a_1 = (1,2)$, $a_2 = (2,1)$, $a_3 = (2,3)$, $a_4 = (3,4)$, $a_5 = (4,3)$: put $+1$ at the tail and $-1$ at the head.
+
+$$
+M = \begin{array}{c|ccccc}
+ & a_1 & a_2 & a_3 & a_4 & a_5 \\ \hline
+1 & +1 & -1 & 0 & 0 & 0 \\
+2 & -1 & +1 & +1 & 0 & 0 \\
+3 & 0 & 0 & -1 & +1 & -1 \\
+4 & 0 & 0 & 0 & -1 & +1
+\end{array}
+$$
+
+Each column adds up to $0$. In row $i$, the number of $+1$'s is $d^+(v_i)$ and the number of $-1$'s is $d^-(v_i)$: row 2 has two $+1$ and one $-1$, so $d^+(2) = 2$, $d^-(2) = 1$, as in Example 1.4.
+
+### **Classifying a graph from its matrices**
+
+| What you see | In $A$ | In $M$ |
+|---|---|---|
+| Directed? | $A$ **not** symmetric | entries $\pm 1$ |
+| Loops? | nonzero diagonal entry | a column with a single nonzero entry (or a 2) |
+| Parallel edges? | an entry $\ge 2$ | two identical columns |
+| Simple? | symmetric, 0/1, zero diagonal | 0/1, two 1's per column, no repeated columns |
+| Number of vertices / edges | $n$ = size; $e$ = (sum of entries off the diagonal)/2 + loops | $n$ = rows; $e$ = columns |
+| Degrees | row sums (+ loops counted twice) | row sums (undirected) |
+| Regular? | all row sums equal | all row sums equal |
+| Complete? | all off-diagonal entries 1 | $e = \binom{n}{2}$ and simple |
+| Isolated vertex? | a zero row | a zero row |
+| Connected? | $(I+A)^{n-1}$ has no zeros; or no reordering gives a block-diagonal $A$ | $\operatorname{rank}_{\mathbb{Z}_2} M = n - 1$ |
+| Bipartite? | vertices can be reordered so that $A = \begin{pmatrix} 0 & B \\ B^T & 0\end{pmatrix}$ | 2-color the rows so each column joins two colors |
+| Tree? | connected and $e = n - 1$ | connected and $m = n - 1$ |
+
+### **Example 2.7 (classify from $A$)**
+
+$$
+A = \begin{pmatrix}
+0 & 2 & 1 & 0 \\
+2 & 0 & 1 & 0 \\
+1 & 1 & 1 & 1 \\
+0 & 0 & 1 & 0
+\end{pmatrix}
+$$
+
+1. **Directed?** $A = A^T$: undirected.
+2. **Loops?** $a_{33} = 1$: one loop at $v_3$.
+3. **Parallel edges?** $a_{12} = 2$: two edges join $v_1$ and $v_2$.
+4. **Type:** loops and parallel edges → **pseudograph** (general graph).
+5. **Edges:** above the diagonal $a_{12} + a_{13} + a_{23} + a_{34} = 2 + 1 + 1 + 1 = 5$, plus 1 loop: $e = 6$.
+6. **Degrees** (loop counts twice): $d(v_1) = 2 + 1 = 3$, $d(v_2) = 3$, $d(v_3) = 1 + 1 + 1 + 2 = 5$, $d(v_4) = 1$. Check: $3 + 3 + 5 + 1 = 12 = 2e$ ✓. Not regular; $v_4$ is pendant.
+7. **Connected?** $v_4 - v_3$, and $v_3$ is adjacent to $v_1$ and $v_2$: every vertex reaches $v_3$, so yes.
+8. **Bipartite?** $a_{12}, a_{23}, a_{13} \ne 0$: triangle $v_1 v_2 v_3$ (odd cycle). Also, a loop alone already rules out bipartite. **No.**
+
+**Answer:** a connected pseudograph with 4 vertices and 6 edges, degree sequence $5, 3, 3, 1$; not regular, not bipartite, not a tree.
+
+### **Example 2.8 (classify from $M$)**
+
+$$
+M = \begin{array}{c|cccc}
+ & e_1 & e_2 & e_3 & e_4 \\ \hline
+v_1 & 1 & 1 & 0 & 0 \\
+v_2 & 1 & 0 & 1 & 1 \\
+v_3 & 0 & 1 & 0 & 0 \\
+v_4 & 0 & 0 & 1 & 0 \\
+v_5 & 0 & 0 & 0 & 1
+\end{array}
+$$
+
+1. **Read the edges** from the columns: $e_1 = v_1v_2$, $e_2 = v_1v_3$, $e_3 = v_2v_4$, $e_4 = v_2v_5$.
+2. Entries 0/1, two 1's per column (no loops), no repeated columns (no parallel edges): **simple, undirected**.
+3. $n = 5$ rows, $m = 4$ columns. Degrees (row sums): $2, 3, 1, 1, 1$. Not regular; $v_3, v_4, v_5$ are pendant.
+4. **Connected?** From $v_1$: $v_2, v_3$ ($e_1, e_2$); from $v_2$: $v_4, v_5$ ($e_3, e_4$). All 5 vertices reached: connected.
+5. **Tree:** connected and $m = n - 1 = 4$ → **tree** (Theorem 1.14).
+6. **Bipartite:** every tree is (no cycles at all). Color by parity of the distance from $v_1$: $X = \{v_1, v_4, v_5\}$, $Y = \{v_2, v_3\}$. Check each column: $e_1 = v_1v_2$ ($X$–$Y$), $e_2 = v_1v_3$ ($X$–$Y$), $e_3 = v_2v_4$ ($Y$–$X$), $e_4 = v_2v_5$ ($Y$–$X$) ✓.
+
+**Answer:** a simple tree with 5 vertices; bipartite, not complete bipartite ($v_3v_4$ is missing).
+
 ## **2.3 Accessibility (reachability) matrix**
 
-### **Definition 2.4**
+### **Definition 2.9**
 
 The **accessibility matrix** *(matriz de accesibilidad)* $R = [r_{ij}]$ has $r_{ij} = 1$ if there is a (directed) walk from $v_i$ to $v_j$, including the trivial one from $v_i$ to itself, and $0$ otherwise.
 
@@ -273,9 +545,49 @@ where $\operatorname{bool}$ replaces every nonzero entry by 1. (Some texts omit 
 - Undirected: $G$ is connected iff $R$ is all 1's; equal rows identify the components.
 - Directed: $D$ is **strongly connected** iff $R$ is all 1's. $v_i$ and $v_j$ are in the same **strong component** iff $r_{ij} = r_{ji} = 1$, i.e. the strong components are read from $R \circ R^{T}$ (entrywise product).
 
+### **Example 2.10**
+
+Digraph $D$ of Example 1.4: arcs $(1,2), (2,1), (2,3), (3,4), (4,3)$, so $n = 4$.
+
+$$
+A = \begin{pmatrix}
+0 & 1 & 0 & 0 \\
+1 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+0 & 0 & 1 & 0
+\end{pmatrix},\qquad
+(I + A)^2 = \begin{pmatrix}
+2 & 2 & 1 & 0 \\
+2 & 2 & 2 & 1 \\
+0 & 0 & 2 & 2 \\
+0 & 0 & 2 & 2
+\end{pmatrix}
+$$
+
+$(I+A)^3$ has the same zero pattern as $(I+A)^2$ except that the entry $(1,4)$ becomes nonzero ($1 \to 2 \to 3 \to 4$ needs 3 arcs):
+
+$$
+R = \operatorname{bool}\left((I+A)^3\right) = \begin{pmatrix}
+1 & 1 & 1 & 1 \\
+1 & 1 & 1 & 1 \\
+0 & 0 & 1 & 1 \\
+0 & 0 & 1 & 1
+\end{pmatrix},\qquad
+R \circ R^T = \begin{pmatrix}
+1 & 1 & 0 & 0 \\
+1 & 1 & 0 & 0 \\
+0 & 0 & 1 & 1 \\
+0 & 0 & 1 & 1
+\end{pmatrix}.
+$$
+
+- $R$ has zeros, so $D$ is **not** strongly connected: from 3 or 4 you can never get back to 1 or 2.
+- Ignoring directions every vertex is reached, so $D$ is **weakly connected**.
+- Strong components (blocks of 1's in $R \circ R^T$): $\{1, 2\}$ and $\{3, 4\}$.
+
 ## **2.4 Circuit matrix**
 
-### **Definition 2.5**
+### **Definition 2.11**
 
 List all the cycles $C_1, \dots, C_q$ of $G$ and its edges $e_1, \dots, e_m$. The **circuit matrix** *(matriz circuito)* is the $q \times m$ matrix $B = [b_{ij}]$ with $b_{ij} = 1$ if $e_j$ belongs to $C_i$ and $0$ otherwise.
 
@@ -286,9 +598,30 @@ List all the cycles $C_1, \dots, C_q$ of $G$ and its edges $e_1, \dots, e_m$. Th
 - **Orthogonality:** with the incidence matrix $M$ (same edge order), $MB^{T} \equiv 0 \pmod 2$. (A cycle uses 0 or 2 of the edges at each vertex.)
 - **Rank** over $\mathbb{Z}_2$: $\mu = e - n + k$, the **circuit rank** (cyclomatic number). For connected $G$: $\mu = e - n + 1$.
 
+### **Example 2.12**
+
+The house graph has exactly three cycles:
+
+- $C_1$: the square $1,2,3,4,1$ $= \{e_1, e_2, e_3, e_4\}$,
+- $C_2$: the triangle $1,2,5,1$ $= \{e_1, e_5, e_6\}$,
+- $C_3$: the outer pentagon $1,5,2,3,4,1$ $= \{e_2, e_3, e_4, e_5, e_6\}$.
+
+$$
+B = \begin{array}{c|cccccc}
+ & e_1 & e_2 & e_3 & e_4 & e_5 & e_6 \\ \hline
+C_1 & 1 & 1 & 1 & 1 & 0 & 0 \\
+C_2 & 1 & 0 & 0 & 0 & 1 & 1 \\
+C_3 & 0 & 1 & 1 & 1 & 1 & 1
+\end{array}
+$$
+
+- No zero column: no bridges.
+- $C_1 + C_2 \pmod 2 = (0,1,1,1,1,1) = C_3$, so the rank over $\mathbb{Z}_2$ is $2 = e - n + 1 = 6 - 5 + 1$ ✓.
+- Orthogonality, e.g. row 1 of $M$ (vertex 1, edges $e_1, e_4, e_5$) against $C_1$: $1 + 1 + 0 = 2 \equiv 0$ ✓. Every vertex meets every cycle in 0 or 2 edges.
+
 ### **Fundamental circuits**
 
-Let $T$ be a spanning tree of a connected graph. The $e - n + 1$ edges not in $T$ are **chords**. Adding one chord to $T$ creates exactly one cycle: a **fundamental circuit**. The matrix $B_f$ of the $\mu$ fundamental circuits, with chord columns first, has the form
+Let $T$ be a spanning tree of a connected graph. The $e - n + 1$ edges not in $T$ are **chords** *(cuerdas)*. Adding one chord to $T$ creates exactly one cycle: a **fundamental circuit**. The matrix $B_f$ of the $\mu$ fundamental circuits, with chord columns first, has the form
 
 $$
 B_f = \left[\, I_{\mu} \mid B_t \,\right]
@@ -296,9 +629,49 @@ $$
 
 and every cycle of $G$ is a mod-2 sum (symmetric difference) of fundamental circuits.
 
+**How to build $B_f$, step by step**
+
+1. **Choose a spanning tree $T$**: $n - 1$ edges that connect all vertices without forming a cycle. (Any one works; different trees give different $B_f$.)
+2. **List the chords**: the $\mu = e - n + 1$ edges **not** in $T$.
+3. **For each chord $c = uv$**: find the unique path from $u$ to $v$ **inside $T$**. The fundamental circuit of $c$ is $c$ plus that path.
+4. **Order the columns**: chords first (in the same order as the rows), then the tree edges.
+5. **Write one row per chord**: 1 in the columns of the edges of its fundamental circuit. Each circuit contains its own chord and no other chord, so the left block is automatically the identity $I_\mu$; the right block $B_t$ says which tree edges each circuit uses.
+
+### **Example 2.13**
+
+House graph ($n = 5$, $e = 6$, so $\mu = 2$ chords).
+
+1. **Tree:** $T = \{e_1, e_2, e_3, e_5\} = \{12, 23, 34, 15\}$. It has $4 = n - 1$ edges, reaches all 5 vertices ($4 - 3 - 2 - 1 - 5$) and has no cycle ✓.
+2. **Chords:** the edges not in $T$: $e_4 = 41$ and $e_6 = 25$.
+3. **Fundamental circuits:**
+   - Chord $e_4 = 41$: path from 4 to 1 in $T$ is $4 \xrightarrow{e_3} 3 \xrightarrow{e_2} 2 \xrightarrow{e_1} 1$. Circuit: $\{e_4, e_3, e_2, e_1\}$ (the square).
+   - Chord $e_6 = 25$: path from 2 to 5 in $T$ is $2 \xrightarrow{e_1} 1 \xrightarrow{e_5} 5$. Circuit: $\{e_6, e_1, e_5\}$ (the triangle).
+4. **Columns:** chords $e_4, e_6$, then tree edges $e_1, e_2, e_3, e_5$.
+5. **Matrix:**
+
+$$
+B_f = \begin{array}{c|cc|cccc}
+ & e_4 & e_6 & e_1 & e_2 & e_3 & e_5 \\ \hline
+C(e_4) & 1 & 0 & 1 & 1 & 1 & 0 \\
+C(e_6) & 0 & 1 & 1 & 0 & 0 & 1
+\end{array}
+= \left[\, I_2 \mid B_t \,\right],\qquad
+B_t = \begin{pmatrix} 1 & 1 & 1 & 0 \\ 1 & 0 & 0 & 1 \end{pmatrix}.
+$$
+
+**Getting the remaining cycle.** Add the two rows mod 2 (an edge in both rows cancels):
+
+$$
+C(e_4) + C(e_6) = (1, 1 \mid 0, 1, 1, 1) = \{e_4, e_6, e_2, e_3, e_5\},
+$$
+
+the pentagon $C_3$ of Example 2.12. So the 2 fundamental circuits generate all 3 cycles. $B_f$ has rank 2 because of the identity block, which proves $\operatorname{rank} B \ge \mu$.
+
+*Another tree gives another $B_f$:* with $T' = \{e_2, e_3, e_4, e_5\}$ the chords are $e_1, e_6$, with circuits $\{e_1, e_2, e_3, e_4\}$ (square) and $\{e_6, e_2, e_3, e_4, e_5\}$ (pentagon). The triangle is then their sum.
+
 ## **2.5 Path matrix**
 
-### **Definition 2.6**
+### **Definition 2.14**
 
 For two fixed vertices $x, y$, list all the $x$–$y$ paths $p_1, \dots, p_r$. The **path matrix** *(matriz trayectoria)* $P(x,y) = [p_{ij}]$ is the $r \times m$ matrix with $p_{ij} = 1$ if $e_j$ lies on path $p_i$ and $0$ otherwise.
 
@@ -310,31 +683,55 @@ For two fixed vertices $x, y$, list all the $x$–$y$ paths $p_1, \dots, p_r$. T
 - The mod-2 sum of two rows is a cycle or an edge-disjoint union of cycles.
 - $M\,P(x,y)^{T} \equiv N \pmod 2$, where $N$ has 1's in rows $x$ and $y$ and 0's elsewhere (inner vertices of a path have 2 path edges; the ends have 1).
 
+### **Example 2.15**
+
+House graph, $P(3, 5)$. The paths from 3 to 5 (no repeated vertices) are:
+
+- $p_1$: $3, 2, 5$ $= \{e_2, e_6\}$
+- $p_2$: $3, 2, 1, 5$ $= \{e_2, e_1, e_5\}$
+- $p_3$: $3, 4, 1, 5$ $= \{e_3, e_4, e_5\}$
+- $p_4$: $3, 4, 1, 2, 5$ $= \{e_3, e_4, e_1, e_6\}$
+
+$$
+P(3,5) = \begin{array}{c|cccccc}
+ & e_1 & e_2 & e_3 & e_4 & e_5 & e_6 \\ \hline
+p_1 & 0 & 1 & 0 & 0 & 0 & 1 \\
+p_2 & 1 & 1 & 0 & 0 & 1 & 0 \\
+p_3 & 0 & 0 & 1 & 1 & 1 & 0 \\
+p_4 & 1 & 0 & 1 & 1 & 0 & 1
+\end{array}
+$$
+
+- No zero column: every edge lies on some 3–5 path. No column of ones: no single edge separates 3 from 5.
+- $p_1 + p_2 \pmod 2 = (1, 0, 0, 0, 1, 1) = \{e_1, e_5, e_6\}$: the triangle ✓.
+- $p_1 + p_3 \pmod 2 = (0, 1, 1, 1, 1, 1)$: the pentagon ✓.
+
 ## **2.6 Applications with software**
 
 ```python
 import numpy as np
 import networkx as nx
 
-G = nx.Graph([(1, 2), (1, 3), (2, 3), (2, 4), (3, 4), (4, 5)])
+G = nx.Graph([(1, 2), (2, 3), (3, 4), (4, 1), (1, 5), (2, 5)])   # house graph
 nodes = sorted(G)
 
 A = nx.to_numpy_array(G, nodelist=nodes, dtype=int)     # adjacency
 M = nx.incidence_matrix(G, nodelist=nodes).toarray()    # incidence (oriented=True for digraphs)
 
 A3 = np.linalg.matrix_power(A, 3)        # walks of length 3
-triangles = np.trace(A3) // 6
+triangles = np.trace(A3) // 6            # 1
 
 n = len(nodes)
 R = (np.linalg.matrix_power(np.eye(n, dtype=int) + A, n - 1) > 0).astype(int)   # accessibility
 
 nx.cycle_basis(G)                        # a set of fundamental circuits
-list(nx.all_simple_paths(G, 1, 5))       # rows of the path matrix P(1,5)
+list(nx.all_simple_paths(G, 3, 5))       # rows of the path matrix P(3,5)
 ```
 
 In Excel: `=MMULT(A; A)` gives $A^2$ for a range `A`; apply `=--(range>0)` to obtain the boolean matrix.
 
 ---
+
 
 # **Unit 3 — Connectivity**
 
