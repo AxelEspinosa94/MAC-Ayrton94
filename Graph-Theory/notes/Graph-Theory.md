@@ -1,0 +1,1047 @@
+
+---
+
+# **Graph Theory — Theorems, Algorithms and Methods Compendium**
+*Notes for Teoría de Gráficas (MAC, FES Acatlán), Units 1–6 of the syllabus.*
+
+> Spanish terms used in the syllabus appear in *(italics)* next to the English term the first time. Unless stated otherwise, $G = (V, E)$ is a finite graph with $n = |V|$ vertices and $e = |E|$ edges, $d(v)$ is the degree of $v$, $\delta$ and $\Delta$ the minimum and maximum degree.
+
+---
+
+# **Table of Contents**
+
+- [Unit 1 — Introduction](#unit-1--introduction-to-graph-theory)
+- [Unit 2 — Algebraic representation](#unit-2--algebraic-representation)
+- [Unit 3 — Connectivity](#unit-3--connectivity)
+- [Unit 4 — Special graphs: Eulerian and Hamiltonian](#unit-4--special-graphs)
+- [Unit 5 — Line graphs, total graphs and factorization](#unit-5--line-graphs-total-graphs-and-factorization)
+- [Unit 6 — Planar graphs and coloring](#unit-6--planar-graphs-and-coloring)
+- [Quick reference](#quick-reference)
+- [Glossary English–Spanish](#glossary-englishspanish)
+
+---
+
+# **Unit 1 — Introduction to Graph Theory**
+
+---
+
+## **1.1 Graphs, digraphs, multigraphs, pseudographs**
+
+### **Definition 1.1**
+
+A **graph** *(gráfica)* $G = (V, E)$ consists of a nonempty finite set $V$ of **vertices** *(vértices, puntos)* and a set $E$ of **edges** *(líneas, aristas)*, each edge joining an unordered pair of vertices.
+
+| Object | Edges are | Parallel edges | Loops |
+|---|---|---|---|
+| **Simple graph** *(gráfica simple)* | unordered pairs | no | no |
+| **Multigraph** *(multigrafo)* | unordered pairs | yes | no |
+| **Pseudograph / general graph** *(seudografo, gráfica general)* | unordered pairs | yes | yes |
+| **Digraph** *(digráfica)* | ordered pairs (arcs) | no | no |
+| **Multidigraph** *(multidigrafo)* | ordered pairs | yes | no |
+| **Pseudodigraph** *(seudodigrafo)* | ordered pairs | yes | yes |
+
+In a digraph the arc $(u, v)$ goes **from** $u$ (tail) **to** $v$ (head). Two arcs are parallel only if they have the same tail and the same head; $(u,v)$ and $(v,u)$ are not parallel.
+
+## **1.2 Incidence and adjacency**
+
+- An edge $e = uv$ is **incident** *(incidente)* with its end vertices $u$ and $v$.
+- Two vertices are **adjacent** *(adyacentes)* if an edge joins them.
+- Two edges are **adjacent** if they share an end vertex.
+
+Incidence relates a vertex with an edge; adjacency relates two objects of the same kind.
+
+## **1.3 Degree of a vertex**
+
+The **degree** *(grado)* $d(v)$ is the number of edges incident with $v$, **a loop counting twice**.
+
+- $d(v) = 0$: **isolated** vertex. $d(v) = 1$: **pendant** vertex (leaf).
+- In a digraph: **out-degree** $d^+(v)$ (arcs leaving $v$) and **in-degree** $d^-(v)$ (arcs entering $v$).
+- **Degree sequence**: the degrees listed in non-increasing order.
+
+## **1.4 Theorems**
+
+### **Theorem 1.2 (Handshaking lemma — *lema del apretón de manos*)**
+
+$$
+\sum_{v \in V} d(v) = 2e.
+$$
+
+**Proof.** Each edge contributes exactly 2 to the sum: one for each end (a loop contributes 2 to the same vertex). ∎
+
+For digraphs: $\sum d^+(v) = \sum d^-(v) = e$.
+
+### **Corollary 1.3 (Odd vertices)**
+
+In every graph the number of vertices of odd degree is **even**.
+
+**Proof.** Split the sum: $\sum_{d(v)\text{ even}} d(v) + \sum_{d(v)\text{ odd}} d(v) = 2e$. The first sum and the total are even, so the second is even. A sum of odd numbers is even only if it has an even number of terms. ∎
+
+### **Corollary 1.4**
+
+A $k$-regular graph on $n$ vertices has $e = \dfrac{nk}{2}$ edges; in particular $nk$ must be even.
+
+### **Algorithm 1.5 (Havel–Hakimi)**
+
+A sequence is **graphical** *(gráfica)* if it is the degree sequence of some **simple** graph.
+
+**Theorem.** A non-increasing sequence $d_1 \ge d_2 \ge \dots \ge d_n$ (with $n \ge 2$, $d_1 \ge 1$) is graphical **iff** the sequence obtained by deleting $d_1$ and subtracting 1 from the next $d_1$ terms is graphical.
+
+**Algorithm**
+
+1. Quick checks: the sum must be even and $d_1 \le n - 1$. If either fails: **not graphical**.
+2. Sort in non-increasing order.
+3. Delete the first term $d_1$ and subtract 1 from each of the next $d_1$ terms.
+4. If a negative number appears (or there are fewer than $d_1$ terms left): **not graphical**.
+5. If all terms are $0$: **graphical**. Otherwise go to step 2.
+
+To **build** the graph, undo the steps from the last sequence back to the first: each step adds a new vertex joined to the vertices whose degrees were reduced.
+
+**Example 1.6.** $4, 3, 3, 2, 2$ (sum 14, even).
+
+$$
+4,3,3,2,2 \;\to\; 2,2,1,1 \;\to\; 1,0,1 \;\text{(sort: } 1,1,0) \;\to\; 0,0
+$$
+
+All zeros: graphical.
+
+## **1.5 Types of edges**
+
+| Type | Definition |
+|---|---|
+| **Adjacent** *(adyacentes)* | two edges with a common end vertex |
+| **Parallel** *(paralelas)* | two or more edges with the same pair of end vertices (same direction, in digraphs) |
+| **Loop** *(bucle, lazo)* | an edge whose two ends are the same vertex |
+| **In series** *(en serie)* | two adjacent edges whose common vertex has degree exactly 2 |
+
+Merging two edges in series into one (or the reverse, inserting a vertex of degree 2 in an edge, called **subdivision**) does not change planarity; this is used in Kuratowski's theorem (6.4).
+
+## **1.6 Types of graphs**
+
+| Graph | Definition | Key facts |
+|---|---|---|
+| **Null** *(nula)* $N_n$ | $n$ vertices, no edges | every vertex isolated |
+| **Regular** *(regular)* | every vertex has the same degree $k$ | $e = nk/2$ |
+| **Complete** *(completa)* $K_n$ | simple, every pair of vertices adjacent | $e = \binom{n}{2}$, $(n-1)$-regular |
+| **Cycle** $C_n$ | $n \ge 3$ vertices in a closed chain | 2-regular, $e = n$ |
+| **Path** $P_n$ | $n$ vertices in an open chain | $e = n - 1$ |
+| **Connected** *(conectada, conexa)* | a path joins every pair of vertices | |
+| **Bipartite** *(bipartida)* | $V = X \cup Y$ disjoint, every edge joins $X$ with $Y$ | no odd cycles |
+| **Complete bipartite** $K_{m,n}$ | every vertex of $X$ joined to every vertex of $Y$ | $m + n$ vertices, $mn$ edges |
+| **Tree** *(árbol)* | connected, no cycles | $e = n - 1$ |
+| **Forest** *(bosque)* | no cycles (each component is a tree) | $e = n - k$ with $k$ components |
+| **Subgraph** *(subgráfica)* | $H \subseteq G$: $V(H) \subseteq V(G)$, $E(H) \subseteq E(G)$ | |
+| **Spanning subgraph** *(subgráfica generadora)* | subgraph with $V(H) = V(G)$ | |
+| **Induced subgraph** *(subgráfica inducida)* | chosen vertices and **all** edges of $G$ among them | |
+| **Complement** $\overline{G}$ | same vertices; $uv$ is an edge iff it is not an edge of $G$ | $e(G) + e(\overline{G}) = \binom{n}{2}$ |
+
+### **Theorem 1.7 (Bipartite characterization)**
+
+A graph is bipartite **iff** it contains no cycle of odd length.
+
+### **Theorem 1.8 (Characterizations of trees)**
+
+For a graph $T$ with $n$ vertices the following are equivalent:
+
+1. $T$ is connected and has no cycles.
+2. $T$ is connected and has $n - 1$ edges.
+3. $T$ has no cycles and has $n - 1$ edges.
+4. Exactly one path joins every pair of vertices.
+5. $T$ is connected and every edge is a bridge.
+
+Every tree with $n \ge 2$ has at least two leaves.
+
+## **1.7 Isomorphism**
+
+### **Definition 1.9**
+
+$G$ and $H$ are **isomorphic** *(isomorfas)*, $G \cong H$, if there is a bijection $f\colon V(G) \to V(H)$ such that $uv \in E(G) \iff f(u)f(v) \in E(H)$.
+
+**Invariants** (properties that isomorphic graphs must share):
+
+- number of vertices and of edges,
+- degree sequence,
+- number of components, connectivity,
+- number of cycles of each length (in particular triangles), girth,
+- being bipartite, planar, Eulerian, Hamiltonian,
+- chromatic number.
+
+**Method**
+
+- To show $G \not\cong H$: find **one** invariant that differs.
+- To show $G \cong H$: give the bijection explicitly and check that it preserves **all** edges (comparing invariants is not a proof).
+- Useful trick: $G \cong H \iff \overline{G} \cong \overline{H}$; work with complements when the graphs have many edges.
+
+A graph is **self-complementary** if $G \cong \overline{G}$; then $e = \frac{1}{2}\binom{n}{2}$, which forces $n \equiv 0$ or $1 \pmod 4$.
+
+## **1.8 Walks, paths and circuits**
+
+A sequence $v_0, e_1, v_1, e_2, \dots, e_k, v_k$ where each $e_i$ joins $v_{i-1}$ and $v_i$. Its **length** is the number of edges $k$. It is **closed** *(cerrado)* if $v_0 = v_k$ and **open** *(abierto)* otherwise.
+
+| Name used here | Repeated edges | Repeated vertices | Closed? |
+|---|---|---|---|
+| **Walk** (edge sequence) | allowed | allowed | either |
+| **Trail** | no | allowed | either |
+| **Path** *(trayectoria)* | no | no | open |
+| **Circuit** (closed trail) | no | allowed | closed |
+| **Cycle** *(circuito, ciclo)* | no | no (only $v_0 = v_k$) | closed |
+
+> **Warning about names.** Authors disagree. In Deo's book, which the syllabus follows closely, a **walk** *(paseo)* is what is called *trail* here (no repeated edges, open or closed), a **path** *(trayectoria)* has no repeated vertices, and a **circuit** *(circuito)* is a closed walk with no repeated vertices, i.e. the *cycle* of this table. Check which convention your professor uses.
+
+In a digraph the same notions are **directed** when every arc is traversed from tail to head, and **undirected** (semi-walk, semi-path) when directions are ignored.
+
+### **Theorem 1.10**
+
+1. Every $u$–$v$ walk contains a $u$–$v$ path.
+2. If $\delta(G) \ge 2$ then $G$ contains a cycle.
+3. A simple graph with $n$ vertices and $k$ components has at most $\dfrac{(n-k)(n-k+1)}{2}$ edges.
+
+The **distance** $d(u,v)$ is the length of a shortest $u$–$v$ path; the **girth** is the length of a shortest cycle.
+
+---
+
+# **Unit 2 — Algebraic Representation**
+
+---
+
+## **2.1 Adjacency matrix**
+
+### **Definition 2.1**
+
+For vertices $v_1, \dots, v_n$, the **adjacency matrix** *(matriz de adyacencia)* is the $n \times n$ matrix $A = [a_{ij}]$ with
+
+$$
+a_{ij} = \text{number of edges joining } v_i \text{ and } v_j
+$$
+
+(for digraphs: number of arcs **from** $v_i$ **to** $v_j$).
+
+**Properties (simple undirected graph)**
+
+- $A$ is symmetric, with entries 0/1 and zero diagonal.
+- Row sum $i$ = column sum $i$ = $d(v_i)$.
+- For digraphs: row sum = out-degree, column sum = in-degree; $A$ need not be symmetric.
+- Relabeling the vertices replaces $A$ by $P^{T}AP$ with $P$ a permutation matrix: $G \cong H$ iff their matrices are related this way.
+
+### **Theorem 2.2 (Powers of the adjacency matrix)**
+
+The entry $(i,j)$ of $A^k$ is the number of walks of length $k$ from $v_i$ to $v_j$ (directed walks, in a digraph).
+
+**Proof (induction).** True for $k = 1$. A walk of length $k + 1$ from $v_i$ to $v_j$ is a walk of length $k$ from $v_i$ to some $v_m$ followed by an edge $v_mv_j$: $\sum_m (A^k)_{im}a_{mj} = (A^{k+1})_{ij}$. ∎
+
+**Consequences (simple graph)**
+
+- $(A^2)_{ii} = d(v_i)$ and $\operatorname{tr}(A^2) = 2e$.
+- $(A^3)_{ii} = 2 \times$ (number of triangles through $v_i$); number of triangles $= \dfrac{\operatorname{tr}(A^3)}{6}$.
+- $d(v_i, v_j)$ is the smallest $k$ with $(A^k)_{ij} \ne 0$.
+- $G$ is connected iff $(I + A)^{n-1}$ has no zero entry.
+
+## **2.2 Incidence matrix**
+
+### **Definition 2.3**
+
+For vertices $v_1, \dots, v_n$ and edges $e_1, \dots, e_m$, the **incidence matrix** *(matriz de incidencia)* is the $n \times m$ matrix $M = [m_{ij}]$:
+
+- Undirected: $m_{ij} = 1$ if $v_i$ is an end of $e_j$, $0$ otherwise (a loop is usually recorded as 2).
+- Directed: $m_{ij} = +1$ if $e_j$ leaves $v_i$, $-1$ if $e_j$ enters $v_i$, $0$ otherwise.
+
+**Properties (no loops)**
+
+- Every column has exactly two nonzero entries (two 1's; or one $+1$ and one $-1$).
+- Row sum $i$ = $d(v_i)$ (undirected).
+- Parallel edges give identical columns; a pendant vertex gives a row with a single 1.
+- $MM^{T} = D + A$ (undirected), where $D$ is the diagonal matrix of degrees.
+- **Rank:** over $\mathbb{Z}_2$ (and for the directed version, over $\mathbb{R}$) the rank is $n - k$, with $k$ the number of components. A connected graph has rank $n - 1$: deleting any one row gives the **reduced incidence matrix**.
+
+## **2.3 Accessibility (reachability) matrix**
+
+### **Definition 2.4**
+
+The **accessibility matrix** *(matriz de accesibilidad)* $R = [r_{ij}]$ has $r_{ij} = 1$ if there is a (directed) walk from $v_i$ to $v_j$, including the trivial one from $v_i$ to itself, and $0$ otherwise.
+
+**Computation.** A path never needs more than $n - 1$ edges, so
+
+$$
+R = \operatorname{bool}\left(I + A + A^2 + \cdots + A^{n-1}\right) = \operatorname{bool}\left((I + A)^{n-1}\right),
+$$
+
+where $\operatorname{bool}$ replaces every nonzero entry by 1. (Some texts omit $I$ and use $A + \cdots + A^{n}$; then $r_{ii} = 1$ only if $v_i$ lies on a closed walk.)
+
+**Warshall's algorithm** computes $R$ in $O(n^3)$: for $k = 1, \dots, n$, set $r_{ij} \leftarrow r_{ij} \lor (r_{ik} \land r_{kj})$.
+
+**Reading $R$**
+
+- Undirected: $G$ is connected iff $R$ is all 1's; equal rows identify the components.
+- Directed: $D$ is **strongly connected** iff $R$ is all 1's. $v_i$ and $v_j$ are in the same **strong component** iff $r_{ij} = r_{ji} = 1$, i.e. the strong components are read from $R \circ R^{T}$ (entrywise product).
+
+## **2.4 Circuit matrix**
+
+### **Definition 2.5**
+
+List all the cycles $C_1, \dots, C_q$ of $G$ and its edges $e_1, \dots, e_m$. The **circuit matrix** *(matriz circuito)* is the $q \times m$ matrix $B = [b_{ij}]$ with $b_{ij} = 1$ if $e_j$ belongs to $C_i$ and $0$ otherwise.
+
+**Properties**
+
+- A column of zeros corresponds to an edge in no cycle, i.e. a bridge.
+- Each row is the edge set of a cycle; the number of 1's is its length.
+- **Orthogonality:** with the incidence matrix $M$ (same edge order), $MB^{T} \equiv 0 \pmod 2$. (A cycle uses 0 or 2 of the edges at each vertex.)
+- **Rank** over $\mathbb{Z}_2$: $\mu = e - n + k$, the **circuit rank** (cyclomatic number). For connected $G$: $\mu = e - n + 1$.
+
+### **Fundamental circuits**
+
+Let $T$ be a spanning tree of a connected graph. The $e - n + 1$ edges not in $T$ are **chords**. Adding one chord to $T$ creates exactly one cycle: a **fundamental circuit**. The matrix $B_f$ of the $\mu$ fundamental circuits, with chord columns first, has the form
+
+$$
+B_f = \left[\, I_{\mu} \mid B_t \,\right]
+$$
+
+and every cycle of $G$ is a mod-2 sum (symmetric difference) of fundamental circuits.
+
+## **2.5 Path matrix**
+
+### **Definition 2.6**
+
+For two fixed vertices $x, y$, list all the $x$–$y$ paths $p_1, \dots, p_r$. The **path matrix** *(matriz trayectoria)* $P(x,y) = [p_{ij}]$ is the $r \times m$ matrix with $p_{ij} = 1$ if $e_j$ lies on path $p_i$ and $0$ otherwise.
+
+**Properties**
+
+- A column of zeros: the edge lies on no $x$–$y$ path.
+- A column of ones: the edge lies on **every** $x$–$y$ path (removing it disconnects $x$ from $y$).
+- No two rows are equal.
+- The mod-2 sum of two rows is a cycle or an edge-disjoint union of cycles.
+- $M\,P(x,y)^{T} \equiv N \pmod 2$, where $N$ has 1's in rows $x$ and $y$ and 0's elsewhere (inner vertices of a path have 2 path edges; the ends have 1).
+
+## **2.6 Applications with software**
+
+```python
+import numpy as np
+import networkx as nx
+
+G = nx.Graph([(1, 2), (1, 3), (2, 3), (2, 4), (3, 4), (4, 5)])
+nodes = sorted(G)
+
+A = nx.to_numpy_array(G, nodelist=nodes, dtype=int)     # adjacency
+M = nx.incidence_matrix(G, nodelist=nodes).toarray()    # incidence (oriented=True for digraphs)
+
+A3 = np.linalg.matrix_power(A, 3)        # walks of length 3
+triangles = np.trace(A3) // 6
+
+n = len(nodes)
+R = (np.linalg.matrix_power(np.eye(n, dtype=int) + A, n - 1) > 0).astype(int)   # accessibility
+
+nx.cycle_basis(G)                        # a set of fundamental circuits
+list(nx.all_simple_paths(G, 1, 5))       # rows of the path matrix P(1,5)
+```
+
+In Excel: `=MMULT(A; A)` gives $A^2$ for a range `A`; apply `=--(range>0)` to obtain the boolean matrix.
+
+---
+
+# **Unit 3 — Connectivity**
+
+---
+
+## **3.1 Connection**
+
+$G$ is **connected** if every pair of vertices is joined by a path. A **component** *(componente)* is a maximal connected subgraph; $k(G)$ denotes the number of components.
+
+### **3.1.1 Cut edges (bridges)**
+
+An edge is a **bridge** *(línea de corte, puente)* if deleting it increases the number of components.
+
+**Theorem 3.1.** An edge is a bridge **iff** it lies on no cycle.
+
+A **cut set** (edge cut) is a minimal set of edges whose removal disconnects the graph; a bridge is a cut set with one edge.
+
+### **3.1.2 Articulation points (cut vertices)**
+
+A vertex is a **cut vertex** *(punto de articulación, vértice de corte)* if deleting it (with its incident edges) increases the number of components.
+
+**Theorem 3.2.** $v$ is a cut vertex of a connected graph iff there are vertices $u, w \ne v$ such that **every** $u$–$w$ path passes through $v$.
+
+- Every non-pendant end of a bridge is a cut vertex. The converse fails (the centre of a "bow-tie" is a cut vertex with no bridge).
+- A leaf is never a cut vertex. Every nontrivial connected graph has at least two vertices that are not cut vertices.
+
+### **3.1.3 Blocks**
+
+A **block** *(bloque)* is a maximal connected subgraph with no cut vertex of its own. Blocks are: bridges (as $K_2$), and maximal 2-connected subgraphs.
+
+- Two blocks share at most one vertex, and that vertex is a cut vertex of $G$.
+- Every edge lies in exactly one block; every cycle lies inside one block.
+
+### **3.1.4 Components**
+
+For a simple graph with $n$ vertices, $e$ edges and $k$ components:
+
+$$
+n - k \;\le\; e \;\le\; \frac{(n-k)(n-k+1)}{2}.
+$$
+
+In particular, if $e > \binom{n-1}{2}$ the graph is connected.
+
+For digraphs: **strongly connected** (directed path both ways between every pair), **unilaterally connected** (in at least one direction), **weakly connected** (the underlying graph is connected).
+
+### **3.1.5 $n$-connected graphs**
+
+- **Vertex connectivity** $\kappa(G)$: minimum number of vertices whose removal disconnects $G$ or leaves a single vertex. ($\kappa(K_n) = n - 1$.)
+- **Edge connectivity** $\lambda(G)$: minimum number of edges whose removal disconnects $G$.
+- $G$ is **$k$-connected** *(k-conexa)* if $\kappa(G) \ge k$, and **$k$-edge-connected** if $\lambda(G) \ge k$.
+
+### **Theorem 3.3 (Whitney's inequality)**
+
+$$
+\kappa(G) \le \lambda(G) \le \delta(G).
+$$
+
+Also $\lambda \le \left\lfloor \dfrac{2e}{n} \right\rfloor$, so a $k$-connected graph has at least $\left\lceil \dfrac{kn}{2} \right\rceil$ edges.
+
+| Graph | $\kappa$ | $\lambda$ | $\delta$ |
+|---|---|---|---|
+| $K_n$ | $n-1$ | $n-1$ | $n-1$ |
+| $C_n$ | 2 | 2 | 2 |
+| tree ($n \ge 2$) | 1 | 1 | 1 |
+| $K_{m,n}$, $m \le n$ | $m$ | $m$ | $m$ |
+| $Q_k$ (hypercube) | $k$ | $k$ | $k$ |
+| Petersen | 3 | 3 | 3 |
+
+### **Theorem 3.4 (Whitney, 2-connected graphs)**
+
+A graph with $n \ge 3$ is 2-connected iff every two vertices lie on a common cycle.
+
+### **Theorem 3.5 (Menger)**
+
+Let $u, v$ be non-adjacent vertices. The maximum number of **internally disjoint** $u$–$v$ paths equals the minimum number of vertices whose removal separates $u$ from $v$.
+
+*Edge version:* the maximum number of edge-disjoint $u$–$v$ paths equals the minimum number of edges separating $u$ from $v$.
+
+*Global version:* $G$ is $k$-connected iff every pair of vertices is joined by $k$ internally disjoint paths.
+
+**How to use it in exercises.** Exhibit $k$ disjoint paths (so the maximum is $\ge k$) and a separating set of $k$ vertices (so it is $\le k$). Both together prove the value is $k$.
+
+## **3.2 Hall's marriage theorem**
+
+A **matching** *(apareamiento, emparejamiento)* is a set of edges with no common vertices. In a bipartite graph with parts $X, Y$, a matching **saturates** $X$ if every vertex of $X$ is matched. $N(S)$ is the set of neighbours of $S$.
+
+### **Theorem 3.6 (Hall, *teorema matrimonial*)**
+
+A bipartite graph has a matching saturating $X$ **iff**
+
+$$
+|N(S)| \ge |S| \quad \text{for every } S \subseteq X.
+$$
+
+**Using it**
+
+- To prove there is **no** such matching: exhibit one set $S$ with $|N(S)| < |S|$.
+- To prove there **is** one: exhibit the matching (or verify the condition).
+
+### **Corollary 3.7**
+
+Every $k$-regular bipartite graph ($k \ge 1$) has a perfect matching.
+
+**Proof.** Counting edges, $k|X| = k|Y|$, so $|X| = |Y|$. For $S \subseteq X$, the $k|S|$ edges leaving $S$ all end in $N(S)$, which can absorb at most $k|N(S)|$ edges; hence $|N(S)| \ge |S|$. ∎
+
+**Equivalent form (systems of distinct representatives).** Sets $A_1, \dots, A_m$ have distinct representatives iff the union of any $k$ of them has at least $k$ elements.
+
+**König's theorem.** In a bipartite graph, the size of a maximum matching equals the size of a minimum vertex cover.
+
+## **3.3 Trees: binary and strictly binary trees, traversals**
+
+A **rooted tree** has a distinguished vertex, the **root**. Terms: parent, child, sibling, leaf (no children), internal vertex (has children), **level** of a vertex (distance to the root), **height** (maximum level).
+
+- **Binary tree** *(árbol binario)*: every vertex has at most 2 children, each labelled **left** or **right**.
+- **Strictly (full) binary tree** *(estrictamente binario)*: every vertex has 0 or 2 children.
+
+### **Theorem 3.8**
+
+For a strictly binary tree with $i$ internal vertices, $\ell$ leaves and $n$ vertices:
+
+$$
+\ell = i + 1,\qquad n = 2i + 1 = 2\ell - 1 \quad (\text{so } n \text{ is odd}).
+$$
+
+**Proof.** Every vertex except the root is a child, and each internal vertex has 2 children: $n - 1 = 2i$. Then $\ell = n - i = i + 1$. ∎
+
+A binary tree of height $h$ has at most $2^h$ leaves and at most $2^{h+1} - 1$ vertices; hence a binary tree with $\ell$ leaves has height $h \ge \lceil \log_2 \ell \rceil$.
+
+### **Traversals** *(recorridos)*
+
+| Traversal | Order | Use |
+|---|---|---|
+| **Preorder** *(preorden)* | root, left, right | prefix (Polish) notation |
+| **Inorder** *(inorden, simétrico)* | left, root, right | infix notation; sorted output of a binary search tree |
+| **Postorder** *(postorden)* | left, right, root | postfix (reverse Polish) notation |
+
+**Reconstruction.** Preorder + inorder (or postorder + inorder) determine a binary tree: the first element of the preorder is the root; it splits the inorder into the left and right subtrees; recurse. Preorder + postorder alone do not determine it in general.
+
+**Example 3.9.** Expression tree of $(a + b) * c$: root $*$, left child $+$ (children $a$, $b$), right child $c$.
+
+- Preorder: $*\,+\,a\,b\,c$
+- Inorder: $a + b * c$ (needs parentheses)
+- Postorder: $a\,b\,+\,c\,*$
+
+## **3.4 Kruskal's algorithm (and Menger's theorem)**
+
+A **spanning tree** *(árbol generador)* of a connected graph is a spanning subgraph that is a tree. In a weighted graph, a **minimum spanning tree** (MST) has the least total weight.
+
+### **Algorithm 3.10 (Kruskal)**
+
+1. Sort the edges by non-decreasing weight.
+2. Start with all $n$ vertices and no edges.
+3. Take the next edge in the list; **add it if it does not form a cycle** with the edges already chosen (i.e. if its ends are in different components); otherwise discard it.
+4. Stop when $n - 1$ edges have been chosen.
+
+**Theorem.** Kruskal's algorithm produces a minimum spanning tree. If all weights are distinct the MST is unique.
+
+**Prim's algorithm** (alternative): grow one tree from a starting vertex, always adding the cheapest edge that leaves the current tree.
+
+**Cayley's formula.** $K_n$ has $n^{n-2}$ spanning trees.
+
+**Link with Menger's theorem (3.5).** Both measure how robust a network is: the MST is the cheapest way to keep it connected (it is only 1-edge-connected: every edge is a bridge), while Menger tells how many independent routes exist between two nodes, i.e. how many failures the network tolerates.
+
+## **3.5 Ordering of graphs**
+
+A **topological ordering** *(ordenamiento topológico)* of a digraph lists the vertices so that every arc goes from an earlier to a later vertex.
+
+**Theorem 3.11.** A digraph has a topological ordering iff it is **acyclic** (a DAG). Every DAG has at least one **source** (in-degree 0) and one sink.
+
+### **Algorithm 3.12 (Kahn)**
+
+1. Compute all in-degrees.
+2. Choose a vertex of in-degree 0, output it, delete it together with its outgoing arcs.
+3. Repeat. If no vertex of in-degree 0 remains while vertices are left, the digraph has a directed cycle.
+
+With adjacency matrices: the vertices of a DAG can be numbered so that $A$ is **strictly upper triangular**; equivalently $A^n = 0$ (nilpotent).
+
+Related orderings of the vertices of any graph: **BFS** (breadth-first, by levels; gives shortest distances) and **DFS** (depth-first; used to find bridges, cut vertices and strong components).
+
+## **3.6 Network concepts**
+
+### **3.6.1 Communication**
+
+A **communication network** is a digraph: an arc $P_i \to P_j$ means $P_i$ can send a message directly to $P_j$. Its adjacency matrix $C$ is the **communication matrix**.
+
+- $(C^k)_{ij}$ = number of ways $P_i$ can reach $P_j$ in exactly $k$ stages.
+- $(C + C^2 + \cdots + C^k)_{ij}$ = number of channels using at most $k$ stages. A zero means no communication within $k$ stages.
+- The accessibility matrix (2.3) tells who can eventually reach whom.
+
+### **3.6.2 Dominance**
+
+A **dominance digraph** *(digráfica de dominancia)*, or **tournament**, has exactly one arc between every pair of vertices: $P_i \to P_j$ means $P_i$ dominates (beats) $P_j$. Its matrix satisfies $a_{ij} + a_{ji} = 1$ for $i \ne j$.
+
+- Row sum of $A$: number of direct (one-stage) dominances.
+- Row sum of $A^2$: number of two-stage dominances ($P_i$ beats someone who beats $P_j$).
+- **Power** of $P_i$: the $i$-th row sum of $A + A^2$. It is used to rank the vertices and break ties.
+
+**Theorem 3.13.** Every tournament has a vertex that reaches every other vertex in at most two stages (a "king"), and every tournament has a directed Hamiltonian path.
+
+## **3.7 Applications with software**
+
+```python
+import networkx as nx
+
+G = nx.Graph([(1,2),(2,3),(3,1),(3,4),(4,5),(5,6),(6,4)])
+list(nx.connected_components(G))
+list(nx.bridges(G))                       # cut edges
+list(nx.articulation_points(G))           # cut vertices
+list(nx.biconnected_components(G))        # blocks
+nx.node_connectivity(G), nx.edge_connectivity(G)
+list(nx.node_disjoint_paths(G, 1, 5))     # Menger
+
+W = nx.Graph(); W.add_weighted_edges_from([("A","B",4), ("A","C",2), ("B","C",1)])
+nx.minimum_spanning_tree(W, algorithm="kruskal").edges(data="weight")
+
+D = nx.DiGraph([(1,2),(1,3),(2,4),(3,4)])
+list(nx.topological_sort(D))
+
+B = nx.Graph([("a",1),("a",2),("b",2)])
+nx.bipartite.maximum_matching(B, top_nodes=["a","b"])   # Hall
+```
+
+---
+
+# **Unit 4 — Special Graphs**
+
+---
+
+## **4.1 Eulerian and unicursal graphs and digraphs**
+
+- **Euler circuit** *(circuito euleriano)*: a closed trail that uses **every edge exactly once**. A graph that has one is **Eulerian** *(euleriana)*.
+- **Euler trail / unicursal line**: an **open** trail using every edge exactly once. A graph that has one is **unicursal** (also called semi-Eulerian).
+
+### **Theorem 4.1 (Euler)**
+
+A connected graph is Eulerian **iff** every vertex has even degree.
+
+### **Theorem 4.2 (Unicursal graphs)**
+
+A connected graph is unicursal **iff** it has **exactly two** vertices of odd degree. Every Euler trail starts at one of them and ends at the other.
+
+### **Theorem 4.3**
+
+A connected graph with exactly $2k$ odd vertices ($k \ge 1$) can be decomposed into $k$ open trails that together use every edge once, and no fewer.
+
+### **Theorem 4.4 (Digraphs)**
+
+A weakly connected digraph is Eulerian iff $d^+(v) = d^-(v)$ for every vertex. It has an open directed Euler trail iff exactly one vertex has $d^+ - d^- = 1$ (start), exactly one has $d^- - d^+ = 1$ (end), and all others are balanced.
+
+### **Finding an Euler circuit**
+
+**Fleury's algorithm.** Start anywhere; at each step traverse an unused edge and erase it, choosing a bridge of the remaining graph **only if there is no alternative**.
+
+**Hierholzer's algorithm.** Build any closed trail; while unused edges remain, start a new closed trail from a vertex of the current one that still has unused edges and splice it in.
+
+| Family | Eulerian iff |
+|---|---|
+| $K_n$ | $n$ odd |
+| $K_{m,n}$ | $m$ and $n$ both even |
+| $C_n$ | always |
+| $Q_k$ | $k$ even |
+
+## **4.2 Arbitrarily traceable graphs**
+
+An Eulerian graph is **arbitrarily traceable from $v$** *(trazable arbitrariamente)* if every trail that starts at $v$ and is continued at random, never repeating an edge, until it cannot continue, is an Euler circuit. (You cannot get stuck.)
+
+### **Theorem 4.5 (Ore)**
+
+An Eulerian graph is arbitrarily traceable from $v$ **iff** every cycle of $G$ passes through $v$.
+
+**Why.** The walk can only stop at $v$. If a cycle avoids $v$, the walk may return to $v$ and exhaust its edges while that cycle is still unused.
+
+- $C_n$ is arbitrarily traceable from every vertex.
+- The "bow-tie" (two triangles sharing a vertex) is arbitrarily traceable only from the shared vertex.
+- Two vertices joined by four internally disjoint paths: arbitrarily traceable from those two vertices only.
+- Apart from cycles, an Eulerian graph is arbitrarily traceable from at most two vertices.
+
+## **4.3 Hamiltonian graphs**
+
+- **Hamiltonian path** *(trayectoria hamiltoniana)*: a path that visits **every vertex exactly once**.
+- **Hamiltonian circuit** *(circuito hamiltoniano)*: a cycle through every vertex. A graph that has one is **Hamiltonian**.
+
+Euler is about edges and has a simple characterization; Hamilton is about vertices and has none (the decision problem is NP-complete). There are only necessary conditions and sufficient conditions.
+
+### **Necessary conditions** (to prove a graph is **not** Hamiltonian)
+
+1. $G$ must be connected with $\delta \ge 2$ and have no cut vertex or bridge.
+2. **Component test:** for every nonempty $S \subset V$, $G - S$ has at most $|S|$ components.
+3. A bipartite Hamiltonian graph has $|X| = |Y|$ (for a Hamiltonian path: $\big||X| - |Y|\big| \le 1$).
+4. Edges at a vertex of degree 2 are forced into any Hamiltonian circuit.
+
+### **Sufficient conditions** ($G$ simple, $n \ge 3$)
+
+**Theorem 4.6 (Dirac).** If $\delta(G) \ge \dfrac{n}{2}$, then $G$ is Hamiltonian.
+
+**Theorem 4.7 (Ore).** If $d(u) + d(v) \ge n$ for every pair of non-adjacent vertices, then $G$ is Hamiltonian.
+
+They are **not** necessary: $C_n$ is Hamiltonian with $\delta = 2$.
+
+### **4.3.2 Number of Hamiltonian circuits in a complete graph**
+
+### **Theorem 4.8**
+
+$K_n$ ($n \ge 3$) has
+
+$$
+\frac{(n-1)!}{2}
+$$
+
+distinct Hamiltonian circuits.
+
+**Proof.** Fix the starting vertex; the remaining $n - 1$ vertices can be ordered in $(n-1)!$ ways; each circuit is counted twice (two directions). ∎
+
+### **Theorem 4.9 (Edge-disjoint Hamiltonian circuits)**
+
+For odd $n \ge 3$, $K_n$ has $\dfrac{n-1}{2}$ **edge-disjoint** Hamiltonian circuits, and they use all the edges. (For even $n$: $\frac{n-2}{2}$ edge-disjoint Hamiltonian circuits plus a perfect matching.)
+
+*Check:* $\frac{n-1}{2}$ circuits with $n$ edges each give $\frac{n(n-1)}{2} = e(K_n)$.
+
+**Classic application (round table).** $n$ people ($n$ odd) can be seated around a table on $\frac{n-1}{2}$ occasions so that nobody has the same neighbour twice.
+
+## **4.4 Number of circuits**
+
+| Count | Formula |
+|---|---|
+| Hamiltonian circuits in $K_n$ | $\dfrac{(n-1)!}{2}$ |
+| Hamiltonian circuits in $K_{n,n}$ | $\dfrac{n!\,(n-1)!}{2}$ |
+| Cycles of length $k$ in $K_n$ | $\dbinom{n}{k}\dfrac{(k-1)!}{2}$ |
+| All cycles in $K_n$ | $\displaystyle\sum_{k=3}^{n}\binom{n}{k}\frac{(k-1)!}{2}$ |
+| Fundamental (independent) circuits of a connected graph | $\mu = e - n + 1$ |
+
+A Hamiltonian graph with $n$ vertices and $e$ edges has $e - n$ chords with respect to a Hamiltonian circuit $H$; taking a Hamiltonian path of $H$ as spanning tree gives $\mu = e - n + 1$ fundamental circuits, one of which is $H$ itself.
+
+## **4.5 Applications**
+
+- **Euler:** route inspection (Chinese postman): traverse every street at least once with minimum total length. If the graph is Eulerian, the Euler circuit is optimal; otherwise duplicate the cheapest set of paths pairing up the odd vertices. Also: drawing a figure without lifting the pencil, DNA fragment assembly, garbage/snow-plough routes.
+- **Hamilton:** travelling salesman problem (TSP): minimum-weight Hamiltonian circuit in a weighted $K_n$. Exhaustive search examines $\frac{(n-1)!}{2}$ circuits; the **nearest-neighbour** heuristic is fast but not always optimal. Also: Gray codes (Hamiltonian circuit of $Q_k$), knight's tour, seating problems.
+
+---
+
+# **Unit 5 — Line Graphs, Total Graphs and Factorization**
+
+---
+
+## **5.1 Line graph**
+
+### **Definition 5.1**
+
+The **line graph** *(gráfica lineal, gráfica de líneas)* $L(G)$ has one vertex for each **edge** of $G$; two vertices of $L(G)$ are adjacent iff the corresponding edges of $G$ are adjacent (share an end).
+
+### **Properties**
+
+Let $G$ be simple with degrees $d_1, \dots, d_n$ and $e$ edges.
+
+1. $|V(L(G))| = e$.
+2. $|E(L(G))| = \displaystyle\sum_{i=1}^{n}\binom{d_i}{2} = \frac{1}{2}\sum_{i=1}^{n}d_i^2 - e$.
+3. The vertex of $L(G)$ corresponding to the edge $uv$ has degree $d(u) + d(v) - 2$.
+4. If $G$ is $k$-regular, $L(G)$ is $(2k - 2)$-regular.
+5. If $G$ is connected (with at least one edge), so is $L(G)$.
+6. The edges at a vertex of degree $d$ of $G$ form a complete subgraph $K_d$ in $L(G)$.
+7. With $M$ the incidence matrix of $G$: $A(L(G)) = M^{T}M - 2I$.
+
+| $G$ | $L(G)$ |
+|---|---|
+| $P_n$ | $P_{n-1}$ |
+| $C_n$ | $C_n$ |
+| $K_{1,n}$ (star) | $K_n$ |
+| $K_3$ | $K_3$ |
+| $K_4$ | octahedron $K_{2,2,2}$ |
+| $K_5$ | complement of the Petersen graph |
+| $K_n$ | $\binom{n}{2}$ vertices, $(2n-4)$-regular |
+| $K_{m,n}$ | $mn$ vertices, $(m+n-2)$-regular (rook's graph) |
+
+### **Characterizations** *(características)*
+
+**Theorem 5.2 (Whitney).** If $G$ and $H$ are connected and $L(G) \cong L(H)$, then $G \cong H$, with the single exception $\{K_3, K_{1,3}\}$ (both have line graph $K_3$).
+
+**Theorem 5.3.** A connected graph satisfies $G \cong L(G)$ iff $G$ is a cycle.
+
+**Theorem 5.4 (Krausz).** $H$ is a line graph iff its edges can be partitioned into complete subgraphs so that every vertex of $H$ lies in at most two of them.
+
+**Theorem 5.5 (Beineke).** $H$ is a line graph iff it contains none of nine forbidden induced subgraphs. The simplest is the **claw** $K_{1,3}$: no line graph has an induced $K_{1,3}$.
+
+**Theorem 5.6 (Euler and Hamilton).**
+
+- If $G$ is Eulerian, then $L(G)$ is both Eulerian and Hamiltonian.
+- If $G$ is Hamiltonian, then $L(G)$ is Hamiltonian.
+- $L(G)$ is Eulerian iff $G$ is connected and all its vertices have degrees of the **same parity**.
+
+The converses fail: $L(K_4)$ is Eulerian but $K_4$ is not.
+
+**Why it matters.** $L(G)$ turns edge problems of $G$ into vertex problems: a matching of $G$ is an independent set of $L(G)$, and an edge coloring of $G$ is a vertex coloring of $L(G)$, so $\chi'(G) = \chi(L(G))$.
+
+## **5.2 Total graphs**
+
+### **Definition 5.7**
+
+The **total graph** *(gráfica total)* $T(G)$ has vertex set $V(G) \cup E(G)$. Two of its vertices are adjacent iff the corresponding elements of $G$ are
+
+- two adjacent vertices, or
+- two adjacent edges, or
+- a vertex and an edge incident with it.
+
+### **Properties**
+
+1. $|V(T(G))| = n + e$.
+2. $|E(T(G))| = e + \left(\dfrac{1}{2}\sum d_i^2 - e\right) + 2e = 2e + \dfrac{1}{2}\displaystyle\sum_{i=1}^{n}d_i^2$.
+3. Degrees: a vertex $v$ of $G$ has degree $2d(v)$ in $T(G)$; an edge $uv$ has degree $d(u) + d(v)$.
+4. If $G$ is $k$-regular, $T(G)$ is $2k$-regular.
+5. $T(G)$ contains $G$ and $L(G)$ as disjoint induced subgraphs.
+
+### **Characterizations**
+
+**Theorem 5.8 (Behzad).** $T(G) \cong \left(S(G)\right)^2$: the square of the **subdivision graph** $S(G)$ (insert a new vertex in every edge of $G$; in the square, join vertices at distance $\le 2$).
+
+**Theorem 5.9.** $T(K_n) \cong L(K_{n+1})$.
+
+**Theorem 5.10.** $T(G)$ is Eulerian iff $G$ is connected and all its degrees have the same parity (a vertex has degree $2d(v)$, always even; an edge $uv$ has degree $d(u) + d(v)$). If $G$ is Hamiltonian, so is $T(G)$; if $G$ is Eulerian, $T(G)$ is both Eulerian and Hamiltonian. Not every connected $G$ has a Hamiltonian total graph: $T(K_{1,3})$ is not Hamiltonian.
+
+**Total coloring.** A vertex coloring of $T(G)$ colors vertices and edges of $G$ so that adjacent or incident elements differ. The **total chromatic number** is $\chi''(G) = \chi(T(G)) \ge \Delta + 1$; the total coloring conjecture (Behzad, Vizing) states $\chi''(G) \le \Delta + 2$.
+
+## **5.3 Factorization**
+
+### **Definitions**
+
+- **Factor** *(factor)*: a spanning subgraph of $G$.
+- **$n$-factor** *(n-factor)*: a spanning subgraph that is **$n$-regular**.
+    - **1-factor** = perfect matching *(apareamiento perfecto)*.
+    - **2-factor** = spanning union of disjoint cycles (a Hamiltonian circuit is a connected 2-factor).
+- **Factorization** *(factorización)*: a partition of $E(G)$ into edge-disjoint factors $G = F_1 \oplus \cdots \oplus F_r$.
+- **$n$-factorization**: a factorization in which every factor is an $n$-factor. $G$ is then **$n$-factorable**.
+
+### **Necessary conditions**
+
+- A graph with a 1-factor has an even number of vertices.
+- An $n$-factorable graph is regular, of degree a multiple of $n$: a $k$-regular $n$-factorable graph has $k/n$ factors.
+- A 1-factorable $k$-regular graph has $\chi' = k$ (each 1-factor is a color class).
+
+### **Theorems**
+
+**Theorem 5.11 (Tutte).** $G$ has a 1-factor iff for every $S \subseteq V$ the number of components of $G - S$ with an odd number of vertices is at most $|S|$.
+
+**Theorem 5.12 (Petersen).** (a) Every bridgeless 3-regular graph has a 1-factor. (b) Every $2k$-regular graph is 2-factorable.
+
+**Theorem 5.13 (König).** Every $k$-regular bipartite graph is 1-factorable.
+
+The **Petersen graph** has a 1-factor and a 2-factor (two 5-cycles) but is **not** 1-factorable ($\chi' = 4$) and not Hamiltonian.
+
+### **5.3.5 Factorization of complete graphs**
+
+### **Theorem 5.14**
+
+$K_{2n}$ is 1-factorable: its edges split into $2n - 1$ perfect matchings.
+
+**Construction (circle method).** Label the vertices $\infty, 0, 1, \dots, 2n - 2$ and work mod $2n - 1$. For $i = 0, \dots, 2n - 2$:
+
+$$
+F_i = \{\infty\, i\} \cup \{(i + j)(i - j) : j = 1, \dots, n - 1\}.
+$$
+
+### **Theorem 5.15**
+
+$K_{2n+1}$ is 2-factorable: its edges split into $n$ Hamiltonian circuits.
+
+**Construction (Walecki).** Label the vertices $\infty, 0, 1, \dots, 2n - 1$ and work mod $2n$. The zig-zag circuit
+
+$$
+H_0 = \infty,\; 0,\; 1,\; 2n - 1,\; 2,\; 2n - 2,\; 3,\; \dots,\; n,\; \infty
+$$
+
+and its rotations $H_i = H_0 + i$, $i = 0, \dots, n - 1$, are edge-disjoint.
+
+**Other facts**
+
+- $K_{2n}$ has $(2n - 1)!! = 1 \cdot 3 \cdot 5 \cdots (2n - 1)$ different 1-factors; $K_{n,n}$ has $n!$.
+- $K_{2n}$ factors into $n$ Hamiltonian **paths**; $K_{2n}$ also factors into $n - 1$ Hamiltonian circuits and one 1-factor.
+- $K_{n,n}$ is 1-factorable into $n$ perfect matchings (a Latin square of order $n$).
+
+## **5.4 Applications**
+
+- **Round-robin tournaments.** A 1-factorization of $K_{2n}$ is a schedule for $2n$ teams in $2n - 1$ rounds, every team playing once per round. With an odd number of teams, add a dummy team ("bye").
+- **Timetabling.** Teachers vs. classes form a bipartite graph; an edge coloring (a factorization into matchings) is a timetable, with $\chi' = \Delta$ periods needed.
+- **Line graphs** in network design: converting link-failure problems into node-failure problems, and edge-coloring problems into vertex-coloring ones.
+
+---
+
+# **Unit 6 — Planar Graphs and Coloring**
+
+---
+
+## **6.1 – 6.2 Plane and planar graphs**
+
+- A graph is **planar** *(planar, aplanable)* if it **can** be drawn in the plane with no two edges crossing.
+- A **plane graph** *(gráfica plana)* is a specific crossing-free drawing (an embedding) of a planar graph.
+
+A plane graph divides the plane into **faces** *(caras, regiones)*, one of which is unbounded (the outer face). The **degree** of a face is the number of edges on its boundary, a bridge counting twice.
+
+### **Theorem 6.1 (Face handshaking)**
+
+$$
+\sum_{\text{faces}} \deg(f) = 2e.
+$$
+
+## **6.3 Euler's formula**
+
+### **Theorem 6.2 (Euler)**
+
+For a **connected** plane graph with $n$ vertices, $e$ edges and $f$ faces:
+
+$$
+n - e + f = 2.
+$$
+
+With $k$ components: $n - e + f = 1 + k$.
+
+**Proof (induction on $e$).** A tree has $e = n - 1$ and $f = 1$: $n - (n - 1) + 1 = 2$. If $G$ is not a tree, delete an edge of a cycle: $e$ and $f$ each drop by 1 and the graph stays connected. ∎
+
+### **Corollary 6.3 (Edge bounds)**
+
+For a simple connected planar graph with $n \ge 3$:
+
+$$
+e \le 3n - 6.
+$$
+
+If, in addition, it has no triangles (e.g. bipartite):
+
+$$
+e \le 2n - 4.
+$$
+
+In general, with girth $g$: $e \le \dfrac{g}{g - 2}(n - 2)$.
+
+**Proof.** Every face has degree $\ge 3$, so $2e \ge 3f$; substitute $f = 2 - n + e$. For girth $g$ use $2e \ge gf$. ∎
+
+### **Corollary 6.4**
+
+Every simple planar graph has a vertex of degree at most 5.
+
+### **Corollary 6.5**
+
+$K_5$ and $K_{3,3}$ are **not planar**.
+
+- $K_5$: $n = 5$, $e = 10 > 3(5) - 6 = 9$.
+- $K_{3,3}$: bipartite, $n = 6$, $e = 9 > 2(6) - 4 = 8$.
+
+> The bounds are **necessary, not sufficient**: a graph that satisfies $e \le 3n - 6$ may still be non-planar (the Petersen graph: $15 \le 24$).
+
+## **6.4 Kuratowski's theorem**
+
+A **subdivision** of a graph is obtained by inserting vertices of degree 2 in its edges (replacing edges by paths). Two graphs are **homeomorphic** if both are subdivisions of the same graph.
+
+### **Theorem 6.6 (Kuratowski)**
+
+A graph is planar **iff** it contains no subgraph that is a subdivision of $K_5$ or of $K_{3,3}$.
+
+**Wagner's version:** planar iff neither $K_5$ nor $K_{3,3}$ is a minor (obtainable by deleting and **contracting** edges).
+
+**Strategy in exercises**
+
+- *To prove planar:* give a crossing-free drawing.
+- *To prove non-planar:* first try the edge bounds; if they do not decide, find a subdivision of $K_{3,3}$ or $K_5$ (look for $K_{3,3}$ first: a $K_5$ subdivision needs five vertices of degree $\ge 4$).
+
+## **6.5 Chromatic number and chromatic index**
+
+### **Vertex coloring**
+
+A **proper coloring** assigns colors to vertices so that adjacent vertices differ. The **chromatic number** *(número cromático)* $\chi(G)$ is the least number of colors needed.
+
+- $\chi(G) = 1$ iff $G$ has no edges; $\chi(G) = 2$ iff $G$ is bipartite with at least one edge.
+- $\chi(G) \ge \omega(G)$ (size of the largest complete subgraph) and $\chi(G) \ge \dfrac{n}{\alpha(G)}$ ($\alpha$: largest independent set).
+- **Greedy bound:** $\chi(G) \le \Delta(G) + 1$.
+
+**Theorem 6.7 (Brooks).** If $G$ is connected and is neither a complete graph nor an odd cycle, then $\chi(G) \le \Delta(G)$.
+
+| $G$ | $\chi(G)$ |
+|---|---|
+| $K_n$ | $n$ |
+| $C_n$ | 2 ($n$ even), 3 ($n$ odd) |
+| tree, $K_{m,n}$, $Q_k$ | 2 |
+| wheel $W_n$ (hub + $C_n$) | 3 ($n$ even), 4 ($n$ odd) |
+| Petersen | 3 |
+
+**How to prove $\chi(G) = k$:** show a coloring with $k$ colors (upper bound) **and** argue that $k - 1$ are not enough (lower bound: a $K_k$, an odd cycle, etc.).
+
+### **Edge coloring**
+
+A proper edge coloring gives different colors to adjacent edges. The **chromatic index** *(índice cromático)* $\chi'(G)$ is the least number of colors. Each color class is a matching, and $\chi'(G) = \chi(L(G))$.
+
+**Theorem 6.8 (Vizing).** For a simple graph, $\Delta \le \chi'(G) \le \Delta + 1$. (*Class 1* if $\chi' = \Delta$; *class 2* if $\chi' = \Delta + 1$.)
+
+**Theorem 6.9 (König).** If $G$ is bipartite, $\chi'(G) = \Delta$.
+
+| $G$ | $\chi'(G)$ |
+|---|---|
+| $K_n$, $n$ even | $n - 1$ |
+| $K_n$, $n$ odd | $n$ |
+| $C_n$ | 2 ($n$ even), 3 ($n$ odd) |
+| $K_{m,n}$ | $\max(m, n)$ |
+| Petersen | 4 |
+
+A regular graph with an **odd** number of vertices is always class 2 (a color class has at most $\frac{n-1}{2}$ edges).
+
+## **6.5 (bis) The four color theorem**
+
+### **Theorem 6.10 (Appel–Haken, 1976)**
+
+Every planar graph satisfies $\chi(G) \le 4$. Equivalently, the regions of every plane map can be colored with four colors so that regions sharing a border receive different colors.
+
+- It was the *four color conjecture* (Guthrie, 1852) until proved with computer assistance.
+- **Five color theorem** (Heawood): $\chi \le 5$ for planar graphs; provable by hand using Corollary 6.4 and Kempe chains.
+- **Six colors** follow at once from Corollary 6.4 by induction.
+- Four colors may be necessary: $K_4$ is planar.
+- **Tait:** the theorem is equivalent to "every bridgeless 3-regular planar graph has $\chi' = 3$".
+
+## **6.6 Dual graphs**
+
+### **Definition 6.11**
+
+The **(geometric) dual** *(gráfica dual)* $G^*$ of a plane graph $G$ has one vertex inside each face of $G$; for each edge $e$ of $G$ there is an edge $e^*$ joining the vertices of the two faces on either side of $e$.
+
+**Properties**
+
+- $n^* = f$, $e^* = e$, $f^* = n$ (for connected $G$).
+- $\deg_{G^*}(f^*) = \deg(f)$.
+- A bridge of $G$ becomes a loop of $G^*$ and vice versa; edges in series become parallel edges and vice versa.
+- Cycles of $G$ correspond to cut sets of $G^*$.
+- If $G$ is connected, $(G^*)^* \cong G$.
+- The dual depends on the embedding: different drawings of the same planar graph may have non-isomorphic duals.
+- **Whitney:** a graph is planar iff it has a (combinatorial) dual.
+
+| $G$ | $G^*$ |
+|---|---|
+| tetrahedron $K_4$ | $K_4$ (self-dual) |
+| cube $Q_3$ | octahedron |
+| dodecahedron | icosahedron |
+| wheel $W_n$ | $W_n$ (self-dual) |
+| $C_n$ | two vertices joined by $n$ parallel edges |
+
+**Map coloring.** Coloring the faces of $G$ is coloring the vertices of $G^*$; this is how the map version of the four color theorem becomes a statement about $\chi$.
+
+## **6.7 Applications with software**
+
+```python
+import networkx as nx
+
+G = nx.petersen_graph()
+ok, cert = nx.check_planarity(G, counterexample=True)   # cert: a Kuratowski subgraph if not planar
+
+nx.greedy_color(G, strategy="largest_first")            # a proper coloring (upper bound for chi)
+nx.greedy_color(nx.line_graph(G))                       # an edge coloring (upper bound for chi')
+
+L = nx.line_graph(nx.complete_graph(4))                 # line graph
+nx.is_isomorphic(L, nx.octahedral_graph())
+```
+
+Applications: printed circuit boards (planarity), exam and frequency scheduling (vertex coloring of a conflict graph), timetables and round-robin leagues (edge coloring), map coloring (duals).
+
+---
+
+# **Quick reference**
+
+| Question | Tool |
+|---|---|
+| Is a sequence graphical? | sum even, $d_1 \le n - 1$, Havel–Hakimi |
+| Are $G$, $H$ isomorphic? | invariants to refute; explicit bijection to prove |
+| Walks of length $k$? | $(A^k)_{ij}$ |
+| Connected? | $(I + A)^{n-1}$ has no zeros |
+| Bridge? | edge on no cycle |
+| Matching saturating $X$? | Hall: $\lvert N(S)\rvert \ge \lvert S\rvert$ |
+| Minimum spanning tree? | Kruskal: cheapest edge that makes no cycle |
+| Eulerian? | connected, all degrees even |
+| Unicursal? | connected, exactly two odd vertices |
+| Hamiltonian? | Dirac/Ore to prove; component or bipartite test to refute |
+| Hamiltonian circuits of $K_n$? | $\frac{(n-1)!}{2}$; edge-disjoint: $\frac{n-1}{2}$ ($n$ odd) |
+| Edges of $L(G)$? | $\frac{1}{2}\sum d_i^2 - e$ |
+| Edges of $T(G)$? | $2e + \frac{1}{2}\sum d_i^2$ |
+| Planar? | $n - e + f = 2$; $e \le 3n - 6$; $e \le 2n - 4$; Kuratowski |
+| $\chi$, $\chi'$? | Brooks; Vizing, König; four color theorem |
+
+---
+
+# **Glossary English–Spanish**
+
+| English | Spanish (syllabus) |
+|---|---|
+| graph / digraph | gráfica / digráfica |
+| vertex, edge | vértice (punto), línea (arista) |
+| loop, parallel edges, edges in series | bucle, líneas paralelas, líneas en serie |
+| degree | grado |
+| handshaking lemma | lema del apretón de manos |
+| walk, path, circuit | paseo, trayectoria, circuito |
+| adjacency / incidence matrix | matriz de adyacencia / de incidencia |
+| accessibility (reachability) matrix | matriz de accesibilidad |
+| circuit matrix, path matrix | matriz circuito, matriz trayectoria |
+| bridge (cut edge) | línea de corte |
+| cut vertex (articulation point) | punto de articulación |
+| block, component | bloque, componente |
+| matching | apareamiento |
+| spanning tree | árbol generador |
+| topological ordering | ordenamiento topológico |
+| dominance digraph (tournament) | digráfica de dominancia (torneo) |
+| arbitrarily traceable | trazable arbitrariamente |
+| line graph, total graph | gráfica lineal, gráfica total |
+| factor, factorization | factor, factorización |
+| plane / planar graph | gráfica plana / planar |
+| chromatic number / index | número / índice cromático |
+| dual graph | gráfica dual |
+
+---
