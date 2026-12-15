@@ -331,13 +331,55 @@ Let $G$ have vertices $1, \dots, 5$ and edges $12, 13, 23, 24, 34, 45$.
 
 **a)** Write the adjacency matrix $A$.
 
+$$
+\begin{pmatrix}
+0 & 1 & 1 & 0 & 0   \\
+1 & 0 & 1 & 1 & 0   \\
+1 & 1 & 0 & 1 & 0   \\
+0 & 1 & 1 & 0 & 1   \\
+0 & 0 & 0 & 1 & 0
+\end{pmatrix}
+$$
+
 **b)** Compute $A^2$ and $A^3$.
+
+$$
+A^{2} = \begin{pmatrix}
+2 & 1 & 1 & 2 & 0 \\
+1 & 3 & 2 & 1 & 1 \\
+1 & 2 & 3 & 1 & 1 \\
+2 & 1 & 1 & 3 & 0 \\
+0 & 1 & 1 & 0 & 1 
+\end{pmatrix}
+$$
+
+$$
+A^{3} = \begin{pmatrix}
+2 & 5 & 5 & 2 & 2   \\
+5 & 4 & 5 & 6 & 1   \\
+5 & 5 & 4 & 6 & 1   \\
+2 & 6 & 6 & 2 & 3   \\
+2 & 1 & 1 & 3 & 0
+\end{pmatrix}
+$$
 
 **c)** How many walks of length 2 and of length 3 go from vertex 1 to vertex 4? List them.
 
+$\{A^{2}_{1,4}\}=2$ and $\{A^{3}_{1,4}\}=2$
+
+$1,2,4$, $1,3,4$
+
+$1,2,3,4$ and $1,3,2,4$
+
 **d)** Use $A^2$ to read the degrees and the number of edges.
 
+$2, 3, 3, 3, 1$, the sum of that is 12, by the Handshaking lemma $2e=12\equiv e=6$.
+
 **e)** Use $A^3$ to find the number of triangles of $G$.
+
+$$
+\frac{tr(A^{3})}{6}=\frac{2+4+4+2+0}{6}=\frac{12}{6}=2
+$$
 
 ---
 
@@ -345,7 +387,31 @@ Let $G$ have vertices $1, \dots, 5$ and edges $12, 13, 23, 24, 34, 45$.
 
 **a)** For the graph of Exercise 2.1 with $e_1 = 12$, $e_2 = 13$, $e_3 = 23$, $e_4 = 24$, $e_5 = 34$, $e_6 = 45$, write the incidence matrix. What do its row sums and column sums represent? What is its rank over $\mathbb{Z}_2$?
 
+$$
+\begin{pmatrix}
+1 & 1 & 0 & 0 & 0 & 0 \\
+1 & 0 & 1 & 1 & 0 & 0 \\
+0 & 1 & 1 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 & 1 & 1 \\
+0 & 0 & 0 & 0 & 0 & 1
+\end{pmatrix}
+$$
+
+Row sums are 2, 3, 3, 3, 1, each column sums 2 (each edge has two ends.
+
+G is connectes, so the rank over $\mathbb{Z}_2$ is $n-1=4$
+
 **b)** Write the incidence matrix of the digraph $D$ with arcs $a_1 = (1,2)$, $a_2 = (2,3)$, $a_3 = (3,1)$, $a_4 = (3,4)$, $a_5 = (4,5)$.
+
+$$
+\begin{pmatrix}
+1 & 0 & -1 & 0 & 0 \\
+-1 & 1 & 0 & 0 & 0 \\
+0 & -1 & 1 & 1 & 0 \\
+0 & 0 & 0 & -1 & 1 \\
+0 & 0 & 0 & 0 & -1
+\end{pmatrix}
+$$
 
 ---
 
@@ -354,9 +420,45 @@ For the digraph $D$ of Exercise 2.2(b):
 
 **a)** Write its adjacency matrix and compute the accessibility matrix $R$.
 
+$a_1 = (1,2)$, $a_2 = (2,3)$, $a_3 = (3,1)$, $a_4 = (3,4)$, $a_5 = (4,5)$.
+
+$$
+\begin{pmatrix}
+0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 \\
+1 & 0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 & 0
+\end{pmatrix}
+$$
+
+$R=bool(I+A+A^{2}+A^{3}+A^{4})=\begin{pmatrix}
+1 & 1 & 1 & 1 & 1 \\
+1 & 1 & 1 & 1 & 1 \\
+1 & 1 & 1 & 1 & 1 \\
+0 & 0 & 0 & 1 & 1 \\
+0 & 0 & 0 & 0 & 1
+\end{pmatrix}$
+
+1, 2 and 3 are strongly connected lying on the directed cycle $1\rightarrow 2\rightarrow 3\rightarrow 1$
+
 **b)** Is $D$ strongly connected? Find its strong components.
 
+Only 1, 2 and 3, but 4 and 5 are connected through 3 and 4 reaches 5 and 5 doesn't reach anything.
+
 **c)** How many directed walks of length 2 start at vertex 2?
+
+$$
+\begin{pmatrix}
+0 & 0 & 1 & 0 & 0 \\
+1 & 0 & 0 & 1 & 0 \\
+0 & 1 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0
+\end{pmatrix}
+$$
+
+The second row sums 2, the walks 2, 3, 1 and 2, 3, 4
 
 ---
 
@@ -376,6 +478,13 @@ $$
 
 Without drawing it first, determine: whether it is simple, its degree sequence, its number of edges, whether it is connected, its number of components, and whether it is bipartite.
 
+The degree sequence is 2, 2, 2, 1, 2, 1
+
+5 edges
+
+not connected and simple graph, non-bipartite
+
+2 Components, the triangle 1,2,3 and the path 4-5-6
 ---
 
 ### **Exercise 2.5 — Circuit and path matrices**
@@ -383,13 +492,67 @@ Let $G$ have vertices $1, 2, 3, 4$ and edges $e_1 = 12$, $e_2 = 23$, $e_3 = 34$,
 
 **a)** List all the cycles of $G$ and write the circuit matrix $B$.
 
+$C_{1}= e1 - e2 - e3 - e4$
+
+$C_{2}= e1 - e2 - e5$
+
+$C_{3}= e3 - e4 - e5$
+
+$$
+\begin{pmatrix}
+1 & 1 & 1 & 1 & 0   \\
+0 & 0 & 1 & 1 & 1   \\
+1 & 1 & 0 & 0 & 1
+\end{pmatrix}
+$$
+
 **b)** Find the rank of $B$ over $\mathbb{Z}_2$ and compare with $e - n + 1$.
+
+$\mu = 5 - 4 + 1 = 2
 
 **c)** Using the spanning tree $T = \{e_1, e_2, e_3\}$, find the fundamental circuits and write $B_f$ in the form $[\,I \mid B_t\,]$.
 
+Adding $e_5$ to $T$, it closes the cycle $\{e_{5},e_{1},e_{2}\}$, and $e_{4}$ closes $\{e_{4},e_{1},e_{2},e_{3}\}$
+
+$$
+B_f = \left(\begin{array}{cc|ccc}
+1 & 0 & 1 & 1 & 1 \\
+0 & 1 & 1 & 1 & 0
+\end{array}\right)
+$$
+
 **d)** Verify that $MB^{T} \equiv 0 \pmod 2$, where $M$ is the incidence matrix.
 
+Incidence matrix (rows $1,2,3,4$; columns $e_1, \dots, e_5$):
+
+$$
+M = \begin{pmatrix}
+1 & 0 & 0 & 1 & 1 \\
+1 & 1 & 0 & 0 & 0 \\
+0 & 1 & 1 & 0 & 1 \\
+0 & 0 & 1 & 1 & 0
+\end{pmatrix},\qquad
+MB^{T} = \begin{pmatrix}
+2 & 2 & 2 \\
+2 & 0 & 2 \\
+2 & 2 & 2 \\
+0 & 2 & 2
+\end{pmatrix} \equiv 0 \pmod 2\ ✓
+$$
+
 **e)** Write the path matrix $P(2, 4)$. Is there an edge that lies on every path from 2 to 4? What is the mod-2 sum of its first two rows?
+
+$$
+P(2,4) = \begin{pmatrix}
+1 & 0 & 0 & 1 & 0 \\
+0 & 1 & 1 & 0 & 0 \\
+1 & 0 & 1 & 0 & 1 \\
+0 & 1 & 0 & 1 & 1
+\end{pmatrix}
+$$
+
+No column is all 1's, so no edge lies on every path (no single edge separates 2 from 4). Row 1 + row 2 $= (1,1,1,1,0)$, the cycle $C_3$.
+
 
 ---
 
