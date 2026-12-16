@@ -1,7 +1,3 @@
----
-title: "Statistics I – Unit II – Extraordinary Exam Exercise Notebook"
-author: "Axel – MAC"
----
 
 # Statistics I – Unit II  
 ## Exercise Notebook – Extraordinary Level  
@@ -217,34 +213,3 @@ $$
 3. Show that if $T \sim t_k$, then $T^2 \sim F_{1,k}$.
 
 ---
-
-# 2.7 Software-Based Derivation (CAS, R, Excel)
-
-### **Exercise 2.7.1 — R Implementation**
-Given a random variable $X \sim \text{Gamma}(3,2)$:
-
-1. Write R code to compute its PDF, CDF, and MGF.  
-2. Use simulation to approximate the distribution of $Y = X^2$.  
-3. Compare the simulated density with the theoretical one obtained via the Jacobian method.
-
----
-
-### **Exercise 2.7.2 — Excel Workflow**
-Given 10,000 samples of a normal variable in column A:
-
-1. Use Excel to compute empirical mean, variance, skewness, and kurtosis.  
-2. Use Excel to approximate the distribution of $Y = |X|$.  
-3. Compare with the theoretical half-normal distribution.
-
----
-
-### **Exercise 2.7.3 — CAS Derivation**
-Using a CAS (Mathematica, Maple, etc.):
-
-1. Symbolically derive the PDF of $Y = X^2$ for $X \sim N(0,1)$.  
-2. Derive the MGF of a chi-square distribution.  
-3. Verify the identity $T^2 \sim F_{1,k}$ using symbolic manipulation.
-
----
-
-# End of Exercise Notebook
