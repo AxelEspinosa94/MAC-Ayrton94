@@ -559,6 +559,27 @@ No column is all 1's, so no edge lies on every path (no single edge separates 2 
 ### **Exercise 2.6 — Software**
 Write a short program (Python, or the tool of your choice) that receives an adjacency matrix and reports: the degree of each vertex, the number of edges, the number of triangles, and whether the graph is connected. Test it with the matrices of Exercises 2.1 and 2.4.
 
+```python
+import numpy as np
+
+def analyze(A):
+    A = np.array(A, dtype=int)
+    n = len(A)
+    degrees = A.sum(axis=1)
+    edges = int(A.sum()) // 2
+    triangles = int(np.trace(np.linalg.matrix_power(A, 3))) // 6
+    R = np.linalg.matrix_power(np.eye(n, dtype=int) + A, n - 1)
+    connected = bool((R > 0).all())
+    return degrees.tolist(), edges, triangles, connected
+
+A1 = [[0,1,1,0,0],[1,0,1,1,0],[1,1,0,1,0],[0,1,1,0,1],[0,0,0,1,0]]
+A2 = [[0,1,1,0,0,0],[1,0,1,0,0,0],[1,1,0,0,0,0],
+      [0,0,0,0,1,0],[0,0,0,1,0,1],[0,0,0,0,1,0]]
+
+print(analyze(A1))   # ([2, 3, 3, 3, 1], 6, 2, True)
+print(analyze(A2))   # ([2, 2, 2, 1, 2, 1], 5, 1, False)
+```
+
 ---
 
 # **Unit 3 — Connectivity**
@@ -568,15 +589,27 @@ Write a short program (Python, or the tool of your choice) that receives an adja
 ### **Exercise 3.1 — Bridges, cut vertices, blocks**
 Let $G$ have vertices $1, \dots, 8$ and edges $12, 23, 31, 34, 45, 56, 64, 67, 78, 86$.
 
+The graph is three triangles $\{1,2,3\}$, $\{4,5,6\}$, $\{6,7,8\}$, with the edge $34$ joining the first two and the vertex 6 shared by the last two.
+
 **a)** Find all bridges.
+
+Bridge: only $34$ (the only edge on no cycle).
 
 **b)** Find all cut vertices.
 
+Cut vertices: $3$, $4$ and $6$.
+
 **c)** Find the blocks of $G$.
+
+Blocks: $\{1,2,3\}$, $\{3,4\}$, $\{4,5,6\}$, $\{6,7,8\}$.
 
 **d)** Find the components of $G - 6$ (deleting vertex 6) and of $G - 34$ (deleting the edge).
 
+$G - 6$: components $\{1,2,3,4,5\}$ and $\{7,8\}$. $G - 34$: components $\{1,2,3\}$ and $\{4,5,6,7,8\}$.
+
 **e)** Find $\kappa(G)$, $\lambda(G)$ and $\delta(G)$.
+
+$\kappa = 1$ (there is a cut vertex), $\lambda = 1$ (there is a bridge), $\delta = 2$.
 
 ---
 
@@ -584,11 +617,25 @@ Let $G$ have vertices $1, \dots, 8$ and edges $12, 23, 31, 34, 45, 56, 64, 67, 7
 
 **a)** Find $\kappa$, $\lambda$ and $\delta$ for $K_5$, $K_{3,4}$, $C_7$, $Q_3$ and the Petersen graph.
 
+| Graph | $\kappa$ | $\lambda$ | $\delta$ |
+|---|---|---|---|
+| $K_5$ | 4 | 4 | 4 |
+| $K_{3,4}$ | 3 | 3 | 3 |
+| $C_7$ | 2 | 2 | 2 |
+| $Q_3$ | 3 | 3 | 3 |
+| Petersen | 3 | 3 | 3 |
+
 **b)** $G$ consists of two copies of $K_4$ sharing exactly one vertex. Find $\kappa$, $\lambda$, $\delta$.
+
+$\kappa = 1$ (the shared vertex is a cut vertex). $\delta = 3$ (the six non-shared vertices). $\lambda = 3$: removing the three edges from the shared vertex to one copy disconnects the graph, and no two edges do (each copy of $K_4$ is 3-edge-connected). This is a case of $\kappa < \lambda = \delta$.
 
 **c)** Can a graph have $\kappa = 3$ and $\lambda = 2$? Why?
 
+No: Whitney's inequality gives $\kappa \le \lambda$.
+
 **d)** What is the minimum number of edges of a 3-connected graph with 8 vertices?
+
+Every vertex needs degree at least 3, so $e \ge \left\lceil \frac{3 \cdot 8}{2} \right\rceil = 12$. This is attained, e.g. by $Q_3$.
 
 ---
 
@@ -596,11 +643,23 @@ Let $G$ have vertices $1, \dots, 8$ and edges $12, 23, 31, 34, 45, 56, 64, 67, 7
 
 **a)** $X = \{a, b, c, d\}$, $Y = \{1, 2, 3, 4\}$, with $N(a) = \{1, 2\}$, $N(b) = \{2\}$, $N(c) = \{1, 2\}$, $N(d) = \{3, 4\}$. Is there a matching that saturates $X$?
 
+No. For $S = \{a, b, c\}$: $N(S) = \{1, 2\}$, so $|N(S)| = 2 < 3 = |S|$ and Hall's condition fails. (A maximum matching has 3 edges, e.g. $a1, b2, d3$.)
+
 **b)** Four applicants qualify for these jobs: $A\colon \{1, 2\}$, $B\colon \{2, 3\}$, $C\colon \{1, 3, 4\}$, $D\colon \{3, 4\}$. Can every applicant get a different job? If so, give an assignment.
+
+Yes, for example
+
+$$
+A \to 1,\quad B \to 2,\quad C \to 4,\quad D \to 3.
+$$
 
 **c)** Do the sets $A_1 = \{1, 2\}$, $A_2 = \{2, 3\}$, $A_3 = \{1, 3\}$, $A_4 = \{1, 2, 3\}$ have a system of distinct representatives?
 
+No: the union of the four sets is $\{1, 2, 3\}$, with 3 elements for 4 sets.
+
 **d)** At a party with $n$ women and $n$ men, each woman knows exactly $k$ men and each man knows exactly $k$ women ($k \ge 1$). Prove that they can be paired into $n$ couples of acquaintances.
+
+Form the bipartite graph women–men with an edge for each acquaintance; it is $k$-regular. For any set $S$ of women, the $k|S|$ edges leaving $S$ end in $N(S)$, and the men of $N(S)$ receive at most $k|N(S)|$ edges in total, so $k|S| \le k|N(S)|$ and $|N(S)| \ge |S|$. By Hall's theorem there is a matching saturating the women; since there are $n$ of each, it is perfect. ∎
 
 ---
 
@@ -608,11 +667,48 @@ Let $G$ have vertices $1, \dots, 8$ and edges $12, 23, 31, 34, 45, 56, 64, 67, 7
 
 **a)** A binary tree has root $A$; the children of $A$ are $B$ (left) and $C$ (right); the children of $B$ are $D$ (left) and $E$ (right); the children of $E$ are $G$ (left) and $H$ (right); $C$ has only a right child $F$; $F$ has only a left child $I$. Give its preorder, inorder and postorder traversals. Is it strictly binary?
 
+- Preorder: $A\,B\,D\,E\,G\,H\,C\,F\,I$
+- Inorder: $D\,B\,G\,E\,H\,A\,C\,I\,F$
+- Postorder: $D\,G\,H\,E\,B\,I\,F\,C\,A$
+
+Not strictly binary: $C$ and $F$ have exactly one child.
+
 **b)** A binary tree has preorder $F\,B\,A\,D\,C\,E\,G\,I\,H$ and inorder $A\,B\,C\,D\,E\,F\,G\,H\,I$. Reconstruct the tree and give its postorder.
+
+The first preorder element, $F$, is the root; in the inorder it splits $A\,B\,C\,D\,E$ (left subtree) from $G\,H\,I$ (right subtree).
+
+- Left subtree: preorder $B\,A\,D\,C\,E$ → root $B$; inorder gives left $A$ and right $C\,D\,E$ → root $D$ with children $C$ and $E$.
+- Right subtree: preorder $G\,I\,H$ → root $G$; inorder $G\,H\,I$ → nothing to the left, right subtree $H\,I$ → root $I$ with left child $H$.
+
+```
+          F
+        /   \
+       B     G
+      / \     \
+     A   D     I
+        / \   /
+       C   E H
+```
+
+Postorder: $A\,C\,E\,D\,B\,H\,I\,G\,F$.
 
 **c)** A strictly binary tree has 10 internal vertices. How many leaves, vertices and edges does it have? What is its minimum possible height? Can a strictly binary tree have 30 vertices?
 
+$\ell = i + 1 = 11$ leaves, $n = 2i + 1 = 21$ vertices, $e = n - 1 = 20$ edges. Height $h \ge \lceil \log_2 11 \rceil = 4$ (a binary tree of height 3 has at most 8 leaves). A strictly binary tree cannot have 30 vertices because $n = 2i + 1$ is always odd.
+
 **d)** Draw the expression tree of $(a + b) * (c - d / e)$ and write the expression in prefix and postfix notation.
+
+```
+            *
+          /   \
+         +     -
+        / \   / \
+       a   b c   /
+                / \
+               d   e
+```
+
+Prefix (preorder): $*\;+\;a\;b\;-\;c\;/\;d\;e$. Postfix (postorder): $a\;b\;+\;c\;d\;e\;/\;-\;*$.
 
 ---
 
@@ -625,9 +721,26 @@ $$
 
 **a)** Apply Kruskal's algorithm step by step, indicating which edges are accepted and which are rejected.
 
+Sorted edges: $BC(1)$, $AC(2)$, $DE(2)$, $EF(3)$, $AB(4)$, $BD(5)$, $DF(6)$, $CD(8)$, $CE(10)$.
+
+| Step | Edge | Decision | Components after |
+|---|---|---|---|
+| 1 | $BC$ (1) | accept | $\{B,C\}$ |
+| 2 | $AC$ (2) | accept | $\{A,B,C\}$ |
+| 3 | $DE$ (2) | accept | $\{A,B,C\}, \{D,E\}$ |
+| 4 | $EF$ (3) | accept | $\{A,B,C\}, \{D,E,F\}$ |
+| 5 | $AB$ (4) | **reject** (cycle $A,C,B$) | |
+| 6 | $BD$ (5) | accept | all connected |
+
+Five edges $= n - 1$: stop. ($DF$, $CD$, $CE$ are never needed.)
+
 **b)** Give the minimum spanning tree and its total cost.
 
+MST: $BC, AC, DE, EF, BD$, with total cost $1 + 2 + 2 + 3 + 5 = 13$.
+
 **c)** How many spanning trees does $K_4$ have?
+
+By Cayley's formula, $4^{4-2} = 16$.
 
 ---
 
@@ -635,7 +748,19 @@ $$
 
 **a)** In the cube $Q_3$ (vertices are the binary strings of length 3; two are adjacent when they differ in one position), find the maximum number of internally disjoint paths from $000$ to $111$ and a minimum set of vertices separating them.
 
+Three internally disjoint paths:
+
+$$
+000, 100, 110, 111 \qquad 000, 010, 011, 111 \qquad 000, 001, 101, 111.
+$$
+
+There cannot be more because $d(000) = 3$. A separating set of 3 vertices: the neighbours $\{100, 010, 001\}$ of $000$. By Menger's theorem the maximum number of disjoint paths and the minimum separator are both 3 (consistent with $\kappa(Q_3) = 3$).
+
 **b)** In the graph of Exercise 3.1, find the maximum number of internally disjoint paths between 1 and 8, and the maximum number of edge-disjoint paths between 1 and 2.
+
+Between 1 and 8: **one**. Every path from 1 to 8 passes through the cut vertex 3 (also through 4 and 6), so $\{3\}$ separates them and two internally disjoint paths cannot exist.
+
+Edge-disjoint paths between 1 and 2: **two** ($1, 2$ and $1, 3, 2$). There cannot be three because $d(1) = 2$; deleting the two edges at 1 separates them.
 
 ---
 
