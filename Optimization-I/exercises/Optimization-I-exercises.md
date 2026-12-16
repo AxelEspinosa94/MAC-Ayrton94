@@ -1,0 +1,601 @@
+
+---
+
+# **Optimization I — Extraordinary Exam Level Exercises**
+*Units 2–5, aligned with the Optimization I compendium. Worked solutions are in the separate solutions file.*
+
+> Use the tableau convention of the notes (Taha): the $z$-row starts with $-c_j$; for **max** the entering variable has the most negative coefficient, for **min** the most positive. Break ties by choosing the leftmost column / the topmost row.
+
+---
+
+# **Unit 2 — Linear Programming Models**
+
+---
+
+### **Exercise 2.1 — Production planning (formulation)**
+A furniture maker produces desks, tables and chairs. Each piece needs lumber and two types of labor:
+
+| Resource | Desk | Table | Chair | Available |
+|---|---|---|---|---|
+| Lumber (board ft) | 8 | 6 | 1 | 48 |
+| Finishing (h) | 4 | 2 | 1.5 | 20 |
+| Carpentry (h) | 2 | 1.5 | 0.5 | 8 |
+| Profit (\$) | 60 | 30 | 20 | |
+
+**a)** Formulate the LP that maximizes profit.
+
+$$
+\begin{align*}
+max\quad z = 60x_{d} + 30x_{t} + 20x_{c} \\
+s.t. \\ 
+8x_{d} + 6x_{t} + x_{c} < 48  \\
+4x_{d} + 2x_{t} + 1.5x_{c} < 20  \\
+2x_{d} + 1.5x_{t} + 0.5x_{c} < 8  \\
+x_{d},x_{t},x_{c}\geq 0
+\end{align*}
+$$
+
+**b)** Write it in matrix form, identifying $\mathbf c$, $A$ and $\mathbf b$.
+
+$$
+\begin{align*}
+max\quad z = \begin{pmatrix}60 && 30 && 20\end{pmatrix}\mathbf x    \\
+s.t.    \\
+\begin{pmatrix}
+8 && 6 && 1 \\
+4 && 2 && 1.5 \\
+2 && 1.5 && 0.5
+\end{pmatrix}\mathbf{x}=\begin{pmatrix}48 \\ 20 \\ 8\end{pmatrix}   \\
+\mathbf{x}\geq 0
+\end{align*}
+$$
+
+**c)** Which LP assumptions might fail in reality here?
+
+*Divisibility:* furniture comes in whole units (the LP may give fractions). *Proportionality:* there may be setup times or volume discounts on lumber. *Certainty:* demand and prices are assumed known and the model has no demand limits (in reality the market may not absorb any quantity).
+
+*(It is solved with the simplex in Exercise 3.3.)*
+
+---
+
+### **Exercise 2.2 — Diet (formulation and graphical solution)**
+A farm mixes two feeds. Each kg of feed 1 costs \$50 and contains 3 units of protein and 1 of carbohydrates; each kg of feed 2 costs \$40 and contains 1 unit of protein and 2 of carbohydrates. The daily ration must contain at least 9 units of protein and 8 of carbohydrates. Formulate the problem and solve it graphically.
+
+$$
+\begin{align*}
+min\quad z= 50x_{1} + 40x_{2}   \\
+s.t.    \\
+3x_{1} + x_{2} \le 9 \\
+x_{1} + 2x_{2} \le 8    \\
+x_{1},x_{2}\geq 0
+\end{align*}
+$$
+
+The region is unbounded (above both lines). Its vertices:
+
+| Vertex | How | $z$ |
+|---|---|---|
+| $(0, 9)$ | protein line meets $x_2$-axis | 360 |
+| $(2, 3)$ | $3x_1 + x_2 = 9$ and $x_1 + 2x_2 = 8$ | **220** |
+| $(8, 0)$ | carbohydrate line meets $x_1$-axis | 400 |
+
+Moving the isocost line $50x_1 + 40x_2 = k$ toward the origin, it last touches the region at $(2, 3)$.
+
+**Optimum:** 2 kg of feed 1 and 3 kg of feed 2, cost \$220. (Even though the region is unbounded, the minimization has an optimum.)
+
+---
+
+### **Exercise 2.3 — Blending (formulation)**
+A refinery blends two crudes into two gasolines:
+
+| Crude | Octane | Cost (\$/barrel) | Available (barrels) |
+|---|---|---|---|
+| C1 | 95 | 55 | 5 000 |
+| C2 | 85 | 45 | 8 000 |
+
+| Gasoline | Min. octane | Price (\$/barrel) | Max. demand (barrels) |
+|---|---|---|---|
+| Regular | 87 | 70 | 10 000 |
+| Premium | 93 | 85 | 3 000 |
+
+The octane of a blend is the weighted average of the octanes of its components. Formulate an LP that maximizes profit, writing the quality constraints in linear form.
+
+$x_{ij}$ = barrels of crude $i$ ($i = 1, 2$) used in gasoline $j$ ($j = R$ regular, $P$ premium). Profit = revenue − crude cost:
+
+$$
+\max\ z = (70 - 55)x_{1R} + (70 - 45)x_{2R} + (85 - 55)x_{1P} + (85 - 45)x_{2P}
+= 15x_{1R} + 25x_{2R} + 30x_{1P} + 40x_{2P}
+$$
+
+subject to
+
+$$
+\begin{aligned}
+& x_{1R} + x_{1P} \le 5000 && \text{(C1 available)} \\
+& x_{2R} + x_{2P} \le 8000 && \text{(C2 available)} \\
+& x_{1R} + x_{2R} \le 10\,000 && \text{(regular demand)} \\
+& x_{1P} + x_{2P} \le 3000 && \text{(premium demand)} \\
+& 95x_{1R} + 85x_{2R} \ge 87(x_{1R} + x_{2R}) \iff 8x_{1R} - 2x_{2R} \ge 0 && \text{(regular octane)} \\
+& 95x_{1P} + 85x_{2P} \ge 93(x_{1P} + x_{2P}) \iff 2x_{1P} - 8x_{2P} \ge 0 && \text{(premium octane)} \\
+& x_{ij} \ge 0
+\end{aligned}
+$$
+
+(Optimal solution, for reference: $x_{1R} = 2000$, $x_{2R} = 8000$, $x_{1P} = 3000$, $x_{2P} = 0$, profit \$320 000. Regular has octane exactly 87; premium is all C1.)
+
+
+---
+
+### **Exercise 2.4 — Multiperiod production (formulation)**
+A plant must meet demands of 100, 150 and 200 units in months 1, 2, 3. Each month it can produce up to 120 units in regular time (\$10/unit) and up to 40 in overtime (\$14/unit). Units can be stored from one month to the next at \$2/unit/month. There is no initial inventory, and the inventory at the end of month 3 must be zero. Formulate the LP that minimizes total cost.
+
+$$
+\begin{align*}
+\min z = 10(x_{r1}+x_{r2}+x_{r3}) + 14(x_{o1}+x_{o2}+x_{o3}) + 2(x_{s1}+x_{s2}) \\
+s.t.    \\
+x_{r1}+x_{o1}+x_{s1} = 100   \\
+x_{s1}+ x_{r2} + x_{o2} + x_{s2} = 150   \\
+x_{s2}+x_{r3}+x_{o3} = 200   \\
+x_{rt}\leq 120  \\
+x_{ot}\leq 40   \\
+x_{rt},x_{ot},x_{st}\geq 0  \\
+t\in\{1,2,3\}   \\
+\end{align*}
+$$
+
+---
+
+### **Exercise 2.5 — Convexity**
+
+**a)** Prove that the feasible region $\{\mathbf x : A\mathbf x \le \mathbf b,\ \mathbf x \ge \mathbf 0\}$ is convex.
+
+A set is a convex set if $\forall a,b\in\mathbf{C}$ and $\forall t\in [0,1]$: $(1-t)a+tb\in\mathbf{C}$.
+
+From the definition of a PL.
+
+$$
+A\mathbf x \le b
+$$
+
+If $A\mathbf y\le b$, then
+
+$$
+A(tx + (1-t)y)\leq tb + (1-t)b = b
+$$
+
+which preserves the inequity and therefore is a convex set.
+
+**b)** Decide whether each set is convex:
+1. $S_1 = \{(x_1, x_2) : x_1 + x_2 \le 4,\ x_1 \ge 0,\ x_2 \ge 0\}$
+
+$tx_{1}+(1-t)x_{2}\leq 4t + (1-t)4=4$. Therefore is convex.
+
+2. $S_2 = \{(x_1, x_2) : x_1^2 + x_2^2 \ge 1\}$
+
+$(0,0)\notin S_2$. Therefore, not convex.
+
+3. $S_3 = \{(x_1, x_2) : x_1x_2 \ge 1,\ x_1 > 0,\ x_2 > 0\}$
+
+**c)** Is the point $(2, 2)$ an extreme point of $S_1$? And $(4, 0)$? Justify with the definition.
+
+---
+
+### **Exercise 2.6 — Graphical method**
+Solve graphically and classify the result (unique optimum, multiple optima, unbounded, infeasible, degenerate).
+
+**a)** $\max z = 3x_1 + 5x_2$ s.t. $x_1 \le 4$, $2x_2 \le 12$, $3x_1 + 2x_2 \le 18$, $x_1, x_2 \ge 0$.
+
+**b)** $\min z = 2x_1 + 3x_2$ s.t. $x_1 + x_2 \ge 4$, $x_1 + 3x_2 \ge 6$, $x_1, x_2 \ge 0$.
+
+**c)** $\max z = 2x_1 + 4x_2$ s.t. $x_1 + 2x_2 \le 5$, $x_1 + x_2 \le 4$, $x_1, x_2 \ge 0$.
+
+**d)** $\max z = x_1 + x_2$ s.t. $x_1 - x_2 \le 1$, $-x_1 + x_2 \le 2$, $x_1, x_2 \ge 0$.
+
+**e)** $\max z = x_1 + x_2$ s.t. $x_1 + x_2 \le 2$, $x_1 + x_2 \ge 5$, $x_1, x_2 \ge 0$.
+
+**f)** $\max z = 3x_1 + 2x_2$ s.t. $x_1 + x_2 \le 4$, $x_1 + 3x_2 \le 6$, $x_1 \le 4$, $x_1, x_2 \ge 0$.
+
+---
+
+### **Exercise 2.7 — Basic solutions**
+Consider $\max z = 3x_1 + 2x_2$ s.t. $x_1 + x_2 \le 4$, $x_1 + 3x_2 \le 6$, $x_1, x_2 \ge 0$.
+
+**a)** Write it with slack variables.
+
+**b)** List all the basic solutions, indicating the basic variables, whether each is feasible, and the corresponding point of the graph.
+
+**c)** Find the optimum by evaluating $z$ at the basic feasible solutions.
+
+---
+
+# **Unit 3 — The Simplex Method**
+
+---
+
+### **Exercise 3.1 — Standard form**
+Write in standard form (all variables $\ge 0$, equations, non-negative RHS):
+
+$$
+\begin{aligned}
+\min\ z &= 2x_1 - 3x_2 + x_3 \\
+\text{s.t. } & x_1 + x_2 - x_3 \ge -4 \\
+& 2x_1 - x_2 + 3x_3 \le 10 \\
+& x_1 + 2x_2 = 6 \\
+& x_1 \ge 0,\ x_2 \text{ free},\ x_3 \le 0
+\end{aligned}
+$$
+
+1. $x_2$ free: $x_2 = x_2^{+} - x_2^{-}$. $x_3 \le 0$: $x_3 = -x_3'$.
+2. Constraint 1 becomes $x_1 + x_2^{+} - x_2^{-} + x_3' \ge -4$; its RHS is negative, so multiply by $-1$: $-x_1 - x_2^{+} + x_2^{-} - x_3' \le 4$, then add a slack.
+3. Constraint 2 becomes $2x_1 - x_2^{+} + x_2^{-} - 3x_3' \le 10$: add a slack.
+4. Constraint 3 is already an equation with RHS $\ge 0$.
+
+$$
+\begin{aligned}
+\min\ z &= 2x_1 - 3x_2^{+} + 3x_2^{-} - x_3' \\
+\text{s.t. } & -x_1 - x_2^{+} + x_2^{-} - x_3' + s_1 = 4 \\
+& 2x_1 - x_2^{+} + x_2^{-} - 3x_3' + s_2 = 10 \\
+& x_1 + 2x_2^{+} - 2x_2^{-} = 6 \\
+& x_1, x_2^{+}, x_2^{-}, x_3', s_1, s_2 \ge 0
+\end{aligned}
+$$
+
+---
+
+### **Exercise 3.2 — Simplex**
+Solve with the simplex method:
+
+$$
+\max z = 3x_1 + 2x_2 + 5x_3\quad\text{s.t.}\quad
+\begin{cases}
+x_1 + 2x_2 + x_3 \le 430 \\
+3x_1 + 2x_3 \le 460 \\
+x_1 + 4x_2 \le 420 \\
+x_1, x_2, x_3 \ge 0
+\end{cases}
+$$
+
+(This problem is used again in Unit 4.)
+
+| Basic | $x_1$ | $x_2$ | $x_3$ | $s_1$ | $s_2$ | $s_3$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $z$ | -3 | -2 | -5 | 0 | 0 | 0 | 0 |
+| $s_1$ | 1 | 2 | 1 | 1 | 0 | 0 | 430 |
+| $s_2$ | 3 | 0 | 2 | 0 | 1 | 0 | 460 |
+| $s_3$ | 1 | 4 | 0 | 0 | 0 | 1 | 420 |
+
+Entering $x_3$, leaving $s_2$:
+
+| Basic | $x_1$ | $x_2$ | $x_3$ | $s_1$ | $s_2$ | $s_3$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $z$ | 9/2 | -2 | 0 | 0 | 5/2 | 0 | 1150 |
+| $s_1$ | -1/2 | 2 | 0 | 1 | -1/2 | 0 | 200 |
+| $x_3$ | 3/2 | 0 | 1 | 0 | 1/2 | 0 | 230 |
+| $s_3$ | 1 | 4 | 0 | 0 | 0 | 1 | 420 |
+
+Entering $x_2$, leaving $s_1$:
+
+| Basic | $x_1$ | $x_2$ | $x_3$ | $s_1$ | $s_2$ | $s_3$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $z$ | 4 | 0 | 0 | 1 | 2 | 0 | 1350 |
+| $x_2$ | -1/4 | 1 | 0 | 1/2 | -1/4 | 0 | 100 |
+| $x_3$ | 3/2 | 0 | 1 | 0 | 1/2 | 0 | 230 |
+| $s_3$ | 2 | 0 | 0 | -2 | 1 | 1 | 20 |
+
+All $z$-row coefficients are $\ge 0$: **optimal**.
+
+$$
+x_1 = 0,\quad x_2 = 100,\quad x_3 = 230,\quad s_3 = 20,\quad z = 1350.
+$$
+
+### **Exercise 3.3 — Simplex**
+Solve the furniture problem of Exercise 2.1 with the simplex method. Which resource is not used completely?
+
+| Basic | $x_1$ | $x_2$ | $x_3$ | $s_1$ | $s_2$ | $s_3$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $z$ | -60 | -30 | -20 | 0 | 0 | 0 | 0 |
+| $s_1$ | 8 | 6 | 1 | 1 | 0 | 0 | 48 |
+| $s_2$ | 4 | 2 | 3/2 | 0 | 1 | 0 | 20 |
+| $s_3$ | 2 | 3/2 | 1/2 | 0 | 0 | 1 | 8 |
+
+Entering $x_1$, leaving $s_3$:
+
+| Basic | $x_1$ | $x_2$ | $x_3$ | $s_1$ | $s_2$ | $s_3$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $z$ | 0 | 15 | -5 | 0 | 0 | 30 | 240 |
+| $s_1$ | 0 | 0 | -1 | 1 | 0 | -4 | 16 |
+| $s_2$ | 0 | -1 | 1/2 | 0 | 1 | -2 | 4 |
+| $x_1$ | 1 | 3/4 | 1/4 | 0 | 0 | 1/2 | 4 |
+
+Entering $x_3$, leaving $s_2$:
+
+| Basic | $x_1$ | $x_2$ | $x_3$ | $s_1$ | $s_2$ | $s_3$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $z$ | 0 | 5 | 0 | 0 | 10 | 10 | 280 |
+| $s_1$ | 0 | -2 | 0 | 1 | 2 | -8 | 24 |
+| $x_3$ | 0 | -2 | 1 | 0 | 2 | -4 | 8 |
+| $x_1$ | 1 | 5/4 | 0 | 0 | -1/2 | 3/2 | 2 |
+
+**Optimal:** 2 desks, 0 tables, 8 chairs; profit \$280. $s_1 = 24$: **24 board feet of lumber are left over**; finishing and carpentry are used completely.
+
+
+### **Exercise 3.4 — Unboundedness**
+Solve with the simplex: $\max z = 2x_1 + x_2$ s.t. $x_1 - x_2 \le 10$, $2x_1 \le 40$, $x_1, x_2 \ge 0$. How does the tableau show that the problem is unbounded? Give a direction along which $z \to \infty$.
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | Solution |
+|---|---|---|---|---|---|
+| $z$ | -2 | -1 | 0 | 0 | 0 |
+| $s_1$ | 1 | -1 | 1 | 0 | 10 |
+| $s_2$ | 2 | 0 | 0 | 1 | 40 |
+
+Entering $x_1$, leaving $s_1$:
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | Solution |
+|---|---|---|---|---|---|
+| $z$ | 0 | -3 | 2 | 0 | 20 |
+| $x_1$ | 1 | -1 | 1 | 0 | 10 |
+| $s_2$ | 0 | 2 | -2 | 1 | 20 |
+
+Entering $x_2$, leaving $s_2$:
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | Solution |
+|---|---|---|---|---|---|
+| $z$ | 0 | 0 | -1 | 3/2 | 50 |
+| $x_1$ | 1 | 0 | 0 | 1/2 | 20 |
+| $x_2$ | 0 | 1 | -1 | 1/2 | 10 |
+
+Entering $s_1$: **no positive entry in its column** → unbounded.
+
+In the last tableau $s_1$ should enter ($-1$), but its column has no positive entry ($0$ and $-1$): it can increase without limit while $x_1$ stays at 20 and $x_2 = 10 + s_1$ grows. **Unbounded.** Direction: from $(20, 10)$, increase $x_2$ (keep $x_1 = 20$); $z = 50 + s_1 \to \infty$.
+
+(Note that the first iteration chose $x_1$; $x_2$ is the variable whose growth is unlimited.)
+
+
+### **Exercise 3.5 — Degeneracy**
+Solve with the simplex: $\max z = 3x_1 + 9x_2$ s.t. $x_1 + 4x_2 \le 8$, $x_1 + 2x_2 \le 4$, $x_1, x_2 \ge 0$.
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | Solution |
+|---|---|---|---|---|---|
+| $z$ | -3 | -9 | 0 | 0 | 0 |
+| $s_1$ | 1 | 4 | 1 | 0 | 8 |
+| $s_2$ | 1 | 2 | 0 | 1 | 4 |
+
+Entering $x_2$, leaving $s_1$:
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | Solution |
+|---|---|---|---|---|---|
+| $z$ | -3/4 | 0 | 9/4 | 0 | 18 |
+| $x_2$ | 1/4 | 1 | 1/4 | 0 | 2 |
+| $s_2$ | 1/2 | 0 | -1/2 | 1 | 0 |
+
+Entering $x_1$, leaving $s_2$:
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | Solution |
+|---|---|---|---|---|---|
+| $z$ | 0 | 0 | 3/2 | 3/2 | 18 |
+| $x_2$ | 0 | 1 | 1/2 | -1/2 | 2 |
+| $x_1$ | 1 | 0 | -1 | 2 | 0 |
+
+**a)** Where does degeneracy appear? Does $z$ improve in every iteration?
+
+In the first ratio test there is a **tie**: $8/4 = 2$ and $4/2 = 2$. After pivoting, the basic variable $s_2$ equals 0: the solution is **degenerate**. In the second iteration $x_1$ enters with ratio $0/(1/2) = 0$: the basis changes but the point and $z = 18$ do **not**. The optimum is $x_1 = 0$, $x_2 = 2$, $z = 18$, reached already at the second tableau (the third only certifies it).
+
+**b)** Explain graphically why it happens.
+
+Graphically, the vertex $(0, 2)$ lies on three lines: $x_1 + 4x_2 = 8$, $x_1 + 2x_2 = 4$ and $x_1 = 0$. With 2 variables, a vertex is defined by 2 binding constraints; a third one is redundant there, so the same point corresponds to more than one basis.
+
+**c)** What is cycling, and which rule prevents it?
+
+**Cycling** means that a sequence of degenerate pivots returns to a basis already visited, so the method loops forever without improving $z$. It is prevented by **Bland's rule** (among eligible variables, choose the one with the smallest index both to enter and to leave) or by lexicographic perturbation methods.
+
+### **Exercise 3.6 — Alternative optima**
+Solve Exercise 2.6(c) with the simplex. How does the optimal tableau reveal the alternative optima? Find a second optimal BFS and write all optimal solutions.
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | Solution |
+|---|---|---|---|---|---|
+| $z$ | -2 | -4 | 0 | 0 | 0 |
+| $s_1$ | 1 | 2 | 1 | 0 | 5 |
+| $s_2$ | 1 | 1 | 0 | 1 | 4 |
+
+Entering $x_2$, leaving $s_1$:
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | Solution |
+|---|---|---|---|---|---|
+| $z$ | 0 | 0 | 2 | 0 | 10 |
+| $x_2$ | 1/2 | 1 | 1/2 | 0 | 5/2 |
+| $s_2$ | 1/2 | 0 | -1/2 | 1 | 3/2 |
+
+Optimal: $x_1 = 0$, $x_2 = 5/2$, $z = 10$. But the **nonbasic** $x_1$ has coefficient **0** in the $z$-row: it can enter without changing $z$. Pivoting $x_1$ in (ratios $\frac{5/2}{1/2} = 5$, $\frac{3/2}{1/2} = 3$, so $s_2$ leaves):
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | Solution |
+|---|---|---|---|---|---|
+| $z$ | 0 | 0 | 2 | 0 | 10 |
+| $x_2$ | 0 | 1 | 1 | -1 | 1 |
+| $x_1$ | 1 | 0 | -1 | 2 | 3 |
+
+Second optimal BFS: $(3, 1)$, again $z = 10$ (and now $s_2$ is nonbasic with coefficient 0). **All optimal solutions:**
+
+$$
+(x_1, x_2) = \lambda(0, \tfrac{5}{2}) + (1 - \lambda)(3, 1),\quad 0 \le \lambda \le 1.
+$$
+
+
+### **Exercise 3.7 — Big M**
+Solve with the Big M method:
+
+$$
+\min z = 4x_1 + x_2\quad\text{s.t.}\quad
+\begin{cases}
+3x_1 + x_2 = 3 \\
+4x_1 + 3x_2 \ge 6 \\
+x_1 + 2x_2 \le 4 \\
+x_1, x_2 \ge 0
+\end{cases}
+$$
+
+### **Exercise 3.8 — Two phases**
+Solve Exercise 2.6(b) with the two-phase method.
+
+### **Exercise 3.9 — Infeasibility**
+Apply the Big M method to $\max z = 3x_1 + 2x_2$ s.t. $2x_1 + x_2 \le 2$, $3x_1 + 4x_2 \ge 12$, $x_1, x_2 \ge 0$. What does the final tableau tell you? Confirm graphically.
+
+### **Exercise 3.10 — Revised simplex**
+Solve Exercise 2.6(a) with the revised simplex method, showing in each iteration $B$, $B^{-1}$, $\mathbf x_B$, the simplex multipliers $\boldsymbol\pi$ and the reduced costs.
+
+### **Exercise 3.11 — Reading a tableau**
+In the optimal tableau of Exercise 3.2, identify the basis matrix $B$, its inverse $B^{-1}$, and verify that $\mathbf x_B = B^{-1}\mathbf b$ and $z = \mathbf c_B^{T}B^{-1}\mathbf b$.
+
+---
+
+# **Unit 4 — Duality Theory and Sensitivity Analysis**
+
+---
+
+### **Exercise 4.1 — Writing the dual**
+
+**a)** The dual of Exercise 3.2.
+
+**b)** $\max z = 5x_1 + 12x_2 + 4x_3$ s.t. $x_1 + 2x_2 + x_3 \le 10$, $2x_1 - x_2 + 3x_3 = 8$, $x_1, x_2, x_3 \ge 0$.
+
+**c)** $\min z = 3x_1 + 2x_2$ s.t. $3x_1 + x_2 \ge 3$, $4x_1 + 3x_2 \ge 6$, $x_1 + x_2 \le 3$, $x_1, x_2 \ge 0$.
+
+**d)** $\max z = x_1 - 2x_2 + 3x_3$ s.t. $x_1 + x_2 + x_3 \le 6$, $2x_1 - x_2 \ge 1$, $x_1 \ge 0$, $x_2 \le 0$, $x_3$ free.
+
+---
+
+### **Exercise 4.2 — Dual solution from the optimal tableau**
+
+**a)** From the optimal tableau of Exercise 3.2, read the optimal dual solution, check that it is dual feasible and that $w^* = z^*$.
+
+**b)** From the optimal Big M tableau of Exercise 3.7, find the optimal dual solution (careful with the artificial and surplus columns) and verify strong duality.
+
+---
+
+### **Exercise 4.3 — Complementary slackness**
+Consider
+
+$$
+\min z = 2x_1 + 3x_2 + 5x_3 + 2x_4 + 3x_5\quad\text{s.t.}\quad
+\begin{cases}
+x_1 + x_2 + 2x_3 + x_4 + 3x_5 \ge 4 \\
+2x_1 - 2x_2 + 3x_3 + x_4 + x_5 \ge 3 \\
+x_j \ge 0
+\end{cases}
+$$
+
+**a)** Write the dual and solve it graphically.
+
+**b)** Use complementary slackness to find the optimal primal solution.
+
+---
+
+### **Exercise 4.4 — Economic interpretation**
+For the furniture problem (Exercises 2.1 and 3.3):
+
+**a)** Find the shadow price of each resource and interpret it.
+
+**b)** Should the company buy extra finishing hours at \$8 per hour? And extra lumber at \$1 per board foot?
+
+**c)** Within what range of finishing hours does its shadow price remain valid?
+
+**d)** Tables are not produced. Explain why using the dual prices, and find the minimum price of a table that would make it worth producing.
+
+**e)** Verify that the total profit equals the total value of the resources.
+
+---
+
+### **Exercise 4.5 — Theory**
+
+**a)** Prove the weak duality theorem for the symmetric pair.
+
+**b)** Prove that the dual of the dual is the primal (symmetric pair).
+
+**c)** Write the dual of Exercise 3.4 and show that it is infeasible. Which theorem does this illustrate?
+
+---
+
+### **Exercise 4.6 — Dual simplex**
+Solve Exercise 4.1(c) with the dual simplex method.
+
+---
+
+### **Exercise 4.7 — Sensitivity analysis**
+Use the optimal tableau of Exercise 3.2 (the three constraints are hours available in three operations; $x_j$ are units of three toys).
+
+**a)** Find the feasibility ranges of $b_1$, $b_2$ and $b_3$.
+
+**b)** If the time of operation 2 increases to 480, find the new optimal solution and $z$.
+
+**c)** If the time of operation 1 increases to 450, find the new optimal solution.
+
+**d)** Find the optimality ranges of $c_1$, $c_2$ and $c_3$.
+
+**e)** If the profit of toy 1 rises to 8, find the new optimal solution. What do you observe in the final tableau?
+
+**f)** The design of toy 1 changes so that it needs $(1, 2, 1)$ minutes in the three operations. Is the current solution still optimal?
+
+**g)** A new toy needs $(2, 1, 1)$ minutes and gives a profit of 5. Is it worth producing? If so, find the new optimum.
+
+**h)** A new constraint $x_2 + x_3 \le 300$ is added (packing capacity). Find the new optimum. And if the constraint is $3x_1 + x_2 + x_3 \le 500$?
+
+---
+
+# **Unit 5 — Goal Programming**
+
+---
+
+### **Exercise 5.1 — Goal constraints**
+With decision variables $x_1$, $x_2$, write each goal constraint and say which deviation must be minimized:
+
+**a)** Profit $40x_1 + 30x_2$ of at least \$12 000.
+
+**b)** Overtime $x_1 + 2x_2 - 160$ hours of at most 20 hours (i.e. at most 180 total hours).
+
+**c)** Exactly 50 units of product 1.
+
+**d)** Production of product 2 at least twice that of product 1.
+
+**e)** What is the difference between a goal and a hard constraint? Why is it never necessary to impose $d_i^{-}d_i^{+} = 0$?
+
+---
+
+### **Exercise 5.2 — Single goal**
+A company makes $x_1$ and $x_2$ (hundreds of units). Hard constraints: labor $2x_1 + x_2 \le 10$ (hundreds of hours) and market $x_2 \le 8$. Management's only goal is a profit $3x_1 + 2x_2$ of at least 24 (thousand pesos). Formulate the goal model and solve it graphically. Is the goal attained?
+
+---
+
+### **Exercise 5.3 — Multiple goals (data)**
+Now labor is **not** a hard constraint but a goal. The model has the hard constraint $x_2 \le 8$, $x_1, x_2 \ge 0$, and three goals:
+
+- $G_1$: profit $3x_1 + 2x_2 \ge 24$;
+- $G_2$: labor $2x_1 + x_2 \le 10$ (no overtime);
+- $G_3$: contract $x_1 \ge 3$.
+
+**a)** Write the goal constraints.
+
+**b)** *(Weighting.)* Solve with weights $w_1 = w_2 = w_3 = 1$ on the undesired deviations.
+
+**c)** *(Preemptive, graphical.)* Solve with priorities $P_1 = G_2$, $P_2 = G_1$, $P_3 = G_3$.
+
+**d)** Solve with priorities $P_1 = G_2$, $P_2 = G_3$, $P_3 = G_1$.
+
+**e)** Solve with priorities $P_1 = G_1$, $P_2 = G_2$, $P_3 = G_3$.
+
+**f)** Compare the four solutions. What does this show about the role of priorities?
+
+---
+
+### **Exercise 5.4 — Formulation and preemptive solution**
+An agency plans an advertising campaign with $x_1$ minutes of TV and $x_2$ minutes of radio. At most 4 minutes of TV and 10 of radio are available (hard constraints). In order of priority:
+
+1. Reach at least 3.6 million people: each TV minute reaches 500 000 people and each radio minute 300 000.
+2. Do not exceed a budget of \$12 000: a TV minute costs \$3 000 and a radio minute \$1 000.
+3. Use at least 6 minutes of radio (contract with a station).
+
+**a)** Formulate the goal programming model (work in hundreds of thousands of people and thousands of pesos).
+
+**b)** Solve it graphically.
+
+**c)** Which goals are met? By how much is the budget exceeded, if at all?
+
+---
