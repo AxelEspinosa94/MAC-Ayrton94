@@ -431,15 +431,153 @@ Use SymPy (or any CAS) to obtain the eigenvalues and eigenvectors, then write th
 
 **a)** $\mathbf{X}' = \begin{pmatrix} -1 & 2 \\ -1 & 1 \end{pmatrix}\mathbf{X} + \begin{pmatrix} -8 \\ 3 \end{pmatrix}$
 
+Homogeneus part
+
+$$
+\begin{vmatrix} -1 -\lambda & 2 \\ -1 & 1-\lambda \end{vmatrix} = -1+\lambda-\lambda +\lambda^{2} + 2 = \lambda^{2} + 1\RIghtarrow \lambda=\pm i
+$$
+
+For $\lambda = i$, $(-1-i)k_{1} + 2k_{2}=0$, let $k_{1}=2,\quad k_{2}=1+i$, then $\mathbf{B}_{1}=\begin{pmatrix}2\\ 1\end{pmatrix}$ and $\mathbf{B}_{2}=\begin{pmatrix}0\\ 1\end{pmatrix}$
+
+Let the particular solution be $\mathbf{X}_{p}=\mathbf{B}_{1}=\begin{pmatrix}a\\ b\end{pmatrix}$
+
+$$
+\begin{align*}
+-a+2b= 8    \\
+-a+b=-3
+\end{align*}
+$$
+
+We have $b=11$ and $a=14$. Therefore
+
+$$
+\mathbf{X}=C_{1}\begin{pmatrix}2\cos{(t)}\\ \cos{(t)}-\sin{(t)}\end{pmatrix}+C_{2}\begin{pmatrix}2\sin{(t)}\\ \cos{(t)}+\sin{(t)}\end{pmatrix}+\begin{pmatrix}14\\ 11\end{pmatrix}
+$$
+
 **b)** $\mathbf{X}' = \begin{pmatrix} 6 & 1 \\ 4 & 3 \end{pmatrix}\mathbf{X} + \begin{pmatrix} 6t \\ -10t + 4 \end{pmatrix}$
 
+Homogeneus part
+
+$$
+\begin{vmatrix} 6 -\lambda & 1 \\ 4 & 3-\lambda \end{vmatrix} = 18 - 6\lambda - 3\lambda +\lambda^{2} - 4 = \lambda^{2} -9\lambda + 14\Rightarrow (\lambda-7)(\lambda-2)
+$$
+
+- $\lambda_{1}=7\rightarrow (A+3I)\mathbf{K}=\begin{pmatrix}6-7 & 1\\ 4 & 3-7\end{pmatrix}\mathbf{K}=\begin{pmatrix}-1 & 1\\ 4 & -4\end{pmatrix}\mathbf{K}=\begin{pmatrix}-k_{1}+k_{2}\\ 4k_{1}-4k_{2}\end{pmatrix}=0$, which means $\mathbf{K}=\begin{pmatrix}1\\ 1\end{pmatrix}$
+
+- $\lambda_{1}=2\rightarrow (A-2I)\mathbf{K}=\begin{pmatrix}6-2 & 1\\ 4 & 3-2\end{pmatrix}\mathbf{K}=\begin{pmatrix}4 & 1\\ 4 & 1\end{pmatrix}\mathbf{K}=\begin{pmatrix}4k_{1}+k_{2}\\ 4k_{1}+k_{2}\end{pmatrix}=0$, which means $\mathbf{K}=\begin{pmatrix}1\\ -4\end{pmatrix}$
+
+$$
+\mathbf{X}_h =C_{1}\begin{pmatrix}1\\ 1\end{pmatrix}e^{7t} + C_{2}\begin{pmatrix}1\\ -4\end{pmatrix}e^{2t}
+$$
+
+*Particular:* $\mathbf{X}_p = \begin{pmatrix} a_2 \\ b_2 \end{pmatrix}t + \begin{pmatrix} a_1 \\ b_1 \end{pmatrix}$. Substituting, $\begin{pmatrix} a_2 \\ b_2 \end{pmatrix} = A\mathbf{X}_p + \mathbf{F}$:
+
+Coefficients of $t$:
+
+$$
+\begin{aligned}
+6a_2 + b_2 + 6 &= 0 \\
+4a_2 + 3b_2 - 10 &= 0
+\end{aligned}
+\Rightarrow a_2 = -2,\; b_2 = 6.
+$$
+
+Constant terms:
+
+$$
+\begin{aligned}
+6a_1 + b_1 &= a_2 = -2 \\
+4a_1 + 3b_1 + 4 &= b_2 = 6
+\end{aligned}
+\Rightarrow a_1 = -\tfrac{4}{7},\; b_1 = \tfrac{10}{7}.
+$$
+
+$$
+\mathbf{X} = c_1\begin{pmatrix} 1 \\ -4 \end{pmatrix}e^{2t} + c_2\begin{pmatrix} 1 \\ 1 \end{pmatrix}e^{7t} + \begin{pmatrix} -2 \\ 6 \end{pmatrix}t + \begin{pmatrix} -\frac{4}{7} \\ \frac{10}{7} \end{pmatrix}
+$$
+
+
 **c)** $\mathbf{X}' = \begin{pmatrix} 4 & \frac{1}{3} \\ 9 & 6 \end{pmatrix}\mathbf{X} + \begin{pmatrix} -3 \\ 10 \end{pmatrix}e^{t}$
+
+*Homogeneous:* $\lambda^2 - 10\lambda + 21 = (\lambda - 3)(\lambda - 7) = 0$.
+
+- $\lambda = 3$: $\begin{pmatrix} 1 & \frac{1}{3} \\ 9 & 3 \end{pmatrix}\mathbf{K} = \mathbf{0} \Rightarrow \mathbf{K}_1 = \begin{pmatrix} 1 \\ -3 \end{pmatrix}$
+- $\lambda = 7$: $\begin{pmatrix} -3 & \frac{1}{3} \\ 9 & -1 \end{pmatrix}\mathbf{K} = \mathbf{0} \Rightarrow \mathbf{K}_2 = \begin{pmatrix} 1 \\ 9 \end{pmatrix}$
+
+*Particular:* $1$ is not an eigenvalue, so $\mathbf{X}_p = \begin{pmatrix} a \\ b \end{pmatrix}e^{t}$:
+
+$$
+\begin{aligned}
+a &= 4a + \tfrac{1}{3}b - 3 \\
+b &= 9a + 6b + 10
+\end{aligned}
+\Rightarrow
+\begin{aligned}
+9a + b &= 9 \\
+9a + 5b &= -10
+\end{aligned}
+\Rightarrow b = -\tfrac{19}{4},\; a = \tfrac{55}{36}.
+$$
+
+$$
+\mathbf{X} = c_1\begin{pmatrix} 1 \\ -3 \end{pmatrix}e^{3t} + c_2\begin{pmatrix} 1 \\ 9 \end{pmatrix}e^{7t} + \begin{pmatrix} \frac{55}{36} \\ -\frac{19}{4} \end{pmatrix}e^{t}
+$$
+
+---
 
 ### **Exercise 2.7 — Variation of parameters**
 
 **a)** $\mathbf{X}' = \begin{pmatrix} 3 & -3 \\ 2 & -2 \end{pmatrix}\mathbf{X} + \begin{pmatrix} 4 \\ -1 \end{pmatrix}$
 
+*Homogeneous:* $\lambda^2 - \lambda = 0 \Rightarrow \lambda = 0, 1$.
+
+- $\lambda = 0$: $3k_1 - 3k_2 = 0 \Rightarrow \mathbf{K}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$
+- $\lambda = 1$: $2k_1 - 3k_2 = 0 \Rightarrow \mathbf{K}_2 = \begin{pmatrix} 3 \\ 2 \end{pmatrix}$
+
+$$
+\Phi = \begin{pmatrix} 1 & 3e^{t} \\ 1 & 2e^{t} \end{pmatrix},\quad \det\Phi = -e^{t},\quad
+\Phi^{-1} = \begin{pmatrix} -2 & 3 \\ e^{-t} & -e^{-t} \end{pmatrix}.
+$$
+
+$$
+\Phi^{-1}\mathbf{F} = \begin{pmatrix} -8 - 3 \\ 4e^{-t} + e^{-t} \end{pmatrix} = \begin{pmatrix} -11 \\ 5e^{-t} \end{pmatrix}
+\Rightarrow
+\int\Phi^{-1}\mathbf{F}\,dt = \begin{pmatrix} -11t \\ -5e^{-t} \end{pmatrix}.
+$$
+
+$$
+\mathbf{X}_p = \Phi\begin{pmatrix} -11t \\ -5e^{-t} \end{pmatrix} = \begin{pmatrix} -11t - 15 \\ -11t - 10 \end{pmatrix}.
+$$
+
+$$
+\mathbf{X} = c_1\begin{pmatrix} 1 \\ 1 \end{pmatrix} + c_2\begin{pmatrix} 3 \\ 2 \end{pmatrix}e^{t} - \begin{pmatrix} 11 \\ 11 \end{pmatrix}t - \begin{pmatrix} 15 \\ 10 \end{pmatrix}
+$$
+
+(Here $\mathbf{F}$ is constant but $\lambda = 0$ is an eigenvalue, which is why a $t$ term appears: the resonance case from the notes.)
+
 **b)** $\mathbf{X}' = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\mathbf{X} + \begin{pmatrix} \sec t \\ 0 \end{pmatrix},\quad -\frac{\pi}{2} < t < \frac{\pi}{2}$
+
+*Homogeneous:* $\lambda = \pm i$; for $\lambda = i$, $\mathbf{K} = \begin{pmatrix} 1 \\ i \end{pmatrix}$:
+
+$$
+\Phi = \begin{pmatrix} \cos t & \sin t \\ -\sin t & \cos t \end{pmatrix},\quad \det\Phi = 1,\quad
+\Phi^{-1} = \begin{pmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{pmatrix}.
+$$
+
+$$
+\Phi^{-1}\mathbf{F} = \begin{pmatrix} \cos t\sec t \\ \sin t\sec t \end{pmatrix} = \begin{pmatrix} 1 \\ \tan t \end{pmatrix}
+\Rightarrow
+\int\Phi^{-1}\mathbf{F}\,dt = \begin{pmatrix} t \\ -\ln(\cos t) \end{pmatrix}.
+$$
+
+$$
+\mathbf{X}_p = \Phi\begin{pmatrix} t \\ -\ln(\cos t) \end{pmatrix}
+= \begin{pmatrix} t\cos t - \sin t\ln(\cos t) \\ -t\sin t - \cos t\ln(\cos t) \end{pmatrix}.
+$$
+
+$$
+\mathbf{X} = c_1\begin{pmatrix} \cos t \\ -\sin t \end{pmatrix} + c_2\begin{pmatrix} \sin t \\ \cos t \end{pmatrix} + \begin{pmatrix} \cos t \\ -\sin t \end{pmatrix}t - \begin{pmatrix} \sin t \\ \cos t \end{pmatrix}\ln(\cos t)
+$$
 
 ---
 
