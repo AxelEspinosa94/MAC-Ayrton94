@@ -588,11 +588,175 @@ Solve using the Laplace transform.
 
 **a)** $x' = -x + y,\quad y' = 2x,\quad x(0) = 0,\quad y(0) = 1$
 
+Let's apply the Laplace Transform
+
+$$
+\begin{align*}
+\mathbf{L}\{x' \} = -\mathbf{L}\{x\} +\mathbf{L}\{y\}   \\
+\text{by shifting}  \\
+sX - x(0) = -X + Y  \\
+sX = Y - X
+\end{align*}
+$$
+
+On the other hand
+
+$$
+\begin{align*}
+\mathbf{L}\{y' \} = 2\mathbf{L}\{x\} \\
+\text{by shifting}  \\
+sY - y(0) = 2X  \\
+sY - 1 = 2X
+\end{align*}
+$$
+
+We have the system
+
+$$
+\begin{align*}
+sX = Y - X  \\
+sY - 1 = 2X
+\end{align*}
+$$
+
+which is equivalent to
+
+$$
+\begin{align*}
+(s+1)X -Y = 0  \\
+sY - 2X = 1
+\end{align*}
+$$
+
+From the first equation we have $Y=X(s+1)$. Substituting in the second equation we have $s(s+1)X - 2X=1$, so
+
+$$
+\begin{align*}
+X(s(s+1)-2)=1    \\
+X=\frac{1}{s^{2} + s -2}  \\
+X=\frac{1}{(s-1)(s+2)}
+\end{align*}
+$$
+
+We can decompose using partial fractions as
+
+$$
+\begin{align*}
+\frac{1}{(s-1)(s+2)}=\frac{A}{s-1} + \frac{B}{s+2}    \\
+\Rightarrow 1 = A(s+2) + B(s-1)   \\
+\Rightarrow 1=As+2A + Bs -B   \\
+\Rightarrow A+B=0,\quad 2A-B=1  \\
+\Rightarrow A=\frac{1}{3},\quad B=-\frac{1}{3}
+\end{align*}
+$$
+
+Which means
+
+$$
+X=\frac{1}{(s-1)(s+2)}=\frac{1}{3}\frac{1}{s-1} - \frac{1}{3}\frac{1}{s+2}=\frac{1}{3}\left(\frac{1}{s-1}-\frac{1}{s+2}\right)
+$$
+
+we have
+
+$$
+Y = (s+1)X=\frac{s+1}{(s-1)(s+2)}
+$$
+
+By partial fractions 
+
+$$
+\begin{align*}
+s+1=A(s+2) + B(s-1)    \\
+s+1=As + 2A + Bs -B    \\
+A+B=1,\quad 2A-B=1  \\
+A=\frac{2}{3},\quad B=\frac{1}{3}   \\
+\therefore Y=\frac{2}{3}\frac{1}{s-1}+\frac{1}{3}\frac{1}{s+2}
+\end{align*}
+$$
+
+$$
+x = \tfrac{1}{3}\left(e^{t} - e^{-2t}\right),\qquad y = \tfrac{1}{3}\left(2e^{t} + e^{-2t}\right)
+$$
+
 **b)** $x' = x - 2y,\quad y' = 5x - y,\quad x(0) = -1,\quad y(0) = 2$
+
+Transform:
+
+$$
+\begin{aligned}
+sX + 1 &= X - 2Y \\
+sY - 2 &= 5X - Y
+\end{aligned}
+\quad\Rightarrow\quad
+\begin{aligned}
+(s - 1)X + 2Y &= -1 \\
+-5X + (s + 1)Y &= 2
+\end{aligned}
+$$
+
+Determinant: $(s - 1)(s + 1) + 10 = s^2 + 9$. By Cramer's rule:
+
+$$
+X = \frac{-(s + 1) - 4}{s^2 + 9} = \frac{-s - 5}{s^2 + 9},\qquad
+Y = \frac{2(s - 1) - 5}{s^2 + 9} = \frac{2s - 7}{s^2 + 9}.
+$$
+
+$$
+X = -\frac{s}{s^2 + 9} - \frac{5}{3}\frac{3}{s^2 + 9},\qquad Y = 2\frac{s}{s^2 + 9} - \frac{7}{3}\frac{3}{s^2 + 9}.
+$$
+
+$$
+x = -\cos 3t - \tfrac{5}{3}\sin 3t,\qquad y = 2\cos 3t - \tfrac{7}{3}\sin 3t
+$$
 
 **c)** $x' = -y,\quad y' = x + \mathcal{U}(t - \pi),\quad x(0) = 0,\quad y(0) = 0$ (here $\mathcal{U}$ is the unit step)
 
+Transform:
+
+$$
+sX = -Y,\qquad sY = X + \frac{e^{-\pi s}}{s}.
+$$
+
+Substituting $X = -Y/s$: $\left(s + \frac{1}{s}\right)Y = \frac{e^{-\pi s}}{s} \Rightarrow$
+
+$$
+Y = \frac{e^{-\pi s}}{s^2 + 1},\qquad X = -\frac{e^{-\pi s}}{s(s^2 + 1)} = -e^{-\pi s}\left(\frac{1}{s} - \frac{s}{s^2 + 1}\right).
+$$
+
+By the second shifting theorem:
+
+$$
+x = -\left[1 - \cos(t - \pi)\right]\mathcal{U}(t - \pi),\qquad y = \sin(t - \pi)\,\mathcal{U}(t - \pi)
+$$
+
+Equivalently, since $\cos(t - \pi) = -\cos t$ and $\sin(t - \pi) = -\sin t$: $x = -(1 + \cos t)\,\mathcal{U}(t - \pi)$, $y = -\sin t\,\mathcal{U}(t - \pi)$.
+
 **d)** $x'' + x - y = 0,\quad y'' + y - x = 0,\quad x(0) = 0,\; x'(0) = -2,\; y(0) = 0,\; y'(0) = 1$
+
+Transform (note $\mathcal{L}\{x''\} = s^2X - s\cdot 0 - (-2) = s^2X + 2$ and $\mathcal{L}\{y''\} = s^2Y - 1$):
+
+$$
+\begin{aligned}
+(s^2 + 1)X - Y &= -2 \\
+-X + (s^2 + 1)Y &= 1
+\end{aligned}
+$$
+
+Determinant: $(s^2 + 1)^2 - 1 = s^2(s^2 + 2)$.
+
+$$
+X = \frac{-2(s^2 + 1) + 1}{s^2(s^2 + 2)} = \frac{-2s^2 - 1}{s^2(s^2 + 2)} = -\frac{1}{2}\frac{1}{s^2} - \frac{3}{2}\frac{1}{s^2 + 2},
+$$
+
+$$
+Y = \frac{(s^2 + 1) - 2}{s^2(s^2 + 2)} = \frac{s^2 - 1}{s^2(s^2 + 2)} = -\frac{1}{2}\frac{1}{s^2} + \frac{3}{2}\frac{1}{s^2 + 2}.
+$$
+
+Using $\mathcal{L}^{-1}\left\{\frac{1}{s^2 + 2}\right\} = \frac{1}{\sqrt{2}}\sin\sqrt{2}t$:
+
+$$
+x = -\frac{t}{2} - \frac{3}{2\sqrt{2}}\sin\sqrt{2}\,t,\qquad y = -\frac{t}{2} + \frac{3}{2\sqrt{2}}\sin\sqrt{2}\,t
+$$
 
 ---
 
@@ -603,9 +767,34 @@ Tank A and tank B each contain 50 L of liquid. Pure water enters tank A at 3 L/m
 
 **a)** Set up the IVP for the amounts of salt $x_1(t)$, $x_2(t)$.
 
+Volumes stay at 50 L (A: $3 + 1$ in, $4$ out; B: $4$ in, $1 + 3$ out).
+
+$$
+x_1' = -\frac{4}{50}x_1 + \frac{1}{50}x_2,\qquad x_2' = \frac{4}{50}x_1 - \frac{4}{50}x_2,\qquad x_1(0) = 25,\; x_2(0) = 0.
+$$
+
 **b)** Solve it.
 
+$A = \dfrac{1}{50}\begin{pmatrix} -4 & 1 \\ 4 & -4 \end{pmatrix}$. For $M = \begin{pmatrix} -4 & 1 \\ 4 & -4 \end{pmatrix}$: $(\mu + 4)^2 = 4 \Rightarrow \mu = -2, -6$, so $\lambda = -\frac{1}{25},\; -\frac{3}{25}$.
+
+- $\mu = -2$: $-2k_1 + k_2 = 0 \Rightarrow \mathbf{K}_1 = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$
+- $\mu = -6$: $2k_1 + k_2 = 0 \Rightarrow \mathbf{K}_2 = \begin{pmatrix} 1 \\ -2 \end{pmatrix}$
+
+Initial conditions: $c_1 + c_2 = 25$, $2c_1 - 2c_2 = 0 \Rightarrow c_1 = c_2 = \frac{25}{2}$.
+
+$$
+x_1 = \tfrac{25}{2}\left(e^{-t/25} + e^{-3t/25}\right),\qquad x_2 = 25\left(e^{-t/25} - e^{-3t/25}\right)
+$$
+
 **c)** When is the amount of salt in tank B at its maximum, and how much is it?
+
+$x_2' = -e^{-t/25} + 3e^{-3t/25} = 0 \Rightarrow e^{2t/25} = 3$:
+
+$$
+t = \tfrac{25}{2}\ln 3 \approx 13.7\ \text{min},\qquad x_2 = 25\left(\tfrac{1}{\sqrt{3}} - \tfrac{1}{3\sqrt{3}}\right) = \tfrac{50}{3\sqrt{3}} \approx 9.62\ \text{kg}.
+$$
+
+Both amounts tend to 0 as $t \to \infty$ (the salt is flushed out).
 
 ### **Exercise 2.10 — Coupled springs**
 Two unit masses are connected in a line by three springs with constant $k = 1$ (wall–mass–mass–wall), so that
@@ -616,6 +805,26 @@ $$
 
 The first mass is displaced one unit and both are released from rest: $x_1(0) = 1$, $x_2(0) = 0$, $x_1'(0) = x_2'(0) = 0$. Find $x_1(t)$, $x_2(t)$ and the natural frequencies of the system.
 
+Add and subtract the equations. With $p = x_1 + x_2$ and $q = x_1 - x_2$:
+
+$$
+p'' = -p,\qquad q'' = -3q,
+$$
+
+with $p(0) = 1$, $p'(0) = 0$, $q(0) = 1$, $q'(0) = 0$. Hence $p = \cos t$, $q = \cos\sqrt{3}t$, and
+
+$$
+x_1 = \tfrac{1}{2}\left(\cos t + \cos\sqrt{3}\,t\right),\qquad x_2 = \tfrac{1}{2}\left(\cos t - \cos\sqrt{3}\,t\right)
+$$
+
+Natural frequencies: $\omega_1 = 1$ (masses moving together, mode $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$) and $\omega_2 = \sqrt{3}$ (masses moving in opposition, mode $\begin{pmatrix} 1 \\ -1 \end{pmatrix}$).
+
+*Same result from the matrix:* $A = \begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix}$ has eigenvalues $-1, -3$, so $\omega = \sqrt{-\lambda} = 1, \sqrt{3}$.
+
+*With Laplace:* $(s^2 + 2)X_1 - X_2 = s$, $-X_1 + (s^2 + 2)X_2 = 0$, determinant $(s^2 + 1)(s^2 + 3)$, giving $X_1 = \frac{1}{2}\left(\frac{s}{s^2 + 1} + \frac{s}{s^2 + 3}\right)$, $X_2 = \frac{1}{2}\left(\frac{s}{s^2 + 1} - \frac{s}{s^2 + 3}\right)$.
+
+---
+
 ### **Exercise 2.11 — Electrical network**
 The currents in a two-loop network satisfy
 
@@ -624,6 +833,20 @@ i_1' = -3i_1 + i_2 + 6,\qquad i_2' = i_1 - 3i_2 + 2,\qquad i_1(0) = i_2(0) = 0.
 $$
 
 Find $i_1(t)$, $i_2(t)$ and the steady-state currents.
+
+$\mathbf{I}' = \begin{pmatrix} -3 & 1 \\ 1 & -3 \end{pmatrix}\mathbf{I} + \begin{pmatrix} 6 \\ 2 \end{pmatrix}$.
+
+*Homogeneous:* $(\lambda + 3)^2 = 1 \Rightarrow \lambda = -2, -4$ with $\mathbf{K}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$, $\mathbf{K}_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$.
+
+*Particular (constant):* $-3a + b + 6 = 0$, $a - 3b + 2 = 0 \Rightarrow a = \frac{5}{2},\; b = \frac{3}{2}$.
+
+*Initial conditions:* $c_1 + c_2 = -\frac{5}{2}$, $c_1 - c_2 = -\frac{3}{2} \Rightarrow c_1 = -2,\; c_2 = -\frac{1}{2}$.
+
+$$
+i_1 = \tfrac{5}{2} - 2e^{-2t} - \tfrac{1}{2}e^{-4t},\qquad i_2 = \tfrac{3}{2} - 2e^{-2t} + \tfrac{1}{2}e^{-4t}
+$$
+
+Steady state ($t \to \infty$): $i_1 \to \frac{5}{2}$, $i_2 \to \frac{3}{2}$.
 
 ---
 
