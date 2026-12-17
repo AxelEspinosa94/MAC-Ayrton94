@@ -192,13 +192,60 @@ $E[X] = M'(0) = \nu$, $E[X^2] = \nu^2 + 2\nu$, $\operatorname{Var}(X) = 2\nu$.
 
 **a)** $X_1, \dots, X_5 \stackrel{iid}{\sim} U(0,1)$. Find the pdfs of the minimum, the maximum and the median, and their expected values. Compute $P(Y_{(5)} > 0.9)$.
 
+| Statistic | pdf | Distribution | Mean |
+|---|---|---|---|
+| $Y_{(1)}$ | $5(1 - y)^4$ | $\text{Beta}(1, 5)$ | $\frac{1}{6}$ |
+| $Y_{(3)}$ (median) | $\frac{5!}{2!\,2!}y^2(1 - y)^2 = 30y^2(1 - y)^2$ | $\text{Beta}(3, 3)$ | $\frac{1}{2}$ |
+| $Y_{(5)}$ | $5y^4$ | $\text{Beta}(5, 1)$ | $\frac{5}{6}$ |
+
+$$
+P(Y_{(5)} > 0.9) = 1 - 0.9^5 = 0.40951.
+$$
+
 **b)** A device has 4 independent components whose lifetimes are exponential with mean 1000 hours.
 1. If the components are in **series**, find the distribution of the device's lifetime and the probability that it lasts more than 200 hours.
+
+Series: lifetime $Y_{(1)}$. Each component has rate $\frac{1}{1000}$, so $Y_{(1)} \sim \text{Exp}$ with rate $\frac{4}{1000}$, i.e. **mean 250 hours**.
+
+$$
+P(Y_{(1)} > 200) = e^{-200/250} = e^{-0.8} = 0.4493.
+$$
+
 2. If they are in **parallel**, find the probability that the device fails before 1000 hours.
+
+Parallel: lifetime $Y_{(4)}$.
+
+$$
+P(Y_{(4)} \le 1000) = \left(1 - e^{-1}\right)^4 = 0.6321^4 = 0.1597.
+$$
 
 **c)** For a sample of size $n$ from $U(0,1)$, find the pdf of the range $R = Y_{(n)} - Y_{(1)}$. For $n = 3$, compute $P(R < 0.5)$.
 
+Joint pdf of the minimum and maximum: $f(y_1, y_n) = n(n-1)(y_n - y_1)^{n-2}$, $0 < y_1 < y_n < 1$.
+
+Take $R = Y_{(n)} - Y_{(1)}$, $V = Y_{(1)}$: $y_1 = v$, $y_n = r + v$, $|J| = 1$; support $0 < v < 1 - r$, $0 < r < 1$.
+
+$$
+f_R(r) = \int_0^{1 - r} n(n-1)r^{n-2}\,dv = n(n-1)r^{n-2}(1 - r),\quad 0 < r < 1
+$$
+
+($R \sim \text{Beta}(n - 1, 2)$). For $n = 3$:
+
+$$
+P(R < 0.5) = \int_0^{0.5} 6r(1 - r)\,dr = \left[3r^2 - 2r^3\right]_0^{0.5} = 0.75 - 0.25 = 0.5.
+$$
+
 **d)** $X_1, \dots, X_n \stackrel{iid}{\sim} U(0, \theta)$. Find $E[Y_{(n)}]$ and $\operatorname{Var}(Y_{(n)})$.
+
+$f_{Y_{(n)}}(y) = \dfrac{ny^{n-1}}{\theta^n}$, $0 < y < \theta$.
+
+$$
+E[Y_{(n)}] = \int_0^\theta \frac{ny^n}{\theta^n}dy = \frac{n\theta}{n + 1},\qquad E[Y_{(n)}^2] = \frac{n\theta^2}{n + 2},
+$$
+
+$$
+\operatorname{Var}(Y_{(n)}) = \frac{n\theta^2}{n + 2} - \frac{n^2\theta^2}{(n + 1)^2} = \frac{n\theta^2}{(n + 1)^2(n + 2)}.
+$$
 
 ---
 
@@ -207,17 +254,71 @@ $E[X] = M'(0) = \nu$, $E[X^2] = \nu^2 + 2\nu$, $\operatorname{Var}(X) = 2\nu$.
 **a)** $Z_1, Z_2, Z_3, Z_4 \stackrel{iid}{\sim} N(0,1)$. Give the distribution (with degrees of freedom) of:
 
 1. $Z_1^2 + Z_2^2 + Z_3^2 + Z_4^2$
+
+$\chi^2_4$ (sum of 4 squared standard normals).
+
 2. $\dfrac{Z_1}{\sqrt{(Z_2^2 + Z_3^2 + Z_4^2)/3}}$
+
+$t_3$: numerator $N(0,1)$, denominator $\sqrt{\chi^2_3/3}$, independent.
+
 3. $\dfrac{Z_1^2 + Z_2^2}{Z_3^2 + Z_4^2}$
+
+$F(2, 2)$: $\dfrac{(Z_1^2 + Z_2^2)/2}{(Z_3^2 + Z_4^2)/2}$.
+
 4. $\dfrac{3Z_1^2}{Z_2^2 + Z_3^2 + Z_4^2}$
+
+$F(1, 3)$: $\dfrac{Z_1^2/1}{(Z_2^2 + Z_3^2 + Z_4^2)/3}$ (it is also the square of the $t_3$ variable in 2).
 
 **b)** Prove that if $T \sim t_\nu$ then $T^2 \sim F(1, \nu)$.
 
+$T = \dfrac{Z}{\sqrt{V/\nu}}$ with $Z \sim N(0,1)$ and $V \sim \chi^2_\nu$ independent, so
+
+$$
+T^2 = \frac{Z^2/1}{V/\nu},
+$$
+
+where $Z^2 \sim \chi^2_1$ is independent of $V$: by definition $T^2 \sim F(1, \nu)$. ∎
+
 **c)** Prove that if $F \sim F(\nu_1, \nu_2)$ then $1/F \sim F(\nu_2, \nu_1)$, and use it to find the value $c$ with $P\big(F(5, 10) < c\big) = 0.05$.
+
+$F = \dfrac{U/\nu_1}{V/\nu_2}$ implies $\dfrac{1}{F} = \dfrac{V/\nu_2}{U/\nu_1} \sim F(\nu_2, \nu_1)$. ∎
+
+$$
+0.05 = P\big(F(5,10) < c\big) = P\left(\frac{1}{F(5,10)} > \frac{1}{c}\right) = P\left(F(10,5) > \frac{1}{c}\right)
+\Rightarrow \frac{1}{c} = F_{0.05}(10, 5) = 4.74,
+$$
+
+so $c = 0.211$.
 
 **d)** Using the table: find $\chi^2_{0.05,10}$, $t_{0.025,15}$, and $P(\chi^2_{12} > 21.026)$.
 
+$\chi^2_{0.05,10} = 18.307$; $t_{0.025,15} = 2.131$; $P(\chi^2_{12} > 21.026) = 0.05$.
+
 **e)** Derive the pdf of $T = Z/\sqrt{V/\nu}$ ($Z \sim N(0,1)$ and $V \sim \chi^2_\nu$ independent) using the transformation method with auxiliary variable $W = V$.
+
+Joint pdf of $(Z, V)$:
+
+$$
+f(z, v) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}\cdot\frac{v^{\nu/2 - 1}e^{-v/2}}{2^{\nu/2}\Gamma(\nu/2)},\quad v > 0.
+$$
+
+Inverse of $T = Z/\sqrt{V/\nu}$, $W = V$: $z = t\sqrt{w/\nu}$, $v = w$, $|J| = \sqrt{w/\nu}$. Then
+
+$$
+f_T(t) = \frac{1}{\sqrt{2\pi\nu}\,2^{\nu/2}\Gamma(\nu/2)}\int_0^\infty w^{\frac{\nu+1}{2} - 1}\exp\left\{-\frac{w}{2}\left(1 + \frac{t^2}{\nu}\right)\right\}dw.
+$$
+
+The integral is a gamma integral with $\alpha = \frac{\nu+1}{2}$ and scale $\beta = \dfrac{2}{1 + t^2/\nu}$:
+
+$$
+\int_0^\infty (\cdots)\,dw = \Gamma\left(\tfrac{\nu+1}{2}\right)\left(\frac{2}{1 + t^2/\nu}\right)^{(\nu+1)/2}.
+$$
+
+Since $\dfrac{2^{(\nu+1)/2}}{\sqrt 2\,2^{\nu/2}} = 1$:
+
+$$
+f_T(t) = \frac{\Gamma\left(\frac{\nu+1}{2}\right)}{\sqrt{\nu\pi}\,\Gamma\left(\frac{\nu}{2}\right)}\left(1 + \frac{t^2}{\nu}\right)^{-(\nu+1)/2},\quad -\infty < t < \infty.\ ∎
+$$
 
 ---
 
@@ -238,8 +339,21 @@ $E[X] = M'(0) = \nu$, $E[X^2] = \nu^2 + 2\nu$, $\operatorname{Var}(X) = 2\nu$.
 ### **Exercise 3.1**
 A random sample of size 25 is taken from $N(50, 100)$. Find $P(48 < \bar X < 53)$.
 
+$\bar X \sim N\left(50, \frac{100}{25}\right) = N(50, 4)$, so $\sigma_{\bar X} = 2$:
+
+$$
+P(48 < \bar X < 53) = P(-1 < Z < 1.5) = 0.9332 - 0.1587 = 0.7745.
+$$
+
+
 ### **Exercise 3.2**
 How large must a sample from a population with $\sigma = 10$ be so that $P(\lvert\bar X - \mu\rvert < 2) \ge 0.95$ (assume normality or a large $n$)?
+
+$$
+P\left(\lvert Z\rvert < \frac{2}{10/\sqrt n}\right) \ge 0.95 \iff \frac{2\sqrt n}{10} \ge 1.96 \iff n \ge (9.8)^2 = 96.04.
+$$
+
+$n = 97$.
 
 ### **Exercise 3.3 — Central limit theorem**
 
