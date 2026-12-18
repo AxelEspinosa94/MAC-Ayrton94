@@ -433,11 +433,144 @@ x_1, x_2 \ge 0
 \end{cases}
 $$
 
+Augmented form: $x_3$ = surplus of constraint 2, $x_4$ = slack of constraint 3, $R_1$, $R_2$ artificials.
+
+$$
+\min\ z = 4x_1 + x_2 + MR_1 + MR_2
+$$
+
+$$
+3x_1 + x_2 + R_1 = 3,\qquad 4x_1 + 3x_2 - x_3 + R_2 = 6,\qquad x_1 + 2x_2 + x_4 = 4.
+$$
+
+Initial $z$-row ($z - 4x_1 - x_2 - MR_1 - MR_2 = 0$), **not yet consistent** (the basic $R_1$, $R_2$ have nonzero coefficients):
+
+| Basic | $x_1$ | $x_2$ | $x_3$ | $R_1$ | $R_2$ | $x_4$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $z$ | -4 | -1 | 0 | -M | -M | 0 | 0 |
+| $R_1$ | 3 | 1 | 0 | 1 | 0 | 0 | 3 |
+| $R_2$ | 4 | 3 | -1 | 0 | 1 | 0 | 6 |
+| $x_4$ | 1 | 2 | 0 | 0 | 0 | 1 | 4 |
+
+New $z$-row = $z$-row $+ M\cdot(\text{row } R_1) + M\cdot(\text{row } R_2)$. Then (min: enter the most positive):
+
+| Basic | $x_1$ | $x_2$ | $x_3$ | $R_1$ | $R_2$ | $x_4$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $z$ | 7M-4 | 4M-1 | -M | 0 | 0 | 0 | 9M |
+| $R_1$ | 3 | 1 | 0 | 1 | 0 | 0 | 3 |
+| $R_2$ | 4 | 3 | -1 | 0 | 1 | 0 | 6 |
+| $x_4$ | 1 | 2 | 0 | 0 | 0 | 1 | 4 |
+
+Entering $x_1$, leaving $R_1$:
+
+| Basic | $x_1$ | $x_2$ | $x_3$ | $R_1$ | $R_2$ | $x_4$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $z$ | 0 | 5/3M+1/3 | -M | -7/3M+4/3 | 0 | 0 | 2M+4 |
+| $x_1$ | 1 | 1/3 | 0 | 1/3 | 0 | 0 | 1 |
+| $R_2$ | 0 | 5/3 | -1 | -4/3 | 1 | 0 | 2 |
+| $x_4$ | 0 | 5/3 | 0 | -1/3 | 0 | 1 | 3 |
+
+Entering $x_2$, leaving $R_2$:
+
+| Basic | $x_1$ | $x_2$ | $x_3$ | $R_1$ | $R_2$ | $x_4$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $z$ | 0 | 0 | 1/5 | -M+8/5 | -M-1/5 | 0 | 18/5 |
+| $x_1$ | 1 | 0 | 1/5 | 3/5 | -1/5 | 0 | 3/5 |
+| $x_2$ | 0 | 1 | -3/5 | -4/5 | 3/5 | 0 | 6/5 |
+| $x_4$ | 0 | 0 | 1 | 1 | -1 | 1 | 1 |
+
+Entering $x_3$, leaving $x_4$:
+
+| Basic | $x_1$ | $x_2$ | $x_3$ | $R_1$ | $R_2$ | $x_4$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $z$ | 0 | 0 | 0 | -M+7/5 | -M | -1/5 | 17/5 |
+| $x_1$ | 1 | 0 | 0 | 2/5 | 0 | -1/5 | 2/5 |
+| $x_2$ | 0 | 1 | 0 | -1/5 | 0 | 3/5 | 9/5 |
+| $x_3$ | 0 | 0 | 1 | 1 | -1 | 1 | 1 |
+
+All coefficients $\le 0$: **optimal** (and both artificials are nonbasic, so the solution is feasible).
+
+$$
+x_1 = \tfrac{2}{5},\quad x_2 = \tfrac{9}{5},\quad z = \tfrac{17}{5}.
+$$
+
+---
+
 ### **Exercise 3.8 — Two phases**
 Solve Exercise 2.6(b) with the two-phase method.
 
+Augmented form: $x_1 + x_2 - s_1 + R_1 = 4$, $x_1 + 3x_2 - s_2 + R_2 = 6$.
+
+**Phase I:** $\min r = R_1 + R_2$. Making the $r$-row consistent ($r$-row + row 1 + row 2):
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | $R_1$ | $R_2$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $r$ | 2 | 4 | -1 | -1 | 0 | 0 | 10 |
+| $R_1$ | 1 | 1 | -1 | 0 | 1 | 0 | 4 |
+| $R_2$ | 1 | 3 | 0 | -1 | 0 | 1 | 6 |
+
+Entering $x_2$, leaving $R_2$:
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | $R_1$ | $R_2$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $r$ | 2/3 | 0 | -1 | 1/3 | 0 | -4/3 | 2 |
+| $R_1$ | 2/3 | 0 | -1 | 1/3 | 1 | -1/3 | 2 |
+| $x_2$ | 1/3 | 1 | 0 | -1/3 | 0 | 1/3 | 2 |
+
+Entering $x_1$, leaving $R_1$:
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | $R_1$ | $R_2$ | Solution |
+|---|---|---|---|---|---|---|---|
+| $r$ | 0 | 0 | 0 | 0 | -1 | -1 | 0 |
+| $x_1$ | 1 | 0 | -3/2 | 1/2 | 3/2 | -1/2 | 3 |
+| $x_2$ | 0 | 1 | 1/2 | -1/2 | -1/2 | 1/2 | 1 |
+
+$r = 0$ and both artificials are nonbasic: the original problem is feasible and $(x_1, x_2) = (3, 1)$ is a BFS.
+
+**Phase II:** delete the $R$ columns and write the original objective $z - 2x_1 - 3x_2 = 0$:
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | Solution |
+|---|---|---|---|---|---|
+| $z$ | -2 | -3 | 0 | 0 | 0 |
+| $x_1$ | 1 | 0 | -3/2 | 1/2 | 3 |
+| $x_2$ | 0 | 1 | 1/2 | -1/2 | 1 |
+
+Make it consistent (add $2\times$ row $x_1$ and $3\times$ row $x_2$):
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | Solution |
+|---|---|---|---|---|---|
+| $z$ | 0 | 0 | -3/2 | -1/2 | 9 |
+| $x_1$ | 1 | 0 | -3/2 | 1/2 | 3 |
+| $x_2$ | 0 | 1 | 1/2 | -1/2 | 1 |
+
+All coefficients $\le 0$: **optimal** at once. $x_1 = 3$, $x_2 = 1$, $z = 9$ (as in 2.6(b)).
+
+---
+
 ### **Exercise 3.9 — Infeasibility**
 Apply the Big M method to $\max z = 3x_1 + 2x_2$ s.t. $2x_1 + x_2 \le 2$, $3x_1 + 4x_2 \ge 12$, $x_1, x_2 \ge 0$. What does the final tableau tell you? Confirm graphically.
+
+Augmented form: $2x_1 + x_2 + s_1 = 2$, $3x_1 + 4x_2 - s_2 + R = 12$; $\max z = 3x_1 + 2x_2 - MR$. Consistent $z$-row: $z$-row $- M\cdot(\text{row } R)$.
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | $R$ | Solution |
+|---|---|---|---|---|---|---|
+| $z$ | -3M-3 | -4M-2 | 0 | M | 0 | -12M |
+| $s_1$ | 2 | 1 | 1 | 0 | 0 | 2 |
+| $R$ | 3 | 4 | 0 | -1 | 1 | 12 |
+
+Entering $x_2$, leaving $s_1$:
+
+| Basic | $x_1$ | $x_2$ | $s_1$ | $s_2$ | $R$ | Solution |
+|---|---|---|---|---|---|---|
+| $z$ | 5M+1 | 0 | 4M+2 | M | 0 | -4M+4 |
+| $x_2$ | 2 | 1 | 1 | 0 | 0 | 2 |
+| $R$ | -5 | 0 | -4 | -1 | 1 | 4 |
+
+The last tableau satisfies the optimality condition (all coefficients $\ge 0$) but the artificial $R = 4 > 0$ is still basic: the original problem is **infeasible**.
+
+Graphically: $2x_1 + x_2 \le 2$ keeps the points below the line through $(1, 0)$ and $(0, 2)$, while $3x_1 + 4x_2 \ge 12$ requires points above the line through $(4, 0)$ and $(0, 3)$. The first triangle lies entirely below the second line: no common point.
+
+---
 
 ### **Exercise 3.10 — Revised simplex**
 Solve Exercise 2.6(a) with the revised simplex method, showing in each iteration $B$, $B^{-1}$, $\mathbf x_B$, the simplex multipliers $\boldsymbol\pi$ and the reduced costs.
