@@ -769,9 +769,26 @@ Tasks $1, \dots, 6$ have precedence arcs $(1,2), (1,3), (2,4), (3,4), (4,5), (3,
 
 **a)** Give a topological ordering using Kahn's algorithm.
 
+In-degrees: $1{:}0$, $2{:}1$, $3{:}1$, $4{:}2$, $5{:}2$, $6{:}1$.
+
+- Output 1 (the only source); now 2 and 3 have in-degree 0.
+- Output 2; then 3 (now 4 and 6 are free); then 4; then 6; then 5.
+
+Ordering: $1, 2, 3, 4, 6, 5$.
+
 **b)** How many topological orderings are there?
 
+Vertex 1 is first and 5 is last. The middle vertices $2, 3, 4, 6$ must satisfy: $2$ before $4$, $3$ before $4$, $3$ before $6$. The valid arrangements are
+
+$$
+2,3,4,6 \quad 2,3,6,4 \quad 3,2,4,6 \quad 3,2,6,4 \quad 3,6,2,4
+$$
+
+so there are **5** topological orderings.
+
 **c)** If the arc $(5, 1)$ is added, is there still a topological ordering?
+
+No: $1 \to 2 \to 4 \to 5 \to 1$ is a directed cycle, and a digraph with a directed cycle has no topological ordering.
 
 ---
 
@@ -779,7 +796,56 @@ Tasks $1, \dots, 6$ have precedence arcs $(1,2), (1,3), (2,4), (3,4), (4,5), (3,
 
 **a)** *(Dominance.)* In a round-robin tournament with five players: $P_1$ beat $P_2, P_3, P_4$; $P_2$ beat $P_3, P_5$; $P_3$ beat $P_4$; $P_4$ beat $P_2, P_5$; $P_5$ beat $P_1, P_3$. Write the dominance matrix $A$, compute $A^2$ and the power of each player, and rank the players.
 
+$$
+A = \begin{pmatrix}
+0 & 1 & 1 & 1 & 0 \\
+0 & 0 & 1 & 0 & 1 \\
+0 & 0 & 0 & 1 & 0 \\
+0 & 1 & 0 & 0 & 1 \\
+1 & 0 & 1 & 0 & 0
+\end{pmatrix},\qquad
+A^2 = \begin{pmatrix}
+0 & 1 & 1 & 1 & 2 \\
+1 & 0 & 1 & 1 & 0 \\
+0 & 1 & 0 & 0 & 1 \\
+1 & 0 & 2 & 0 & 1 \\
+0 & 1 & 1 & 2 & 0
+\end{pmatrix}
+$$
+
+| Player | Wins (row sum of $A$) | Two-stage (row sum of $A^2$) | Power |
+|---|---|---|---|
+| $P_1$ | 3 | 5 | 8 |
+| $P_2$ | 2 | 3 | 5 |
+| $P_3$ | 1 | 2 | 3 |
+| $P_4$ | 2 | 4 | 6 |
+| $P_5$ | 2 | 4 | 6 |
+
+Ranking: $P_1$ (8); $P_4$ and $P_5$ tied (6); $P_2$ (5); $P_3$ (3). The two-stage dominances break part of the three-way tie in wins between $P_2$, $P_4$, $P_5$.
+
 **b)** *(Communication.)* A communication network has channels $1 \to 2$, $2 \to 3$, $2 \to 4$, $3 \to 1$, $4 \to 3$, $4 \to 5$, $5 \to 1$. Write the communication matrix $C$ and compute $C^2$. In how many ways can station 4 reach station 1 in exactly two stages? Which ordered pairs cannot communicate in at most two stages? Can every station eventually reach every other?
+
+$$
+C = \begin{pmatrix}
+0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 1 & 1 & 0 \\
+1 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 1 \\
+1 & 0 & 0 & 0 & 0
+\end{pmatrix},\qquad
+C^2 = \begin{pmatrix}
+0 & 0 & 1 & 1 & 0 \\
+1 & 0 & 1 & 0 & 1 \\
+0 & 1 & 0 & 0 & 0 \\
+2 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0
+\end{pmatrix}
+$$
+
+- $(C^2)_{41} = 2$: station 4 reaches station 1 in two stages in two ways, $4 \to 3 \to 1$ and $4 \to 5 \to 1$.
+- $C + C^2$ has zeros (off the diagonal) at positions $(1,5)$, $(3,4)$, $(3,5)$, $(4,2)$, $(5,3)$, $(5,4)$: those ordered pairs cannot communicate in at most two stages.
+- Yes: $1 \to 2 \to 4 \to 5 \to 1$ is a directed cycle through $1, 2, 4, 5$, and 3 is on the cycle $1 \to 2 \to 3 \to 1$. The network is strongly connected, so the accessibility matrix is all 1's.
+
 
 ---
 

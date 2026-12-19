@@ -737,6 +737,8 @@ In Excel: `=MMULT(A; A)` gives $A^2$ for a range `A`; apply `=--(range>0)` to ob
 
 ---
 
+> From here on, worked examples are numbered by section (Example 3.4.1 is the first example of Section 3.4), so that the theorem numbers do not change. Several examples reuse the **house graph** $H$ of Units 1–2 (square $1\,2\,3\,4$ plus vertex 5 joined to 1 and 2). No example repeats a problem of the exercise file.
+
 ## **3.1 Connection**
 
 $G$ is **connected** if every pair of vertices is joined by a path. A **component** *(componente)* is a maximal connected subgraph; $k(G)$ denotes the number of components.
@@ -777,6 +779,33 @@ In particular, if $e > \binom{n-1}{2}$ the graph is connected.
 
 For digraphs: **strongly connected** (directed path both ways between every pair), **unilaterally connected** (in at least one direction), **weakly connected** (the underlying graph is connected).
 
+### **Example 3.1.1 (bridges, cut vertices, blocks)**
+
+$G$: vertices $1, \dots, 7$, edges $12, 23, 34, 41, 13, 45, 56, 57$ (a square with diagonal $13$, a "tail" $45$ and two pendant edges at 5).
+
+```
+  1 ——— 2
+  | \   |
+  |   \ |
+  4 ——— 3
+  |
+  5
+ / \
+6   7
+```
+
+1. **Bridges** (edges on no cycle, Theorem 3.1): $12, 23, 34, 41, 13$ all lie on cycles (e.g. $1,2,3,1$ and $1,3,4,1$). $45$, $56$, $57$ lie on no cycle → **bridges: $45, 56, 57$**.
+2. **Cut vertices:** delete each vertex and count components.
+   - $G - 4$: $\{1,2,3\}$ and $\{5,6,7\}$ → 2 components → **4 is a cut vertex**.
+   - $G - 5$: $\{1,2,3,4\}$, $\{6\}$, $\{7\}$ → 3 components → **5 is a cut vertex**.
+   - $G - 1$, $G - 2$, $G - 3$: still connected (the square with diagonal has no cut vertex). $6, 7$ are leaves: never cut vertices.
+3. **Blocks:** $B_1 = \{1,2,3,4\}$ with its 5 edges (2-connected), and the three bridges as $K_2$'s: $B_2 = 45$, $B_3 = 56$, $B_4 = 57$. Blocks meet only at cut vertices: $B_1 \cap B_2 = \{4\}$, $B_2 \cap B_3 = B_3 \cap B_4 = \{5\}$ ✓.
+4. **Connectivity:** $\kappa = 1$ (vertex 4), $\lambda = 1$ (bridge 45), $\delta = 1$ (leaves 6, 7): $\kappa = \lambda = \delta = 1$.
+
+### **Example 3.1.2 (counting bound)**
+
+A simple graph has 10 vertices and 37 edges. Must it be connected? With $k = 2$ components the upper bound is $\frac{(n-k)(n-k+1)}{2} = \frac{8 \cdot 9}{2} = 36 < 37$, so 2 or more components are impossible: **yes, it is connected** (equivalently $37 > \binom{9}{2} = 36$). With 36 edges it could be $K_9$ plus an isolated vertex.
+
 ### **3.1.5 $n$-connected graphs**
 
 - **Vertex connectivity** $\kappa(G)$: minimum number of vertices whose removal disconnects $G$ or leaves a single vertex. ($\kappa(K_n) = n - 1$.)
@@ -800,6 +829,15 @@ Also $\lambda \le \left\lfloor \dfrac{2e}{n} \right\rfloor$, so a $k$-connected 
 | $Q_k$ (hypercube) | $k$ | $k$ | $k$ |
 | Petersen | 3 | 3 | 3 |
 
+### **Example 3.1.3 ($\kappa$, $\lambda$, $\delta$ can differ)**
+
+1. **Bow-tie** (two triangles sharing vertex $c$): deleting $c$ disconnects it, so $\kappa = 1$. No single edge disconnects it (every edge is on a triangle), but deleting the two edges of one triangle at $c$ does: $\lambda = 2$. $\delta = 2$. So $\kappa = 1 < \lambda = 2 = \delta$.
+2. **Two $K_4$ joined by two edges:** $K_4$ on $\{1,2,3,4\}$, $K_4$ on $\{5,6,7,8\}$, plus edges $15$ and $26$.
+   - $\delta = 3$ (vertices 3, 4, 7, 8).
+   - Deleting the vertices $\{1, 2\}$ disconnects: $\kappa \le 2$; no single vertex does (at least one of the cross edges $15$, $26$ survives): $\kappa = 2$.
+   - Deleting the edges $\{15, 26\}$ disconnects: $\lambda \le 2$; no single edge does: $\lambda = 2$.
+   - So $\kappa = \lambda = 2 < \delta = 3$: high minimum degree does not guarantee high connectivity.
+
 ### **Theorem 3.4 (Whitney, 2-connected graphs)**
 
 A graph with $n \ge 3$ is 2-connected iff every two vertices lie on a common cycle.
@@ -813,6 +851,15 @@ Let $u, v$ be non-adjacent vertices. The maximum number of **internally disjoint
 *Global version:* $G$ is $k$-connected iff every pair of vertices is joined by $k$ internally disjoint paths.
 
 **How to use it in exercises.** Exhibit $k$ disjoint paths (so the maximum is $\ge k$) and a separating set of $k$ vertices (so it is $\le k$). Both together prove the value is $k$.
+
+### **Example 3.1.4 (Menger)**
+
+In graph 2 of Example 3.1.3, take $u = 3$ and $v = 7$ (non-adjacent).
+
+- **Two internally disjoint paths:** $3, 1, 5, 7$ and $3, 2, 6, 7$ (no common inner vertex). So the maximum is $\ge 2$.
+- **A separating set of 2 vertices:** $\{1, 2\}$ (every path from the left $K_4$ to the right one starts with edge $15$ or $26$). So the maximum is $\le 2$.
+
+By Menger, exactly **2** internally disjoint $3$–$7$ paths. Edge version: $\{15, 26\}$ separates them and the two paths above are edge-disjoint, so the maximum number of edge-disjoint paths is also 2.
 
 ## **3.2 Hall's marriage theorem**
 
@@ -836,6 +883,20 @@ $$
 Every $k$-regular bipartite graph ($k \ge 1$) has a perfect matching.
 
 **Proof.** Counting edges, $k|X| = k|Y|$, so $|X| = |Y|$. For $S \subseteq X$, the $k|S|$ edges leaving $S$ all end in $N(S)$, which can absorb at most $k|N(S)|$ edges; hence $|N(S)| \ge |S|$. ∎
+
+### **Example 3.2.1 (Hall: no matching)**
+
+$X = \{a, b, c, d\}$, $Y = \{1, 2, 3, 4\}$, $N(a) = \{1, 3\}$, $N(b) = \{1\}$, $N(c) = \{3\}$, $N(d) = \{2, 3, 4\}$.
+
+Look for a "crowded" set: $S = \{a, b, c\}$ has $N(S) = \{1, 3\}$, so $\lvert N(S)\rvert = 2 < 3 = \lvert S\rvert$. Hall's condition fails: **no matching saturates $X$** (three people competing for two jobs).
+
+The largest matching has size 3, e.g. $\{b1, a3, d2\}$, and $\{1, 3, d\}$ is a vertex cover of size 3 (every edge touches 1, 3 or $d$): König's theorem ✓.
+
+*Tip:* look for vertices with few neighbours (here $b$ and $c$) and the vertices that share those neighbours.
+
+### **Example 3.2.2 (Hall: matching exists)**
+
+$N(a) = \{1, 2\}$, $N(b) = \{1, 3\}$, $N(c) = \{2, 4\}$, $N(d) = \{3, 4\}$. Every vertex of $X$ has 2 neighbours, every pair of them has at least 3, all four have 4: the condition holds. Exhibit the matching (easier than checking all 15 subsets): $a1$, $b3$, $c2$, $d4$.
 
 **Equivalent form (systems of distinct representatives).** Sets $A_1, \dots, A_m$ have distinct representatives iff the union of any $k$ of them has at least $k$ elements.
 
@@ -870,11 +931,35 @@ A binary tree of height $h$ has at most $2^h$ leaves and at most $2^{h+1} - 1$ v
 
 **Reconstruction.** Preorder + inorder (or postorder + inorder) determine a binary tree: the first element of the preorder is the root; it splits the inorder into the left and right subtrees; recurse. Preorder + postorder alone do not determine it in general.
 
-**Example 3.9.** Expression tree of $(a + b) * c$: root $*$, left child $+$ (children $a$, $b$), right child $c$.
+### **Example 3.3.1**
+
+Expression tree of $(a + b) * c$: root $*$, left child $+$ (children $a$, $b$), right child $c$.
 
 - Preorder: $*\,+\,a\,b\,c$
 - Inorder: $a + b * c$ (needs parentheses)
 - Postorder: $a\,b\,+\,c\,*$
+
+### **Example 3.3.2 (reconstruction from preorder and inorder)**
+
+Preorder $A\,B\,D\,E\,C\,F$, inorder $D\,B\,E\,A\,F\,C$.
+
+1. First in preorder: **$A$ is the root**. In the inorder, $A$ splits $D\,B\,E$ (left subtree) from $F\,C$ (right subtree).
+2. Left subtree: its preorder is the next 3 letters, $B\,D\,E$ → root $B$; inorder $D\,B\,E$ → $D$ left of $B$, $E$ right of $B$.
+3. Right subtree: preorder $C\,F$ → root $C$; inorder $F\,C$ → $F$ is the **left** child of $C$.
+
+```
+        A
+      /   \
+     B     C
+    / \   /
+   D   E F
+```
+
+Postorder (left, right, root): $D\,E\,B\,F\,C\,A$. Not strictly binary ($C$ has one child).
+
+### **Example 3.3.3 (counting in strictly binary trees)**
+
+A strictly binary tree has 8 leaves. By Theorem 3.8: $i = \ell - 1 = 7$ internal vertices, $n = 2\ell - 1 = 15$ vertices, $n - 1 = 14$ edges. Minimum height: $h \ge \lceil\log_2 8\rceil = 3$ (reached by the complete tree with levels of 1, 2, 4, 8 vertices). A strictly binary tree with 20 vertices does not exist: $n$ must be odd.
 
 ## **3.4 Kruskal's algorithm (and Menger's theorem)**
 
@@ -895,6 +980,24 @@ A **spanning tree** *(árbol generador)* of a connected graph is a spanning subg
 
 **Link with Menger's theorem (3.5).** Both measure how robust a network is: the MST is the cheapest way to keep it connected (it is only 1-edge-connected: every edge is a bridge), while Menger tells how many independent routes exist between two nodes, i.e. how many failures the network tolerates.
 
+### **Example 3.4.1 (Kruskal, with a tie)**
+
+Nodes $P, Q, R, S, T$; edges $PQ\,(3)$, $PR\,(1)$, $QR\,(3)$, $QS\,(6)$, $RS\,(5)$, $RT\,(4)$, $ST\,(2)$. We need $n - 1 = 4$ edges.
+
+| Step | Edge (weight) | Components before | Decision |
+|---|---|---|---|
+| 1 | $PR$ (1) | $\{P\},\{Q\},\{R\},\{S\},\{T\}$ | accept |
+| 2 | $ST$ (2) | $\{P,R\},\{Q\},\{S\},\{T\}$ | accept |
+| 3 | $PQ$ (3) | $\{P,R\},\{Q\},\{S,T\}$ | accept |
+| 4 | $QR$ (3) | $\{P,Q,R\},\{S,T\}$ | **reject**: $Q, R$ already connected (cycle $P,Q,R$) |
+| 5 | $RT$ (4) | $\{P,Q,R\},\{S,T\}$ | accept: 4 edges, stop |
+
+MST $= \{PR, ST, PQ, RT\}$, total weight $1 + 2 + 3 + 4 = 10$. $RS$ and $QS$ are never examined.
+
+**Ties:** $PQ$ and $QR$ both weigh 3. Taking $QR$ first gives $\{PR, ST, QR, RT\}$, also of weight 10: with repeated weights the MST may not be unique, but its weight is.
+
+**Prim from $P$:** $PR$ (1); cheapest edge leaving $\{P, R\}$: $PQ$ or $QR$ (3) → $PQ$; leaving $\{P,Q,R\}$: $RT$ (4); leaving $\{P,Q,R,T\}$: $TS$ (2). Same tree.
+
 ## **3.5 Ordering of graphs**
 
 A **topological ordering** *(ordenamiento topológico)* of a digraph lists the vertices so that every arc goes from an earlier to a later vertex.
@@ -910,6 +1013,23 @@ A **topological ordering** *(ordenamiento topológico)* of a digraph lists the v
 With adjacency matrices: the vertices of a DAG can be numbered so that $A$ is **strictly upper triangular**; equivalently $A^n = 0$ (nilpotent).
 
 Related orderings of the vertices of any graph: **BFS** (breadth-first, by levels; gives shortest distances) and **DFS** (depth-first; used to find bridges, cut vertices and strong components).
+
+### **Example 3.5.1 (Kahn)**
+
+Course prerequisites: $C_1 \to C_2$, $C_1 \to LA$, $C_2 \to ODE$, $LA \to ODE$, $Prog \to NA$, $ODE \to NA$ (Calculus 1 and 2, Linear Algebra, ODE, Programming, Numerical Analysis).
+
+| Step | In-degrees ($C_1, C_2, LA, ODE, Prog, NA$) | Sources | Output |
+|---|---|---|---|
+| 0 | 0, 1, 1, 2, 0, 2 | $C_1$, $Prog$ | $C_1$ |
+| 1 | –, 0, 0, 2, 0, 2 | $C_2$, $LA$, $Prog$ | $C_2$ |
+| 2 | –, –, 0, 1, 0, 2 | $LA$, $Prog$ | $LA$ |
+| 3 | –, –, –, 0, 0, 2 | $ODE$, $Prog$ | $ODE$ |
+| 4 | –, –, –, –, 0, 1 | $Prog$ | $Prog$ |
+| 5 | –, –, –, –, –, 0 | $NA$ | $NA$ |
+
+Topological order: $C_1, C_2, LA, ODE, Prog, NA$. Whenever there were several sources we could pick any of them, so there are other valid orders (e.g. $Prog$ first).
+
+*With a cycle:* add $NA \to C_1$. Now $C_1$ has in-degree 1; after outputting $Prog$ (the only source), $NA$ still has in-degree 1 and **no vertex has in-degree 0**: the digraph has a directed cycle ($C_1 \to C_2 \to ODE \to NA \to C_1$), so no topological order exists.
 
 ## **3.6 Network concepts**
 
@@ -928,6 +1048,26 @@ A **dominance digraph** *(digráfica de dominancia)*, or **tournament**, has exa
 - Row sum of $A$: number of direct (one-stage) dominances.
 - Row sum of $A^2$: number of two-stage dominances ($P_i$ beats someone who beats $P_j$).
 - **Power** of $P_i$: the $i$-th row sum of $A + A^2$. It is used to rank the vertices and break ties.
+
+### **Example 3.6.1 (dominance)**
+
+Four players: $P_1$ beats $P_2, P_3$; $P_2$ beats $P_3, P_4$; $P_3$ beats $P_4$; $P_4$ beats $P_1$.
+
+$$
+A = \begin{pmatrix} 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 \\ 1 & 0 & 0 & 0 \end{pmatrix},\qquad
+A^2 = \begin{pmatrix} 0 & 0 & 1 & 2 \\ 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & 0 \\ 0 & 1 & 1 & 0 \end{pmatrix}.
+$$
+
+(Check: $a_{ij} + a_{ji} = 1$ off the diagonal. $(A^2)_{14} = 2$: $P_1$ dominates $P_4$ in two stages in two ways, through $P_2$ and through $P_3$.)
+
+| Player | Direct wins (row of $A$) | Two-stage (row of $A^2$) | Power (row of $A + A^2$) |
+|---|---|---|---|
+| $P_1$ | 2 | 3 | **5** |
+| $P_2$ | 2 | 2 | 4 |
+| $P_3$ | 1 | 1 | 2 |
+| $P_4$ | 1 | 2 | 3 |
+
+Ranking: $P_1, P_2, P_4, P_3$. $P_1$ and $P_2$ tie in direct wins; the two-stage dominances break the tie. $P_4$ is above $P_3$ even with the same number of wins, because it beat the strongest player.
 
 **Theorem 3.13.** Every tournament has a vertex that reaches every other vertex in at most two stages (a "king"), and every tournament has a directed Hamiltonian path.
 
@@ -987,6 +1127,26 @@ A weakly connected digraph is Eulerian iff $d^+(v) = d^-(v)$ for every vertex. I
 
 **Hierholzer's algorithm.** Build any closed trail; while unused edges remain, start a new closed trail from a vertex of the current one that still has unused edges and splice it in.
 
+### **Example 4.1.1 (unicursal: the house graph)**
+
+Degrees: $d(1) = d(2) = 3$, $d(3) = d(4) = d(5) = 2$. Exactly **two odd vertices** (1 and 2): not Eulerian, but **unicursal**, and every Euler trail runs from 1 to 2 (or 2 to 1).
+
+*Fleury from 1:* go $1 \to 4$ (edge $e_4$; it is not a bridge), $4 \to 3$, $3 \to 2$, $2 \to 1$ (now edge $15$ is a bridge of what remains, but it is the only edge left at 1), $1 \to 5$, $5 \to 2$.
+
+$$\text{Euler trail: } 1, 4, 3, 2, 1, 5, 2\quad(e_4, e_3, e_2, e_1, e_5, e_6) \;✓\ \text{all 6 edges once}.$$
+
+### **Example 4.1.2 (Hierholzer on $K_5$)**
+
+All degrees are 4 (even): Eulerian.
+1. Start with any closed trail: the outer cycle $1, 2, 3, 4, 5, 1$.
+2. Vertex 1 still has unused edges ($13, 14$). From 1 build another closed trail with unused edges: $1, 3, 5, 2, 4, 1$.
+3. Splice it in at vertex 1:
+$$1, 3, 5, 2, 4, 1, 2, 3, 4, 5, 1\qquad(10 \text{ edges} = e(K_5)\ ✓).$$
+
+### **Example 4.1.3 (digraph)**
+
+Arcs $(1,2), (2,3), (3,1), (2,4), (4,2)$. In/out degrees: vertex 1: 1/1; vertex 2: in from 1 and 4, out to 3 and 4 → 2/2; vertex 3: 1/1; vertex 4: 1/1. All balanced and weakly connected → **Eulerian**: $1 \to 2 \to 4 \to 2 \to 3 \to 1$.
+
 | Family | Eulerian iff |
 |---|---|
 | $K_n$ | $n$ odd |
@@ -1009,6 +1169,13 @@ An Eulerian graph is arbitrarily traceable from $v$ **iff** every cycle of $G$ p
 - Two vertices joined by four internally disjoint paths: arbitrarily traceable from those two vertices only.
 - Apart from cycles, an Eulerian graph is arbitrarily traceable from at most two vertices.
 
+### **Example 4.2.1**
+
+$G$: two squares sharing vertex $v$: $v, a, b, c, v$ and $v, p, q, r, v$. Degrees: $d(v) = 4$, all others 2 → Eulerian. Its only cycles are the two squares, and both pass through $v$.
+
+- **From $v$:** arbitrarily traceable (Ore). Whatever you do, you can only get stuck back at $v$, and by then both squares are used.
+- **From $a$:** not arbitrarily traceable. The trail $a, b, c, v, a$ is legal and gets stuck at $a$ (both its edges used), with the square $v, p, q, r$ unused. The cycle $v, p, q, r, v$ avoids $a$, as the theorem predicts.
+
 ## **4.3 Hamiltonian graphs**
 
 - **Hamiltonian path** *(trayectoria hamiltoniana)*: a path that visits **every vertex exactly once**.
@@ -1030,6 +1197,16 @@ Euler is about edges and has a simple characterization; Hamilton is about vertic
 **Theorem 4.7 (Ore).** If $d(u) + d(v) \ge n$ for every pair of non-adjacent vertices, then $G$ is Hamiltonian.
 
 They are **not** necessary: $C_n$ is Hamiltonian with $\delta = 2$.
+
+### **Example 4.3.1 (not Hamiltonian: the component test)**
+
+$G$: vertices $a, b, 1, 2, 3$; edges $ab$ and $a1, a2, a3, b1, b2, b3$ ($K_{2,3}$ plus the edge $ab$). Take $S = \{a, b\}$: $G - S$ is the three isolated vertices $1, 2, 3$, i.e. **3 components > $\lvert S\rvert = 2$** → not Hamiltonian. (Intuition: a Hamiltonian circuit must leave each of 1, 2, 3 through $a$ or $b$, and 3 "visits" cannot be separated by only 2 vertices.)
+
+It does have a Hamiltonian **path**: $1, a, 2, b, 3$.
+
+### **Example 4.3.2 (Ore works where Dirac fails)**
+
+$G$: $K_4$ on $\{1, 2, 3, 4\}$ plus vertex 5 adjacent to 1 and 2. $n = 5$, $\delta = d(5) = 2 < \tfrac52$: **Dirac does not apply**. Ore: the non-adjacent pairs are $\{5, 3\}$ and $\{5, 4\}$, with $d(5) + d(3) = 2 + 3 = 5 \ge n$ and the same for $\{5,4\}$ ✓ → **Hamiltonian**. A circuit: $5, 1, 3, 4, 2, 5$.
 
 ### **4.3.2 Number of Hamiltonian circuits in a complete graph**
 
@@ -1065,10 +1242,38 @@ For odd $n \ge 3$, $K_n$ has $\dfrac{n-1}{2}$ **edge-disjoint** Hamiltonian circ
 
 A Hamiltonian graph with $n$ vertices and $e$ edges has $e - n$ chords with respect to a Hamiltonian circuit $H$; taking a Hamiltonian path of $H$ as spanning tree gives $\mu = e - n + 1$ fundamental circuits, one of which is $H$ itself.
 
+### **Example 4.4.1 (cycles of $K_6$)**
+
+Using $\binom{n}{k}\frac{(k-1)!}{2}$ with $n = 6$:
+
+| Length $k$ | $\binom6k$ | $\frac{(k-1)!}{2}$ | Cycles |
+|---|---|---|---|
+| 3 | 20 | 1 | 20 |
+| 4 | 15 | 3 | 45 |
+| 5 | 6 | 12 | 72 |
+| 6 | 1 | 60 | 60 (Hamiltonian) |
+| **total** | | | **197** |
+
+Fundamental circuits of $K_6$: $\mu = 15 - 6 + 1 = 10$.
+
 ## **4.5 Applications**
 
 - **Euler:** route inspection (Chinese postman): traverse every street at least once with minimum total length. If the graph is Eulerian, the Euler circuit is optimal; otherwise duplicate the cheapest set of paths pairing up the odd vertices. Also: drawing a figure without lifting the pencil, DNA fragment assembly, garbage/snow-plough routes.
 - **Hamilton:** travelling salesman problem (TSP): minimum-weight Hamiltonian circuit in a weighted $K_n$. Exhaustive search examines $\frac{(n-1)!}{2}$ circuits; the **nearest-neighbour** heuristic is fast but not always optimal. Also: Gray codes (Hamiltonian circuit of $Q_k$), knight's tour, seating problems.
+
+### **Example 4.5.1 (TSP: exhaustive vs. nearest neighbour)**
+
+Cities $W, X, Y, Z$ with $WX = 5$, $WY = 8$, $WZ = 3$, $XY = 4$, $XZ = 6$, $YZ = 7$. $K_4$ has $\frac{3!}{2} = 3$ Hamiltonian circuits:
+
+| Circuit | Length |
+|---|---|
+| $W, X, Y, Z, W$ | $5 + 4 + 7 + 3 = \mathbf{19}$ |
+| $W, X, Z, Y, W$ | $5 + 6 + 7 + 8 = 26$ |
+| $W, Y, X, Z, W$ | $8 + 4 + 6 + 3 = 21$ |
+
+Optimal tour: $W, X, Y, Z, W$ with length 19.
+
+*Nearest neighbour from $W$:* nearest is $Z$ (3); from $Z$: $X$ (6) beats $Y$ (7); from $X$: $Y$ (4); back to $W$ (8). Tour $W, Z, X, Y, W$ = 21: fast but **not optimal**.
 
 ---
 
@@ -1105,6 +1310,16 @@ Let $G$ be simple with degrees $d_1, \dots, d_n$ and $e$ edges.
 | $K_n$ | $\binom{n}{2}$ vertices, $(2n-4)$-regular |
 | $K_{m,n}$ | $mn$ vertices, $(m+n-2)$-regular (rook's graph) |
 
+### **Example 5.1.1 (constructing a line graph)**
+
+$G$ = the "paw": triangle $1, 2, 3$ plus pendant vertex 4 joined to 3. Edges $a = 12$, $b = 23$, $c = 13$, $d = 34$; degrees $d(1) = 2$, $d(2) = 2$, $d(3) = 3$, $d(4) = 1$.
+
+1. **Vertices of $L(G)$:** $a, b, c, d$.
+2. **Edges of $L(G)$:** one for each pair of edges of $G$ sharing an end. At vertex 1: $a, c$ → $ac$. At vertex 2: $a, b$ → $ab$. At vertex 3: $b, c, d$ → $bc, bd, cd$. At vertex 4: only $d$, nothing.
+$$E(L(G)) = \{ab, ac, bc, bd, cd\}.$$
+3. **Check the formulas:** number of edges $\sum\binom{d_i}{2} = 1 + 1 + 3 + 0 = 5$ ✓. Degree of the vertex $uv$ is $d(u) + d(v) - 2$: $a = 12$: $2 + 2 - 2 = 2$; $b = 23$: $3$; $c = 13$: $3$; $d = 34$: $3 + 1 - 2 = 2$. Sum $10 = 2 \cdot 5$ ✓.
+4. **What is it?** The triangle $a, b, c$ plus $d$ joined to $b$ and $c$: $K_4$ minus the edge $ad$ (the "diamond"). The 3 edges at vertex 3 became the triangle $b, c, d$ (property 6).
+
 ### **Characterizations** *(características)*
 
 **Theorem 5.2 (Whitney).** If $G$ and $H$ are connected and $L(G) \cong L(H)$, then $G \cong H$, with the single exception $\{K_3, K_{1,3}\}$ (both have line graph $K_3$).
@@ -1125,6 +1340,10 @@ The converses fail: $L(K_4)$ is Eulerian but $K_4$ is not.
 
 **Why it matters.** $L(G)$ turns edge problems of $G$ into vertex problems: a matching of $G$ is an independent set of $L(G)$, and an edge coloring of $G$ is a vertex coloring of $L(G)$, so $\chi'(G) = \chi(L(G))$.
 
+### **Example 5.1.2 (recognizing a line graph)**
+
+Is the claw $K_{1,3}$ a line graph? If $K_{1,3} = L(G)$, the centre would be an edge $e$ of $G$ adjacent to three edges that are pairwise **non**-adjacent. But the three edges meet $e$ at only two ends, so two of them share an end (pigeonhole) and would be adjacent. Contradiction: **no**. This is why the claw is the first forbidden subgraph of Beineke's theorem.
+
 ## **5.2 Total graphs**
 
 ### **Definition 5.7**
@@ -1142,6 +1361,19 @@ The **total graph** *(gráfica total)* $T(G)$ has vertex set $V(G) \cup E(G)$. T
 3. Degrees: a vertex $v$ of $G$ has degree $2d(v)$ in $T(G)$; an edge $uv$ has degree $d(u) + d(v)$.
 4. If $G$ is $k$-regular, $T(G)$ is $2k$-regular.
 5. $T(G)$ contains $G$ and $L(G)$ as disjoint induced subgraphs.
+
+### **Example 5.2.1 ($T(P_4)$)**
+
+$P_4$: vertices $1, 2, 3, 4$, edges $a = 12$, $b = 23$, $c = 34$; degrees $1, 2, 2, 1$; $n = 4$, $e = 3$.
+
+- **Vertices of $T$:** $1, 2, 3, 4, a, b, c$ → $n + e = 7$.
+- **Edges of $T$**, by type:
+  - vertex–vertex (edges of $G$): $12, 23, 34$ (3);
+  - edge–edge (edges of $L(G)$): $ab, bc$ (2);
+  - vertex–edge (incidences): $1a, 2a, 2b, 3b, 3c, 4c$ (6).
+  - Total 11. Formula: $2e + \frac12\sum d_i^2 = 6 + \frac12(1 + 4 + 4 + 1) = 11$ ✓.
+- **Degrees:** vertices $2d(v)$: $2, 4, 4, 2$; edges $d(u) + d(v)$: $a$: 3, $b$: 4, $c$: 3. Sum $12 + 10 = 22 = 2 \cdot 11$ ✓.
+- $T(P_4)$ is not Eulerian ($a$ and $c$ have odd degree), consistent with Theorem 5.10: $P_4$ has degrees of both parities.
 
 ### **Characterizations**
 
@@ -1180,6 +1412,10 @@ The **total graph** *(gráfica total)* $T(G)$ has vertex set $V(G) \cup E(G)$. T
 
 The **Petersen graph** has a 1-factor and a 2-factor (two 5-cycles) but is **not** 1-factorable ($\chi' = 4$) and not Hamiltonian.
 
+### **Example 5.3.1 (no 1-factor although $n$ is even)**
+
+$K_{1,3}$ has 4 vertices. Take $S = \{\text{centre}\}$: $G - S$ has 3 odd components (three isolated vertices) $> \lvert S\rvert = 1$, so by Tutte there is **no 1-factor**. Directly: every edge uses the centre, so a matching has at most 1 edge.
+
 ### **5.3.5 Factorization of complete graphs**
 
 ### **Theorem 5.14**
@@ -1203,6 +1439,17 @@ H_0 = \infty,\; 0,\; 1,\; 2n - 1,\; 2,\; 2n - 2,\; 3,\; \dots,\; n,\; \infty
 $$
 
 and its rotations $H_i = H_0 + i$, $i = 0, \dots, n - 1$, are edge-disjoint.
+
+### **Example 5.3.2 (1-factorization of $K_4$ and 2-factorization of $K_5$)**
+
+**$K_4$** ($2n = 4$): vertices $\infty, 0, 1, 2$, work mod 3. $F_i = \{\infty i\} \cup \{(i+1)(i-1)\}$:
+$$F_0 = \{\infty 0,\ 12\},\quad F_1 = \{\infty 1,\ 20\},\quad F_2 = \{\infty 2,\ 01\}.$$
+Three disjoint perfect matchings with $2 \cdot 3 = 6 = e(K_4)$ edges ✓: an edge coloring of $K_4$ with 3 colors, i.e. a round-robin schedule for 4 teams in 3 rounds.
+
+**$K_5$** ($2n + 1 = 5$, $n = 2$): vertices $\infty, 0, 1, 2, 3$, work mod 4. Walecki zig-zag:
+$$H_0 = \infty, 0, 1, 3, 2, \infty\qquad\text{edges } \infty0,\ 01,\ 13,\ 32,\ 2\infty,$$
+$$H_1 = H_0 + 1 = \infty, 1, 2, 0, 3, \infty\qquad\text{edges } \infty1,\ 12,\ 20,\ 03,\ 3\infty.$$
+The two lists share no edge and together contain all $\binom52 = 10$ edges: a factorization of $K_5$ into 2 Hamiltonian circuits ✓.
 
 **Other facts**
 
@@ -1249,6 +1496,12 @@ With $k$ components: $n - e + f = 1 + k$.
 
 **Proof (induction on $e$).** A tree has $e = n - 1$ and $f = 1$: $n - (n - 1) + 1 = 2$. If $G$ is not a tree, delete an edge of a cycle: $e$ and $f$ each drop by 1 and the graph stays connected. ∎
 
+### **Example 6.3.1 (house graph)**
+
+The house graph drawn as usual has $n = 5$, $e = 6$, so $f = 2 - n + e = 3$ faces: the square $1, 2, 3, 4$ (degree 4), the triangle $1, 2, 5$ (degree 3) and the outer face, bounded by $1, 5, 2, 3, 4, 1$ (degree 5). Face handshaking: $4 + 3 + 5 = 12 = 2e$ ✓.
+
+*With components:* a plane graph with 2 components, 8 vertices and 9 edges has $f = 1 + k - n + e = 1 + 2 - 8 + 9 = 4$ faces.
+
 ### **Corollary 6.3 (Edge bounds)**
 
 For a simple connected planar graph with $n \ge 3$:
@@ -1280,6 +1533,12 @@ $K_5$ and $K_{3,3}$ are **not planar**.
 
 > The bounds are **necessary, not sufficient**: a graph that satisfies $e \le 3n - 6$ may still be non-planar (the Petersen graph: $15 \le 24$).
 
+### **Example 6.3.2 (using the bounds)**
+
+1. *Is there a simple planar graph with 7 vertices and 16 edges?* $3n - 6 = 15 < 16$: **no**.
+2. *A simple graph with 8 vertices, 12 edges and no triangles: can it be planar?* $2n - 4 = 12 \ge 12$: the bound allows it, so it **may** be planar (the cube $Q_3$ is such a graph, and it is planar). The bound alone does not prove planarity.
+3. *Minimum degree:* a simple planar graph with 12 vertices cannot have all degrees $\ge 6$: that would need $e \ge \frac{6 \cdot 12}{2} = 36 > 3(12) - 6 = 30$ (Corollary 6.4).
+
 ## **6.4 Kuratowski's theorem**
 
 A **subdivision** of a graph is obtained by inserting vertices of degree 2 in its edges (replacing edges by paths). Two graphs are **homeomorphic** if both are subdivisions of the same graph.
@@ -1294,6 +1553,16 @@ A graph is planar **iff** it contains no subgraph that is a subdivision of $K_5$
 
 - *To prove planar:* give a crossing-free drawing.
 - *To prove non-planar:* first try the edge bounds; if they do not decide, find a subdivision of $K_{3,3}$ or $K_5$ (look for $K_{3,3}$ first: a $K_5$ subdivision needs five vertices of degree $\ge 4$).
+
+### **Example 6.4.1 (non-planar via bipartite bound and $K_{3,3}$)**
+
+$G$: the hexagon $1, 2, 3, 4, 5, 6$ plus the three long diagonals $14$, $25$, $36$. $n = 6$, $e = 9$.
+
+- General bound: $9 \le 3(6) - 6 = 12$: undecided.
+- Every edge joins an odd vertex to an even one ($12, 23, \dots, 61, 14, 25, 36$), so $G$ is **bipartite** with parts $\{1, 3, 5\}$ and $\{2, 4, 6\}$: then $e \le 2n - 4 = 8 < 9$ → **non-planar**.
+- In fact each of $1, 3, 5$ is adjacent to each of $2, 4, 6$ (1: 2, 6, 4; 3: 2, 4, 6; 5: 4, 6, 2), so $G = K_{3,3}$ itself, drawn as a hexagon.
+
+*A planar one by drawing:* the triangular prism (two triangles $1,2,3$ and $4,5,6$ with edges $14, 25, 36$) is planar: draw $4, 5, 6$ as a small triangle inside $1, 2, 3$ and join corresponding corners. It has $f = 2 - 6 + 9 = 5$ faces (2 triangles, 3 quadrilaterals).
 
 ## **6.5 Chromatic number and chromatic index**
 
@@ -1335,6 +1604,12 @@ A proper edge coloring gives different colors to adjacent edges. The **chromatic
 
 A regular graph with an **odd** number of vertices is always class 2 (a color class has at most $\frac{n-1}{2}$ edges).
 
+### **Example 6.5.1 ($\chi$ and $\chi'$ of the house graph)**
+
+**Vertex coloring.** The triangle $1, 2, 5$ needs 3 colors, so $\chi \ge 3$. A 3-coloring: $1 = $ red, $2 = $ blue, $5 = $ green, $3 = $ red, $4 = $ blue (check $23$: blue–red, $34$: red–blue, $41$: blue–red ✓). **$\chi = 3$.** (Brooks gives only $\chi \le \Delta = 3$, which here is attained.)
+
+**Edge coloring.** $\Delta = 3$, so $\chi' \in \{3, 4\}$ (Vizing). Color greedily, starting at the vertices of degree 3: at vertex 1, $e_1 = 12$: $a$, $e_5 = 15$: $b$, $e_4 = 41$: $c$. At vertex 2, $e_1 = a$ is used, so $e_6 = 25$: $c$ and $e_2 = 23$: $b$. At vertex 3, $e_2 = b$, so $e_3 = 34$: $a$ (not $c$, which is already at 4 via $e_4$). Check every vertex: 1: $a, b, c$; 2: $a, c, b$; 3: $b, a$; 4: $c, a$; 5: $b, c$ — all different ✓. **$\chi' = 3 = \Delta$** (class 1).
+
 ## **6.5 (bis) The four color theorem**
 
 ### **Theorem 6.10 (Appel–Haken, 1976)**
@@ -1370,6 +1645,18 @@ The **(geometric) dual** *(gráfica dual)* $G^*$ of a plane graph $G$ has one ve
 | dodecahedron | icosahedron |
 | wheel $W_n$ | $W_n$ (self-dual) |
 | $C_n$ | two vertices joined by $n$ parallel edges |
+
+### **Example 6.6.1 (dual of the house graph)**
+
+Faces (Example 6.3.1): $S$ (square), $T$ (triangle), $O$ (outer). Each edge of $G$ becomes an edge between the two faces on its sides:
+
+| Edge of $G$ | Faces on its sides | Edge of $G^*$ |
+|---|---|---|
+| $e_1 = 12$ | $S$, $T$ | $ST$ |
+| $e_2 = 23$, $e_3 = 34$, $e_4 = 41$ | $S$, $O$ | three parallel $SO$ |
+| $e_5 = 15$, $e_6 = 25$ | $T$, $O$ | two parallel $TO$ |
+
+$G^*$: 3 vertices, 6 edges; degrees $S$: 4, $T$: 3, $O$: 5, equal to the face degrees ✓. Euler: $f^* = 2 - 3 + 6 = 5 = n$ ✓. The edges in series of $G$ ($e_2, e_3, e_4$ through the degree-2 vertices 3, 4; $e_5, e_6$ through 5) became **parallel** edges in $G^*$, as the properties predict.
 
 **Map coloring.** Coloring the faces of $G$ is coloring the vertices of $G^*$; this is how the map version of the four color theorem becomes a statement about $\chi$.
 
