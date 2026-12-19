@@ -861,11 +861,19 @@ Write the boundary value problem (PDE, boundary conditions, initial conditions) 
 
 **a)** A thin rod of length $L$ with diffusivity $k$, initial temperature $f(x)$, whose two ends are kept at $0°$.
 
+$ku_{xx} = u_t,\; 0 < x < L,\; t > 0;\quad u(0,t) = 0,\; u(L,t) = 0;\quad u(x,0) = f(x)$.
+
 **b)** The same rod, but with both ends insulated.
+
+$ku_{xx} = u_t,\; 0 < x < L,\; t > 0;\quad u_x(0,t) = 0,\; u_x(L,t) = 0;\quad u(x,0) = f(x)$.
 
 **c)** A string of length $L$ fixed at both ends, released from rest from the initial shape $f(x)$.
 
+$c^2u_{xx} = u_{tt},\; 0 < x < L,\; t > 0;\quad u(0,t) = 0,\; u(L,t) = 0;\quad u(x,0) = f(x),\; u_t(x,0) = 0$.
+
 **d)** The steady-state temperature in a rectangular plate $0 < x < a$, $0 < y < b$ whose left, right and bottom edges are kept at $0°$ and whose top edge is kept at temperature $f(x)$.
+
+$u_{xx}+u_{yy}=0,\quad 0< x < a,\quad 0< y < b,\quad u(0,y) = 0,\; u(a,y) = 0;\quad u(x,0) = 0,\; u(x,b) = f(x)$. (No initial condition: steady state.)
 
 ---
 
@@ -876,26 +884,50 @@ State the order, and whether the equation is linear or nonlinear; if linear, whe
 
 **a)** $u_t = ku_{xx}$
 
+Order: 2
+Linear and Homogeneous
+
 **b)** $u_{xx} + u_{yy} = \sin x$
+
+Order: 2
+Linear and Non-Homogeneous
 
 **c)** $uu_x + u_y = 0$
 
+Order: 1
+Non Linear
+
 **d)** $u_{tt} = c^2u_{xx} - u_t$
+
+Order: 2
+Linear and Homogeneous
 
 ### **Exercise 3.3**
 Classify as hyperbolic, parabolic or elliptic.
 
 **a)** $u_{xx} + 3u_{xy} + u_{yy} = 0$
 
+We have $9-4(1)(1)=5 > 0$, then is hyperbolic
+
 **b)** $u_{xx} - 2u_{xy} + u_{yy} = 0$
+
+We have $4-4(1)(1)=0$, then is parabolic
 
 **c)** $u_{xx} + 2u_{xy} + 5u_{yy} = 0$
 
+We have $4-4(1)(5)=4-20=-16 < 0$, then is eliptic
+
 **d)** $u_{xx} = 9u_{xy}$
+
+We have $81-4(1)(0)=81 > 0$, then is hyperbolic
 
 **e)** $u_t = ku_{xx}$
 
+We have $0-4(0)(k)=0$, then is parabolic
+
 **f)** $yu_{xx} + u_{yy} = 0$ (depends on the region)
+
+We have $0-4(y)(1)=-4y$, if $y>0\rightarrow -4y<0$, then is eliptic, if $y<0\rightarrow -4y > 0$, then is hyperbolic, otherwise, is eliptic
 
 ---
 
@@ -906,16 +938,70 @@ Verify that the given function is a solution of the PDE.
 
 **a)** $u = e^{-4t}\sin 2x$;  $u_t = u_{xx}$
 
+$$
+u_{t}=-4u
+$$
+
+On the other hand
+
+$$
+u_{xx}=(2e^{-4t}\cos{(2x)})_{x}=-4e^{-4t}\sin{(2x)}=-4u
+$$
+
+Therefore is solution
+
 **b)** $u = \sin(x - ct) + (x + ct)^2$;  $u_{tt} = c^2u_{xx}$
+
+$$
+u_{tt}=\frac{\partial}{\partial t}(-c\cos{(x-ct)}+2c(x+ct))=-c^{2}\sin{(x-ct)}+2c^{2}=c^{2}\left(2-\sin{(x-ct)}\right)
+$$
+
+$$
+u_{xx}=\frac{\partial}{\partial x}(\cos{(x-ct)}+2(x+ct))=-\sin{(x-ct)}+2= 2-\sin{(x-ct)}
+$$
+
+Which means $c^{2}u_{xx}=c^{2}\left(2-\sin{(x-ct)}\right)=u_{tt}$
 
 **c)** $u = \ln(x^2 + y^2)$;  $u_{xx} + u_{yy} = 0$ for $(x,y) \neq (0,0)$
 
+$$
+u_{xx}=\frac{\partial}{\partial x}\left(\frac{2x}{x^{2}+y^{2}}\right)=\frac{2(x^{2}+y^{2})-2x(2x)}{(x^{2}+y^{2})^{2}}=\frac{2y^{2}-2x^{2}}{(x^{2}+y^{2})^{2}}
+$$
+
+$$
+u_{yy}=\frac{\partial}{\partial y}\left(\frac{2y}{x^{2}+y^{2}}\right)=\frac{2(x^{2}+y^{2})-2y(2y)}{(x^{2}+y^{2})^{2}}=\frac{2x^{2}-2y^{2}}{(x^{2}+y^{2})^{2}}
+$$
+
+Where $u_{xx}+u_{yy}=0$
+
 **d)** $u = x^2 - y^2$;  $u_{xx} + u_{yy} = 0$
+
+$$
+u_{xx}=2,\quad u_{yy}=-2,\quad u_{xx}+u_{yy}=0
+$$
+
+Therefore is solution.
+
+---
 
 ### **Exercise 3.5**
 **a)** Show that $z = f(x^2 + y^2)$ is an integral surface of $yz_x - xz_y = 0$ for every differentiable $f$. What kind of surfaces are these?
 
+With $w = x^2 + y^2$: $z_x = 2xf'(w)$, $z_y = 2yf'(w)$, so
+
+$$
+yz_x - xz_y = 2xyf'(w) - 2xyf'(w) = 0\ ✓
+$$
+
+$z$ depends only on the distance to the $z$-axis: the integral surfaces are the **surfaces of revolution** about the $z$-axis (e.g. the paraboloid $z = x^2 + y^2$, the cone $z = \sqrt{x^2 + y^2}$).
+
 **b)** Show that $u = f\left(\dfrac{y}{x}\right)$ satisfies $xu_x + yu_y = 0$ for every differentiable $f$.
+
+With $w = y/x$: $u_x = -\dfrac{y}{x^2}f'(w)$, $u_y = \dfrac{1}{x}f'(w)$, so
+
+$$
+xu_x + yu_y = -\frac{y}{x}f'(w) + \frac{y}{x}f'(w) = 0\ ✓
+$$
 
 ---
 
