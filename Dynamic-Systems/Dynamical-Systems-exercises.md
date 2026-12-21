@@ -162,20 +162,52 @@ Find the flow $\varphi_t(x_0)$ and the interval of $t$ where it is defined:
 
 **a)** $\dot x = 2x$
 
+$\varphi_t(x_0)=x_{0}e^{2t},\quad \forall t$
+
 **b)** $\dot x = x^2$
+
+$\varphi_t(x_0)=\frac{x_{0}}{1-x_{0}t},\quad t<\frac{1}{x_{0}}$ if $x_{0}>0$
 
 **c)** $\dot x = 1 + x^2$
 
+$\tan(t + \arctan x_0)\quad \lvert t + \arctan x_0\rvert < \pi/2$
+
 **d)** $\dot x = -x^3$
 
+$\frac{dx}{x^3} = -dt \Rightarrow -\frac{1}{2x^2} = -t - \frac{1}{2x_0^2} \Rightarrow x^2 = \frac{x_0^2}{1 + 2x_0^2t}$:
+
+$$
+\varphi_t(x_0) = \frac{x_0}{\sqrt{1 + 2x_0^2t}},
+$$
+
+defined for $t > -\frac{1}{2x_0^2}$ (all $t \ge 0$; solutions decay to 0, slowly, like $1/\sqrt{2t}$).
+
 **e)** Verify the group property $\varphi_t \circ \varphi_s = \varphi_{t+s}$ for (b).
+
+$$
+\varphi_t(\varphi_s(x)) = \frac{\frac{x}{1 - xs}}{1 - \frac{x}{1 - xs}t} = \frac{x}{1 - xs - xt} = \frac{x}{1 - x(t + s)} = \varphi_{t+s}(x).\ ✓
+$$
 
 ---
 
 ### **Exercise 2.5 — Logistic flow**
 **a)** Show that the flow of $\dot x = x(1 - x)$ is $\varphi_t(x_0) = \dfrac{x_0e^t}{1 - x_0 + x_0e^t}$.
 
+Check the equation: with $D = 1 - x_0 + x_0e^t$,
+
+$$
+\frac{d}{dt}\varphi_t = \frac{x_0e^tD - x_0e^t\cdot x_0e^t}{D^2} = \frac{x_0e^t(1 - x_0)}{D^2},
+$$
+
+$$
+\varphi_t(1 - \varphi_t) = \frac{x_0e^t}{D}\cdot\frac{1 - x_0}{D}\ ✓,\qquad \varphi_0(x_0) = \frac{x_0}{1} = x_0\ ✓.
+$$
+
+(Derivation: separate with partial fractions, $\frac{1}{x(1-x)} = \frac{1}{x} + \frac{1}{1-x}$, giving $\ln\frac{x}{1-x} = t + \ln\frac{x_0}{1 - x_0}$.)
+
 **b)** Find $\lim_{t \to \infty}\varphi_t(x_0)$ for $x_0 > 0$, and the time at which the solution with $x_0 = -1$ blows up.
+
+For $x_0 > 0$: divide numerator and denominator by $e^t$: $\varphi_t = \frac{x_0}{(1 - x_0)e^{-t} + x_0} \to 1$. For $x_0 = -1$: $\varphi_t = \frac{-e^t}{2 - e^t}$, which goes to $-\infty$ as $t \to \ln 2^-$: blow-up at $t = \ln 2$.
 
 ---
 
@@ -188,15 +220,48 @@ $$
 
 For the pair (vi)–(vii), give an explicit homeomorphism.
 
+Phase lines:
+
+| Flow | Equilibria (left to right) |
+|---|---|
+| (i) $\dot x = x$ | 0 repeller |
+| (ii) $\dot x = 3x$ | 0 repeller |
+| (iii) $\dot x = -x$ | 0 attractor |
+| (iv) $\dot x = x - x^3$ | $-1$ attractor, 0 repeller, 1 attractor |
+| (v) $\dot x = -x^3$ | 0 attractor (non-hyperbolic, but still attracts all orbits) |
+| (vi) $\dot x = x^2 - 1$ | $-1$ attractor, 1 repeller |
+| (vii) $\dot x = x(1 - x)$ | 0 repeller, 1 attractor |
+
+**Classes:** $\{$(i), (ii)$\}$; $\{$(iii), (v)$\}$; $\{$(iv)$\}$; $\{$(vi), (vii)$\}$.
+
+(vi) reads "attractor, repeller" and (vii) "repeller, attractor": the same sequence read backwards, so an orientation-**reversing** homeomorphism works. $h(x) = \frac{1 - x}{2}$ sends $-1 \mapsto 1$ and $1 \mapsto 0$ (decreasing, affine, hence a homeomorphism). It maps:
+
+- the equilibrium $-1$ (attractor) to $1$ (attractor), and $1$ (repeller) to $0$ (repeller);
+- the orbit $(-1, 1)$ (moving left, toward $-1$) to $(0, 1)$ (moving right, toward 1): time direction preserved ✓;
+- the orbit $(1, \infty)$ (moving right, to $+\infty$) to $(-\infty, 0)$ (moving left, to $-\infty$) ✓;
+- the orbit $(-\infty, -1)$ (moving right, toward $-1$) to $(1, \infty)$ (moving left, toward 1) ✓.
+
 ---
 
 ### **Exercise 2.7 — Homeomorphisms and conjugacies**
 
 **a)** Show that $h(x) = \operatorname{sign}(x)\,x^2$ is a homeomorphism of $\mathbb R$ that conjugates $\dot x = x$ with $\dot y = 2y$. Is it a diffeomorphism?
 
+$h$ is continuous, strictly increasing, onto $\mathbb R$, with continuous inverse $h^{-1}(y) = \operatorname{sign}(y)\sqrt{\lvert y\rvert}$: a homeomorphism. Conjugacy:
+
+$$
+h(\varphi_t(x)) = h(xe^t) = \operatorname{sign}(x)x^2e^{2t} = e^{2t}h(x) = \psi_t(h(x)).\ ✓
+$$
+
+It is **not** a diffeomorphism: $h$ is differentiable with $h'(0) = 0$, so its inverse $\operatorname{sign}(y)\sqrt{\lvert y\rvert}$ is not differentiable at 0. (In fact no diffeomorphism can conjugate them: a smooth conjugacy would preserve the eigenvalue $f'(0)$, here 1 vs 2.)
+
 **b)** Show that $\dot x = x$ and $\dot y = -y$ are not topologically equivalent.
 
+For $\dot x = x$ all orbits other than 0 move **away** from 0; for $\dot y = -y$ they move **toward** 0. A homeomorphism must send the unique equilibrium to the unique equilibrium, and an orbit tending to it in negative time to an orbit tending to it in negative time; but for $\dot y = -y$ no orbit tends to 0 as $t \to -\infty$. So no topological equivalence exists.
+
 **c)** Use the change of variables $y = x^3$ to show that $\dot x = x$ is conjugate to $\dot y = 3y$.
+
+$y = x^3$: $\dot y = 3x^2\dot x = 3x^3 = 3y$. Since $h(x) = x^3$ is a homeomorphism and $y(t) = h(x(t))$ for every solution, $h(\varphi_t(x)) = \psi_t(h(x))$: the flows are conjugate.
 
 ---
 
