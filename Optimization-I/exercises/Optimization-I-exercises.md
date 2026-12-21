@@ -575,8 +575,73 @@ Graphically: $2x_1 + x_2 \le 2$ keeps the points below the line through $(1, 0)$
 ### **Exercise 3.10 — Revised simplex**
 Solve Exercise 2.6(a) with the revised simplex method, showing in each iteration $B$, $B^{-1}$, $\mathbf x_B$, the simplex multipliers $\boldsymbol\pi$ and the reduced costs.
 
+$$
+\begin{align*}
+\max z = 3x_1 + 5x_2    \\
+\text{s.t.}     \\
+x_1 \le 4   \\
+2x_2 \le 12 \\
+3x_1 + 2x_2 \le 18  \\
+x_1, x_2 \ge 0
+\end{align*}
+$$
+
+Data: $\mathbf c = (3, 5, 0, 0, 0)$, columns $\mathbf a_1 = (1, 0, 3)^{T}$, $\mathbf a_2 = (0, 2, 2)^{T}$, slacks $\mathbf e_1, \mathbf e_2, \mathbf e_3$; $\mathbf b = (4, 12, 18)^{T}$.
+
+**Iteration 1.** Basis $(s_1, s_2, s_3)$, $B = B^{-1} = I$, $\mathbf x_B = (4, 12, 18)$, $\mathbf c_B = (0,0,0)$, $\boldsymbol\pi = (0, 0, 0)$.
+
+Reduced costs: $z_1 - c_1 = 0 - 3 = -3$, $z_2 - c_2 = 0 - 5 = -5$. **$x_2$ enters.**
+
+$\boldsymbol\alpha_2 = B^{-1}\mathbf a_2 = (0, 2, 2)$. Ratios: $-$, $12/2 = 6$, $18/2 = 9$: **$s_2$ leaves** (row 2).
+
+Eta vector: $(0, \tfrac{1}{2}, -1)$, so
+
+$$
+B^{-1} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \frac{1}{2} & 0 \\ 0 & -1 & 1 \end{pmatrix}.
+$$
+
+**Iteration 2.** Basis $(s_1, x_2, s_3)$, $\mathbf c_B = (0, 5, 0)$.
+
+$\mathbf x_B = B^{-1}\mathbf b = (4, 6, 6)$, $z = 30$.
+
+$\boldsymbol\pi = \mathbf c_B^{T}B^{-1} = (0, \tfrac{5}{2}, 0)$.
+
+Reduced costs: $x_1$: $\boldsymbol\pi\mathbf a_1 - 3 = 0 - 3 = -3$; $s_2$: $\frac{5}{2} \ge 0$. **$x_1$ enters.**
+
+$\boldsymbol\alpha_1 = B^{-1}\mathbf a_1 = (1, 0, 3)$. Ratios: $4/1 = 4$, $-$, $6/3 = 2$: **$s_3$ leaves** (row 3).
+
+Eta vector: $(-\tfrac{1}{3}, 0, \tfrac{1}{3})$:
+
+$$
+B^{-1} = \begin{pmatrix} 1 & 0 & -\frac{1}{3} \\ 0 & 1 & 0 \\ 0 & 0 & \frac{1}{3} \end{pmatrix}
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & \frac{1}{2} & 0 \\ 0 & -1 & 1 \end{pmatrix}
+= \begin{pmatrix} 1 & \frac{1}{3} & -\frac{1}{3} \\ 0 & \frac{1}{2} & 0 \\ 0 & -\frac{1}{3} & \frac{1}{3} \end{pmatrix}.
+$$
+
+**Iteration 3.** Basis $(s_1, x_2, x_1)$, $\mathbf c_B = (0, 5, 3)$, $B = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 2 & 0 \\ 0 & 2 & 3 \end{pmatrix}$.
+
+$\mathbf x_B = B^{-1}\mathbf b = (4 + 4 - 6,\; 6,\; -4 + 6) = (2, 6, 2)$, $z = 5(6) + 3(2) = 36$.
+
+$\boldsymbol\pi = (0, 5, 3)B^{-1} = (0,\; \tfrac{5}{2} - 1,\; 1) = (0, \tfrac{3}{2}, 1)$.
+
+Reduced costs of the nonbasic $s_2$, $s_3$: $\frac{3}{2}$ and $1$, both $\ge 0$: **optimal**. $x_1 = 2$, $x_2 = 6$, $z = 36$; $\boldsymbol\pi = (0, \frac{3}{2}, 1)$ are the dual prices.
+
 ### **Exercise 3.11 — Reading a tableau**
 In the optimal tableau of Exercise 3.2, identify the basis matrix $B$, its inverse $B^{-1}$, and verify that $\mathbf x_B = B^{-1}\mathbf b$ and $z = \mathbf c_B^{T}B^{-1}\mathbf b$.
+
+Optimal basis $(x_2, x_3, s_3)$ (rows 1, 2, 3 of the final tableau). $B$ has the **original** columns of these variables:
+
+$$
+B = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 4 & 0 & 1 \end{pmatrix},\qquad
+B^{-1} = \begin{pmatrix} \frac{1}{2} & -\frac{1}{4} & 0 \\ 0 & \frac{1}{2} & 0 \\ -2 & 1 & 1 \end{pmatrix}
+$$
+
+($B^{-1}$ is read under $s_1, s_2, s_3$ in the final tableau). Check: the first row of $B^{-1}$ times the columns of $B$ gives $(1, 0, 0)$, the third gives $(-4 + 4,\; -2 + 2,\; 1) = (0, 0, 1)$, etc.
+
+$$
+\mathbf x_B = B^{-1}\begin{pmatrix} 430 \\ 460 \\ 420 \end{pmatrix} = \begin{pmatrix} 215 - 115 \\ 230 \\ -860 + 460 + 420 \end{pmatrix} = \begin{pmatrix} 100 \\ 230 \\ 20 \end{pmatrix},\qquad
+z = (2, 5, 0)\cdot(100, 230, 20) = 1350.\ ✓
+$$
 
 ---
 
