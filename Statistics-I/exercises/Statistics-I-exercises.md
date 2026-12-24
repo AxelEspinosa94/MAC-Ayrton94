@@ -359,36 +359,117 @@ $n = 97$.
 
 **a)** The lifetime of a bulb has mean 800 hours and standard deviation 40 hours (distribution unknown). Find the probability that the mean lifetime of 64 bulbs is less than 790 hours.
 
+By the CLT, $\bar X \approx N\left(800, \frac{40^2}{64}\right)$, $\sigma_{\bar X} = 5$:
+
+$$
+P(\bar X < 790) = P(Z < -2) = 0.0228.
+$$
+
 **b)** An elevator holds at most 2600 kg. Passengers' weights have mean 70 kg and standard deviation 12 kg. If 36 people get in, what is the probability that the limit is exceeded?
 
+The limit is exceeded if $\sum X_i > 2600$, i.e. $\bar X > 72.22$. $\sigma_{\bar X} = 12/6 = 2$:
+
+$$
+P(\bar X > 72.22) = P\left(Z > \frac{72.22 - 70}{2}\right) = P(Z > 1.11) = 1 - 0.8665 = 0.1335\quad(0.1333).
+$$
+
+(Equivalently, $\sum X_i \approx N(2520, 72^2)$ and $z = \frac{80}{72}$.)
+
 **c)** Why is the CLT needed in (a) and (b), but not in Exercise 3.1?
+
+In 3.1 the population is normal, so $\bar X$ is exactly normal for any $n$. In 3.3 the population distribution is unknown; only the CLT (large $n$) guarantees that $\bar X$ is approximately normal.
+
+
+---
 
 ### **Exercise 3.4 — Normal approximation to the binomial**
 $X \sim \text{Bin}(100, 0.3)$. Approximate $P(X \ge 35)$ with continuity correction. (The exact value is 0.1629.)
 
+$np = 30$, $np(1-p) = 21$, both $\ge 5$.
+
+$$
+P(X \ge 35) \approx P\left(Z \ge \frac{34.5 - 30}{\sqrt{21}}\right) = P(Z \ge 0.98) = 1 - 0.8365 = 0.1635
+$$
+
+(exact binomial: 0.1629; very close).
+
+---
+
 ### **Exercise 3.5**
 40% of the voters in a city support a proposal. In a random sample of 400 voters, what is the probability that more than 45% support it?
+
+$\hat p \approx N\left(0.4, \frac{0.4(0.6)}{400}\right)$, standard error $\sqrt{0.0006} = 0.0245$:
+
+$$
+P(\hat p > 0.45) = P\left(Z > \frac{0.05}{0.0245}\right) = P(Z > 2.04) = 1 - 0.9793 = 0.0207.
+$$
+
+---
 
 ### **Exercise 3.6 — Sample variance**
 A sample of size 16 is drawn from $N(\mu, 9)$.
 
 **a)** Find $E[S^2]$ and $\operatorname{Var}(S^2)$.
 
+$E[S^2] = 9$; $\operatorname{Var}(S^2) = \dfrac{2\sigma^4}{n - 1} = \dfrac{2(81)}{15} = 10.8$.
+
 **b)** Find $c$ such that $P(S^2 > c) = 0.05$.
 
+$P(S^2 > c) = P\left(\chi^2_{15} > \frac{15c}{9}\right) = 0.05 \Rightarrow \frac{15c}{9} = 24.996 \Rightarrow c = 15.0$.
+
 **c)** Find $P(S^2 < 4.356)$.
+
+$P(S^2 < 4.356) = P\left(\chi^2_{15} < \frac{15(4.356)}{9}\right) = P(\chi^2_{15} < 7.26) = 0.05$ (since $\chi^2_{0.95,15} = 7.261$).
+
+---
 
 ### **Exercise 3.7 — Student's $t$**
 A sample of 9 observations from a normal population with $\mu = 20$ has $s = 3$. Using the $t$ distribution, between which two table values does $P(\bar X > 22)$ lie? Why can't the normal distribution be used here?
 
+$T = \dfrac{\bar X - 20}{S/\sqrt 9} \sim t_8$. With $s = 3$, $\bar x = 22$ corresponds to $t = \frac{2}{3/3} = 2$.
+
+$t_{0.05,8} = 1.860 < 2 < 2.306 = t_{0.025,8}$, so $0.025 < P(T > 2) < 0.05$ (exact 0.0403).
+
+$\sigma$ is unknown and estimated by $s$ from a small sample ($n = 9$): the standardized mean follows $t_8$, which has heavier tails than $N(0,1)$; using $Z$ would underestimate the probability.
+
+---
+
 ### **Exercise 3.8 — Two samples**
 Independent samples of sizes $n_1 = 10$ and $n_2 = 8$ come from normal populations with the same variance. Find $P\left(S_1^2/S_2^2 > 3.68\right)$.
+
+With $\sigma_1^2 = \sigma_2^2$, $\dfrac{S_1^2}{S_2^2} \sim F(9, 7)$, and $F_{0.05}(9, 7) = 3.68$:
+
+$$
+P\left(\frac{S_1^2}{S_2^2} > 3.68\right) = 0.05.
+$$
+
+---
 
 ### **Exercise 3.9 — Proofs**
 
 **a)** Show that for any population with mean $\mu$ and variance $\sigma^2$, $E[\bar X] = \mu$, $\operatorname{Var}(\bar X) = \sigma^2/n$ and $E[S^2] = \sigma^2$.
 
+Linearity and independence:
+
+$$
+E[\bar X] = \frac{1}{n}\sum E[X_i] = \mu,\qquad \operatorname{Var}(\bar X) = \frac{1}{n^2}\sum\operatorname{Var}(X_i) = \frac{\sigma^2}{n}.
+$$
+
+For $S^2$: $\sum(X_i - \bar X)^2 = \sum X_i^2 - n\bar X^2$, and $E[X_i^2] = \sigma^2 + \mu^2$, $E[\bar X^2] = \frac{\sigma^2}{n} + \mu^2$:
+
+$$
+E\left[\sum(X_i - \bar X)^2\right] = n(\sigma^2 + \mu^2) - (\sigma^2 + n\mu^2) = (n - 1)\sigma^2,
+$$
+
+so $E[S^2] = \sigma^2$. ∎
+
 **b)** Assuming Theorem 3.4, show that $T = \dfrac{\bar X - \mu}{S/\sqrt n} \sim t_{n-1}$.
+
+$Z = \frac{\bar X - \mu}{\sigma/\sqrt n} \sim N(0,1)$ and $V = \frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$ are independent (because $\bar X$ and $S^2$ are). Then
+
+$$
+\frac{Z}{\sqrt{V/(n-1)}} = \frac{(\bar X - \mu)/(\sigma/\sqrt n)}{S/\sigma} = \frac{\bar X - \mu}{S/\sqrt n} \sim t_{n-1}.\ ∎
+$$
 
 ### **Exercise 3.10 [R] — Simulation**
 
@@ -408,15 +489,47 @@ Independent samples of sizes $n_1 = 10$ and $n_2 = 8$ come from normal populatio
 
 **a)** In a residential area with $N = 1000$ households, an SRS of $n = 50$ households gives an average of $\bar y = 12.5$ hours of TV per week, with $s^2 = 16$. Estimate the mean and the total number of hours, with bounds on the error of estimation.
 
+$$
+\hat V(\bar y) = \left(1 - \frac{50}{1000}\right)\frac{16}{50} = 0.95(0.32) = 0.304,\qquad B = 2\sqrt{0.304} = 1.10.
+$$
+
+Mean: $12.5 \pm 1.10$ hours. Total: $\hat\tau = 1000(12.5) = 12\,500$ hours, with $B = 1000(1.10) = 1103$ hours.
+
 **b)** In an SRS of 100 students from a school of 2000, 37 use public transport. Estimate the proportion and place a bound on the error.
+
+$\hat p = 0.37$;
+
+$$
+\hat V(\hat p) = \left(1 - \frac{100}{2000}\right)\frac{0.37(0.63)}{99} = 0.002237,\qquad B = 2\sqrt{0.002237} = 0.095.
+$$
+
+$0.37 \pm 0.095$
+
+---
 
 ### **Exercise 4.2 — Sample size**
 
 **a)** We want to estimate the mean of a variable in a population of $N = 1500$ with a bound $B = 1$. From experience, the values range from about 20 to 60. How large must the SRS be?
 
+$\sigma \approx \frac{60 - 20}{4} = 10$, $D = \frac{B^2}{4} = 0.25$:
+
+$$
+n = \frac{1500(100)}{1499(0.25) + 100} = \frac{150\,000}{474.75} = 315.96 \Rightarrow n = 316.
+$$
+
 **b)** A survey will estimate the proportion of $N = 2000$ employees who agree with a new policy, with a bound $B = 0.05$. Nothing is known about $p$. Find $n$.
 
+$p = 0.5$ (conservative), $D = \frac{0.05^2}{4} = 0.000625$:
+
+$$
+n = \frac{2000(0.25)}{1999(0.000625) + 0.25} = \frac{500}{1.4994} = 333.5 \Rightarrow n = 334.
+$$
+
 **c)** Repeat (b) with 95% confidence ($z = 1.96$) first for an infinite population, then applying the finite population correction.
+
+$n_0 = \dfrac{1.96^2(0.25)}{0.05^2} = 384.16 \Rightarrow 385$ for an infinite population. With the correction: $n = \dfrac{384.16}{1 + 384.16/2000} = 322.3 \Rightarrow 323$. (Slightly smaller than in (b) because $z = 1.96 < 2$.)
+
+---
 
 ### **Exercise 4.3 — Stratified sampling**
 
@@ -430,9 +543,55 @@ Independent samples of sizes $n_1 = 10$ and $n_2 = 8$ come from normal populatio
 
 Estimate the mean weekly sales per store and the total for the company, with bounds.
 
+$N = 1000$, $W_h = 0.4, 0.3, 0.3$.
+
+$$
+\bar y_{st} = 0.4(12.5) + 0.3(20.1) + 0.3(16.3) = 5.00 + 6.03 + 4.89 = 15.92.
+$$
+
+| Stratum | $W_h^2$ | $1 - n_h/N_h$ | $s_h^2/n_h$ | Term |
+|---|---|---|---|---|
+| 1 | 0.16 | 0.95 | $17.64/20 = 0.882$ | 0.1341 |
+| 2 | 0.09 | 0.95 | $62.41/15 = 4.161$ | 0.3557 |
+| 3 | 0.09 | 0.95 | $31.36/15 = 2.091$ | 0.1788 |
+
+$\hat V(\bar y_{st}) = 0.6686$, $B = 2\sqrt{0.6686} = 1.64$.
+
+Mean sales per store: $15.92 \pm 1.64$ thousand pesos. Total: $\hat\tau = 1000(15.92) = 15\,920$ thousand pesos, with $B = 1000(1.64) = 1635$ thousand pesos.
+
 **b)** For a future survey, the standard deviations are expected to be $\sigma_1 = 5$, $\sigma_2 = 15$, $\sigma_3 = 10$. Allocate a sample of $n = 100$ with proportional allocation and with Neyman allocation.
 
+Proportional: $n_h = 100(0.4, 0.3, 0.3) = 40, 30, 30$.
+
+Neyman: $N_h\sigma_h = 2000, 4500, 3000$ (sum 9500):
+
+$$
+n_h = 100\left(\tfrac{2000}{9500}, \tfrac{4500}{9500}, \tfrac{3000}{9500}\right) = 21.1, 47.4, 31.6 \Rightarrow 21, 47, 32.
+$$
+
+Neyman takes many more units from stratum 2, the most variable.
+
 **c)** Find the total sample size needed to estimate the mean with $B = 1$ using proportional allocation and using Neyman allocation, and allocate the Neyman sample.
+
+$D = \frac{1}{4}$, $N^2D = 250\,000$, $\sum N_h\sigma_h^2 = 400(25) + 300(225) + 300(100) = 107\,500$.
+
+*Proportional:* $\sum N_h^2\sigma_h^2/w_h = N\sum N_h\sigma_h^2 = 1000(107\,500)$:
+
+$$
+n = \frac{107\,500\,000}{250\,000 + 107\,500} = 300.7 \Rightarrow 301.
+$$
+
+*Neyman:* $\left(\sum N_h\sigma_h\right)^2 = 9500^2 = 90\,250\,000$:
+
+$$
+n = \frac{90\,250\,000}{357\,500} = 252.4 \Rightarrow 253,
+$$
+
+allocated as $253(0.2105, 0.4737, 0.3158) = 53, 120, 80$.
+
+Neyman allocation needs about 48 fewer stores for the same precision.
+
+---
 
 ### **Exercise 4.4 — Cluster sampling**
 A city has $N = 50$ blocks. An SRS of $n = 5$ blocks is taken and every household in them is interviewed about weekly spending on food (hundreds of pesos):
@@ -447,18 +606,57 @@ A city has $N = 50$ blocks. An SRS of $n = 5$ blocks is taken and every househol
 
 **a)** Estimate the mean spending per household with a bound (the total number of households in the city is unknown).
 
+$\sum y_i = 450$, $\sum m_i = 40$, $\bar m = 8$:
+
+$$
+\bar y = \frac{450}{40} = 11.25\ \text{(hundreds of pesos per household)}.
+$$
+
+Residuals $y_i - 11.25m_i$: $6,\; -14,\; -3,\; 16.5,\; -5.5$; sum of squares $543.5$:
+
+$$
+s_r^2 = \frac{543.5}{4} = 135.875,\qquad
+\hat V(\bar y) = \left(1 - \frac{5}{50}\right)\frac{135.875}{5(8^2)} = 0.3821,\qquad B = 2\sqrt{0.3821} = 1.24.
+$$
+
+$11.25 \pm 1.24$ hundred pesos per household ($\bar M$ estimated by $\bar m = 8$).
+
 **b)** It is then learned that the city has $M = 400$ households. Estimate the total spending with a bound.
 
+$\hat\tau = M\bar y = 400(11.25) = 4500$; with $\bar M = 400/50 = 8$ (same value), $B = 400(1.236) = 495$. Total: $4500 \pm 495$ hundred pesos.
+
 **c)** Estimate the total **without** using $M$ (with $N\bar y_t$) and compare the bounds.
+
+$\bar y_t = 450/5 = 90$, $\hat\tau = 50(90) = 4500$. $s_t^2 = \frac{1}{4}(6^2 + 31^2 + 48^2 + 6^2 + 17^2) = 906.5$:
+
+$$
+\hat V(\hat\tau) = 50^2(0.9)\frac{906.5}{5} = 407\,925,\qquad B = 2\sqrt{407\,925} = 1277.
+$$
+
+Same estimate, but a bound **2.6 times larger**: the totals $y_i$ vary a lot because the blocks have different sizes, while the ratio estimator uses the sizes $m_i$ to remove that source of variation.
+
+---
 
 ### **Exercise 4.5 — Systematic sampling**
 An auditor wants a 1-in-$k$ systematic sample of 40 invoices from a file of 960.
 
 **a)** Find $k$ and explain how to select the sample.
 
+$k = 960/40 = 24$. Choose a random number $r$ between 1 and 24 and take invoices $r, r + 24, r + 48, \dots, r + 936$ (40 invoices)
+
 **b)** The sample gives $\bar y = 254.3$ and $s = 61.2$ pesos. Estimate the mean amount per invoice and the total amount of the file, with bounds.
 
+$$
+\hat V(\bar y) \approx \left(1 - \frac{40}{960}\right)\frac{61.2^2}{40} = 89.73,\qquad B = 2\sqrt{89.73} = 18.95.
+$$
+
+Mean: $254.3 \pm 18.95$ pesos. Total: $960(254.3) = 244\,128$ pesos with $B = 960(18.95) = 18\,188$ pesos.
+
 **c)** In which situation would this systematic sample be dangerous?
+
+If the file has a **periodic** pattern with period equal to (or a multiple of) 24, e.g. invoices filed daily with 24 per day and large invoices always in the same position: all sampled invoices would be in the same phase and the estimate could be badly biased with an underestimated variance.
+
+---
 
 ### **Exercise 4.6 — Multistage sampling**
 To estimate the total weekly study hours in a district with $N = 20$ schools, 4 schools are chosen by SRS and, in each one, a sample of students:
@@ -472,22 +670,60 @@ To estimate the total weekly study hours in a district with $N = 20$ schools, 4 
 
 Estimate the total and place a bound on the error. Which of the two variance components dominates?
 
+Estimated school totals $M_i\bar y_i$: $744,\; 432,\; 1065,\; 600$ (sum 2841).
+
+$$
+\hat\tau = \frac{20}{4}(2841) = 14\,205\ \text{hours}.
+$$
+
+Between component: $s_b^2 = 72\,188.25$ (sample variance of the four totals):
+
+$$
+20^2\left(1 - \frac{4}{20}\right)\frac{72\,188.25}{4} = 5\,775\,060.
+$$
+
+Within component, $M_i^2\left(1 - \frac{m_i}{M_i}\right)\frac{s_i^2}{m_i}$: school 1: $14400(0.9)\frac{2.1}{12} = 2268$; school 2: $6400(0.9)\frac{1.8}{8} = 1296$; school 3: $22500(0.9)\frac{2.6}{15} = 3510$; school 4: $10000(0.9)\frac{2.0}{10} = 1800$. Sum $8874$, times $\frac{N}{n} = 5$: $44\,370$.
+
+$$
+\hat V(\hat\tau) = 5\,775\,060 + 44\,370 = 5\,819\,430,\qquad B = 2\sqrt{5\,819\,430} = 4825.
+$$
+
+Total: $14\,205 \pm 4825$ hours. The **between-schools** component is over 99% of the variance: the schools differ mainly in size, so it would pay to sample more schools (or to use their sizes, with a ratio estimator or PPS sampling) rather than more students per school.
+
+---
+
 ### **Exercise 4.7 — Identify the design**
 Name the sampling design and say whether it is probabilistic:
 
 **a)** A pollster interviews the first 200 people who walk out of a subway station.
 
+Convenience: non-probabilistic.
+
 **b)** A factory inspects every 50th item on the production line, starting with a randomly chosen item among the first 50.
+
+Systematic 1-in-50: probabilistic.
 
 **c)** A ministry chooses 30 schools at random and gives a test to all students in them.
 
+Cluster (one stage; schools are clusters of students): probabilistic.
+
 **d)** A study divides the population into urban and rural areas and draws an SRS from each.
+
+Stratified: probabilistic.
 
 **e)** Interviewers must survey 50 men and 50 women, chosen as they wish.
 
+Quota: non-probabilistic.
+
 **f)** A study on drug users asks each participant to refer other users.
 
+Snowball: non-probabilistic.
+
 **g)** States are chosen at random, then municipalities inside the chosen states, then households inside those municipalities.
+
+Multistage (three stages): probabilistic.
+
+---
 
 ### **Exercise 4.8 [R] — Sample sizes and selection**
 
