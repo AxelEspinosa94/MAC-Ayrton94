@@ -1012,17 +1012,55 @@ Find the general solution $u(x,y)$ by integration.
 
 **a)** $u_x = 2xy$
 
+$u_{xy}=\int 2xydx + f(y)=x^{2}y + f(y)$
+
 **b)** $u_{xy} = 0$
+
+$\Rightarrow \int u_{xy}dy = 0 + f(x)$
+
+$\Rightarrow \int f(y)dx= F(x) + g(y)$
 
 **c)** $u_{yy} = 6y$
 
+Let's integrate twice on $y$
+
+$\int 6ydy = 3y^{2} + g(x)$
+
+$\int (3y^{2}+g(x))dy = y^{3} + yg(x)+ G(x)$
+
 **d)** $u_{xy} = x + y$
+
+Integrate in $y$: $u_x = xy + \tfrac{1}{2}y^2 + f(x)$. Integrate in $x$:
+
+$$
+u = \tfrac{1}{2}x^2y + \tfrac{1}{2}xy^2 + F(x) + G(y)
+$$
 
 **e)** $u_{xx} - u = 0$
 
+We use the characteristic equation
+
+ODE in $x$ ($r^2 - 1 = 0$) with $y$ as a parameter:
+
+$$
+u = f(y)e^{x} + g(y)e^{-x}
+$$
+
 **f)** $u_{xy} + u_x = 0$
 
+Let $v = u_x$: $v_y + v = 0 \Rightarrow v = f(x)e^{-y}$. Integrate in $x$:
+
+$$
+u = F(x)e^{-y} + G(y)
+$$
+
 **g)** $u_x = 3x^2 + y,\quad u(0,y) = \sin y$
+
+Integrate in $x$: $u = x^3 + xy + f(y)$. Then $u(0,y) = f(y) = \sin y$:
+
+$$
+u = x^3 + xy + \sin y
+$$
 
 ---
 
@@ -1031,9 +1069,33 @@ Find the general solution $u(x,y)$ by integration.
 ### **Exercise 3.7**
 **a)** Verify that $u_1 = e^{-t}\sin x$ and $u_2 = e^{-4t}\sin 2x$ solve $u_t = u_{xx}$, and check directly that $u = 3u_1 - 5u_2$ is also a solution. Which principle does this illustrate?
 
+$u_1$: $(u_1)_t = -e^{-t}\sin x = (u_1)_{xx}$ ✓. $u_2$: $(u_2)_t = -4e^{-4t}\sin 2x = (u_2)_{xx}$ ✓.
+
+For $u = 3e^{-t}\sin x - 5e^{-4t}\sin 2x$:
+
+$$
+u_t = -3e^{-t}\sin x + 20e^{-4t}\sin 2x = u_{xx}\ ✓
+$$
+
+This is the **superposition principle** for homogeneous linear equations.
+
 **b)** Find the general solution of $u_{xx} - 3u_{xy} + 2u_{yy} = 0$ by trying $u = f(y + mx)$.
 
+$u = f(y + mx)$ gives $m^2 - 3m + 2 = 0 \Rightarrow m = 1, 2$ (hyperbolic: $B^2 - 4AC = 1 > 0$):
+
+$$
+u = f(y + x) + g(y + 2x)
+$$
+
 **c)** Find the general solution of $u_{xx} - 2u_{xy} + u_{yy} = 0$.
+
+$m^2 - 2m + 1 = 0 \Rightarrow m = 1$ double (parabolic):
+
+$$
+u = f(x + y) + x\,g(x + y)
+$$
+
+*Check of the second term:* for $u = xg(x + y)$: $u_{xx} = 2g' + xg''$, $u_{xy} = g' + xg''$, $u_{yy} = xg''$, and $u_{xx} - 2u_{xy} + u_{yy} = 0$ ✓.
 
 ---
 
@@ -1044,28 +1106,118 @@ Find product solutions $u = X(x)Y(y)$.
 
 **a)** $u_x = u_y$
 
+$X'Y = XY' \Rightarrow \dfrac{X'}{X} = \dfrac{Y'}{Y} = \lambda$. Then $X = c_1e^{\lambda x}$, $Y = c_2e^{\lambda y}$:
+
+$$
+u = Ce^{\lambda(x + y)}
+$$
+
 **b)** $xu_x = yu_y$
+
+$xX'Y = yXY' \Rightarrow \dfrac{xX'}{X} = \dfrac{yY'}{Y} = \lambda$. Each is a separable ODE: $\dfrac{dX}{X} = \lambda\dfrac{dx}{x} \Rightarrow X = c_1x^{\lambda}$, and likewise $Y = c_2y^{\lambda}$:
+
+$$
+u = C(xy)^{\lambda}
+$$
 
 ### **Exercise 3.9 — Heat equation (parabolic)**
 
 **a)** $u_t = u_{xx},\; 0 < x < \pi;\quad u(0,t) = u(\pi,t) = 0;\quad u(x,0) = 3\sin 2x - \sin 5x$
 
+The initial condition is already a sine series: $b_2 = 3$, $b_5 = -1$, all others $0$.
+
+$$
+u(x,t) = 3e^{-4t}\sin 2x - e^{-25t}\sin 5x
+$$
+
 **b)** $u_t = u_{xx},\; 0 < x < \pi;\quad u(0,t) = u(\pi,t) = 0;\quad u(x,0) = 100$
 
+$$
+b_n = \frac{2}{\pi}\int_0^{\pi}100\sin nx\,dx = \frac{200}{\pi}\left[-\frac{\cos nx}{n}\right]_0^{\pi} = \frac{200\left(1 - (-1)^n\right)}{n\pi}
+$$
+
+which is $0$ for even $n$ and $\dfrac{400}{n\pi}$ for odd $n$:
+
+$$
+u(x,t) = \frac{400}{\pi}\sum_{k=1}^{\infty}\frac{1}{2k - 1}e^{-(2k-1)^2t}\sin\left((2k - 1)x\right)
+$$
+
 **c)** $u_t = u_{xx},\; 0 < x < \pi;\quad u_x(0,t) = u_x(\pi,t) = 0;\quad u(x,0) = x$. What is the limit of $u$ as $t \to \infty$?
+
+Insulated ends: $X'' + \lambda X = 0$, $X'(0) = X'(\pi) = 0 \Rightarrow \lambda_n = n^2$, $X_n = \cos nx$, $n = 0, 1, 2, \dots$
+
+$$
+u = \frac{a_0}{2} + \sum_{n=1}^{\infty}a_ne^{-n^2t}\cos nx
+$$
+
+$$
+a_0 = \frac{2}{\pi}\int_0^{\pi}x\,dx = \pi,\qquad
+a_n = \frac{2}{\pi}\int_0^{\pi}x\cos nx\,dx = \frac{2}{\pi}\left[\frac{x\sin nx}{n} + \frac{\cos nx}{n^2}\right]_0^{\pi} = \frac{2\left((-1)^n - 1\right)}{\pi n^2}
+$$
+
+which is $0$ for even $n$ and $-\dfrac{4}{\pi n^2}$ for odd $n$:
+
+$$
+u(x,t) = \frac{\pi}{2} - \frac{4}{\pi}\sum_{k=1}^{\infty}\frac{1}{(2k - 1)^2}e^{-(2k-1)^2t}\cos\left((2k - 1)x\right)
+$$
+
+As $t \to \infty$, $u \to \dfrac{\pi}{2}$: the average of the initial temperature (no heat leaves the rod).
+
+---
 
 ### **Exercise 3.10 — Wave equation (hyperbolic)**
 
 **a)** $u_{tt} = 4u_{xx},\; 0 < x < \pi;\quad u(0,t) = u(\pi,t) = 0;\quad u(x,0) = \sin 3x,\; u_t(x,0) = 2\sin x$
 
+$c = 2$, $L = \pi$: $u = \sum\left(A_n\cos 2nt + B_n\sin 2nt\right)\sin nx$.
+
+- $u(x,0) = \sum A_n\sin nx = \sin 3x \Rightarrow A_3 = 1$, others $0$.
+- $u_t(x,0) = \sum 2nB_n\sin nx = 2\sin x \Rightarrow 2B_1 = 2 \Rightarrow B_1 = 1$, others $0$.
+
+$$
+u(x,t) = \cos 6t\,\sin 3x + \sin 2t\,\sin x
+$$
+
 **b)** $u_{tt} = u_{xx},\; 0 < x < \pi;\quad u(0,t) = u(\pi,t) = 0;\quad u(x,0) = x(\pi - x),\; u_t(x,0) = 0$
+
+$c = 1$, $L = \pi$, $g = 0 \Rightarrow B_n = 0$ and $u = \sum A_n\cos nt\,\sin nx$ with
+
+$$
+A_n = \frac{2}{\pi}\int_0^{\pi}x(\pi - x)\sin nx\,dx = \frac{4\left(1 - (-1)^n\right)}{\pi n^3}
+$$
+
+(integrate by parts twice), which is $0$ for even $n$ and $\dfrac{8}{\pi n^3}$ for odd $n$:
+
+$$
+u(x,t) = \frac{8}{\pi}\sum_{k=1}^{\infty}\frac{1}{(2k - 1)^3}\cos\left((2k - 1)t\right)\sin\left((2k - 1)x\right)
+$$
+
+*Detail of the integral.* With $u = x(\pi - x)$, $dv = \sin nx\,dx$: the boundary term vanishes and
+
+$$
+\int_0^{\pi}x(\pi - x)\sin nx\,dx = \frac{1}{n}\int_0^{\pi}(\pi - 2x)\cos nx\,dx = \frac{1}{n}\left(\left[\frac{(\pi - 2x)\sin nx}{n}\right]_0^{\pi} + \frac{2}{n}\int_0^{\pi}\sin nx\,dx\right) = \frac{2\left(1 - (-1)^n\right)}{n^3}.
+$$
+
+---
 
 ### **Exercise 3.11 — Laplace's equation (elliptic)**
 On the square $0 < x < \pi$, $0 < y < \pi$ with $u(0,y) = u(\pi,y) = 0$ and $u(x,0) = 0$:
 
 **a)** $u(x,\pi) = \sin x$
 
+$f = \sin x \Rightarrow A_1\sinh\pi = 1$, others $0$:
+
+$$
+u(x,y) = \frac{\sinh y}{\sinh\pi}\sin x
+$$
+
 **b)** $u(x,\pi) = 100$
+
+$f = 100$: from 3.9(b), $A_n\sinh n\pi = \dfrac{200\left(1 - (-1)^n\right)}{n\pi}$:
+
+$$
+u(x,y) = \frac{400}{\pi}\sum_{k=1}^{\infty}\frac{\sinh\left((2k - 1)y\right)}{(2k - 1)\sinh\left((2k - 1)\pi\right)}\sin\left((2k - 1)x\right)
+$$
 
 ---
 
@@ -1076,11 +1228,69 @@ Solve using the Laplace transform in $t$.
 
 **a)** $u_t = u_{xx},\; 0 < x < 1;\quad u(0,t) = u(1,t) = 0;\quad u(x,0) = 3\sin 2\pi x$
 
+Transform in $t$: $sU - 3\sin 2\pi x = U''$, i.e.
+
+$$
+U'' - sU = -3\sin 2\pi x,\qquad U(0,s) = U(1,s) = 0.
+$$
+
+$U_c = c_1\cosh\sqrt{s}x + c_2\sinh\sqrt{s}x$. For $U_p = A\sin 2\pi x$: $(-4\pi^2 - s)A = -3 \Rightarrow A = \dfrac{3}{s + 4\pi^2}$.
+
+$U(0,s) = c_1 = 0$; $U(1,s) = c_2\sinh\sqrt{s} = 0 \Rightarrow c_2 = 0$.
+
+$$
+U = \frac{3\sin 2\pi x}{s + 4\pi^2}
+\quad\Rightarrow\quad
+u(x,t) = 3e^{-4\pi^2t}\sin 2\pi x
+$$
+
 **b)** $u_{tt} = 4u_{xx},\; 0 < x < 1;\quad u(0,t) = u(1,t) = 0;\quad u(x,0) = 0,\; u_t(x,0) = 2\sin 3\pi x$
+
+Transform: $s^2U - s\cdot 0 - 2\sin 3\pi x = 4U''$, i.e.
+
+$$
+4U'' - s^2U = -2\sin 3\pi x,\qquad U(0,s) = U(1,s) = 0.
+$$
+
+For $U_p = A\sin 3\pi x$: $(-36\pi^2 - s^2)A = -2 \Rightarrow A = \dfrac{2}{s^2 + 36\pi^2}$. As in (a), the boundary conditions kill the complementary part.
+
+$$
+U = \frac{2\sin 3\pi x}{s^2 + (6\pi)^2} = \frac{1}{3\pi}\cdot\frac{6\pi}{s^2 + (6\pi)^2}\sin 3\pi x
+\quad\Rightarrow\quad
+u(x,t) = \frac{1}{3\pi}\sin 6\pi t\,\sin 3\pi x
+$$
 
 **c)** Semi-infinite string: $u_{tt} = 4u_{xx},\; x > 0,\; t > 0;\quad u(0,t) = \sin t;\quad u(x,0) = 0,\; u_t(x,0) = 0;\quad u$ bounded as $x \to \infty$.
 
+Transform: $s^2U = 4U''$, with $U(0,s) = \dfrac{1}{s^2 + 1}$.
+
+$U = c_1e^{-sx/2} + c_2e^{sx/2}$; bounded as $x \to \infty \Rightarrow c_2 = 0$; then $c_1 = \dfrac{1}{s^2 + 1}$:
+
+$$
+U = e^{-(x/2)s}\frac{1}{s^2 + 1}
+$$
+
+Second shifting theorem with $a = x/2$:
+
+$$
+u(x,t) = \sin\left(t - \frac{x}{2}\right)\mathcal{U}\left(t - \frac{x}{2}\right)
+$$
+
+The point $x$ stays at rest until the signal, travelling at speed $c = 2$, arrives at $t = x/2$; afterwards it repeats the motion of the end with that delay.
+
 **d)** Semi-infinite rod: $u_t = u_{xx},\; x > 0,\; t > 0;\quad u(0,t) = u_0;\quad u(x,0) = u_1;\quad u$ bounded as $x \to \infty$ ($u_0, u_1$ constants). Use $\mathcal{L}^{-1}\left\{\dfrac{e^{-a\sqrt{s}}}{s}\right\} = \operatorname{erfc}\left(\dfrac{a}{2\sqrt{t}}\right)$.
+
+Transform: $sU - u_1 = U''$, i.e. $U'' - sU = -u_1$, with $U(0,s) = \dfrac{u_0}{s}$.
+
+$U_p = \dfrac{u_1}{s}$; bounded complementary part $c_1e^{-\sqrt{s}x}$. From the boundary condition, $c_1 + \dfrac{u_1}{s} = \dfrac{u_0}{s}$:
+
+$$
+U = \frac{u_1}{s} + (u_0 - u_1)\frac{e^{-x\sqrt{s}}}{s}
+\quad\Rightarrow\quad
+u(x,t) = u_1 + (u_0 - u_1)\operatorname{erfc}\left(\frac{x}{2\sqrt{t}}\right)
+$$
+
+*Check:* at $x = 0$, $\operatorname{erfc}(0) = 1 \Rightarrow u = u_0$ ✓; as $t \to 0^+$, $\operatorname{erfc}(\infty) = 0 \Rightarrow u = u_1$ ✓.
 
 ---
 
@@ -1095,18 +1305,62 @@ $$
 
 **a)** Find $u(x,t)$.
 
+$L = 2$, $c = 3$, released from rest ($B_n = 0$): modes $\cos\dfrac{3n\pi t}{2}\sin\dfrac{n\pi x}{2}$. By inspection $A_1 = 0.1$, $A_3 = 0.02$:
+
+$$
+u(x,t) = 0.1\cos\frac{3\pi t}{2}\sin\frac{\pi x}{2} + 0.02\cos\frac{9\pi t}{2}\sin\frac{3\pi x}{2}
+$$
+
 **b)** Find the fundamental frequency (in Hz) and the frequency of the other mode present.
 
+$f_n = \dfrac{nc}{2L} = \dfrac{3n}{4}$: fundamental $f_1 = 0.75$ Hz; third harmonic $f_3 = 2.25$ Hz.
+
 **c)** Where are the nodes of the higher mode?
+
+$\sin\dfrac{3\pi x}{2} = 0$ inside $(0, 2)$ at $x = \dfrac{2}{3}$ m and $x = \dfrac{4}{3}$ m.
+
+---
 
 ### **Exercise 3.14 — Heat flow**
 A rod of length 1 with $k = 1$ is initially at $0°$. From $t = 0$ on, the end $x = 0$ is kept at $0°$ and the end $x = 1$ at $100°$.
 
 **a)** Find the steady-state temperature.
 
+$\psi'' = 0$, $\psi(0) = 0$, $\psi(1) = 100$:
+
+$$
+\psi(x) = 100x
+$$
+
 **b)** Find $u(x,t)$.
+
+Write $u = 100x + v(x,t)$. Then $v_t = v_{xx}$, $v(0,t) = v(1,t) = 0$, $v(x,0) = 0 - 100x = -100x$, so $v = \sum b_ne^{-n^2\pi^2t}\sin n\pi x$ with
+
+$$
+b_n = 2\int_0^1(-100x)\sin n\pi x\,dx = -200\left[-\frac{x\cos n\pi x}{n\pi} + \frac{\sin n\pi x}{n^2\pi^2}\right]_0^1 = \frac{200(-1)^n}{n\pi}.
+$$
+
+$$
+u(x,t) = 100x + \frac{200}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n}{n}e^{-n^2\pi^2t}\sin n\pi x
+$$
+
+---
 
 ### **Exercise 3.15 — Potential**
 Find the bounded electrostatic potential $u(x,y)$ in the semi-infinite strip $0 < x < \pi$, $y > 0$, if the two vertical sides are grounded, $u(0,y) = u(\pi,y) = 0$, and the base is held at constant potential $u(x,0) = V_0$.
+
+$u = XY$: $X'' + \lambda X = 0$, $X(0) = X(\pi) = 0 \Rightarrow \lambda_n = n^2$, $X_n = \sin nx$.
+
+$Y'' - n^2Y = 0 \Rightarrow Y = c_1e^{-ny} + c_2e^{ny}$; bounded as $y \to \infty \Rightarrow c_2 = 0$.
+
+$$
+u = \sum_{n=1}^{\infty}b_ne^{-ny}\sin nx,\qquad b_n = \frac{2}{\pi}\int_0^{\pi}V_0\sin nx\,dx = \frac{2V_0\left(1 - (-1)^n\right)}{n\pi}.
+$$
+
+$$
+u(x,y) = \frac{4V_0}{\pi}\sum_{k=1}^{\infty}\frac{1}{2k - 1}e^{-(2k-1)y}\sin\left((2k - 1)x\right)
+$$
+
+The potential decays to $0$ far from the base, as expected.
 
 ---
