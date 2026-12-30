@@ -9,6 +9,8 @@ author: "Análisis de Fourier · MAC, FES Acatlán · Units 1–5"
 > $$\hat f(\omega) = \mathcal F\{f\}(\omega) = \int_{-\infty}^{\infty} f(t)\,e^{-i\omega t}\,dt,\qquad f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\hat f(\omega)\,e^{i\omega t}\,d\omega.$$
 > Other books put $\frac{1}{\sqrt{2\pi}}$ in front of both integrals, or use $e^{-2\pi i\xi t}$ with no constants; the theory is identical, only the constants in the formulas move. Each unit ends with a **With the computer** section in Python (NumPy, SciPy, SymPy, Matplotlib); Mathematica/WolframAlpha equivalents are listed in the last appendix.
 
+> **Worked examples** are numbered by section (Example 3.4.1 is the first example of Section 3.4), so the numbers of theorems do not change. The examples that were already in the notes (Example 1.1, the FFT example in 4.5) keep their places. No new example repeats a problem of the exercise file.
+
 # Unit 1 — Fourier Series
 
 ## 1.1 Periodic functions
@@ -25,6 +27,12 @@ $$\int_a^{a+T} f(x)\,dx = \int_0^T f(x)\,dx.$$
 5. Any function on $[-L, L)$ extends to a $2L$-periodic function on $\mathbb R$ (its **periodic extension**).
 
 A function is **piecewise continuous** on $[a, b]$ if it has finitely many discontinuities, all of them jumps (finite one-sided limits $f(x^\pm)$); **piecewise smooth** if moreover $f'$ is piecewise continuous. These are the functions for which the classical theorems below hold.
+
+**Example 1.1.1 (periods).**
+
+1. $\cos 4x + \sin 6x$: periods $\frac{2\pi}{4} = \frac{\pi}{2}$ and $\frac{2\pi}{6} = \frac{\pi}{3}$. Their ratio $\frac32$ is rational; the least common multiple is $\pi$ ($= 2\cdot\frac{\pi}{2} = 3\cdot\frac{\pi}{3}$). Fundamental period $\pi$.
+2. $\cos^2 3x = \frac{1 + \cos 6x}{2}$: fundamental period $\frac{2\pi}{6} = \frac{\pi}{3}$ (half the period of $\cos 3x$).
+3. $\sin\pi x + \cos x$: periods $2$ and $2\pi$, ratio $\frac{1}{\pi}$ irrational → **not periodic**.
 
 ## 1.2 Orthogonality of sines and cosines
 
@@ -43,6 +51,10 @@ $$
 *Proof:* product-to-sum formulas, e.g. $\cos mx\cos nx = \frac{1}{2}[\cos(m-n)x + \cos(m+n)x]$, and $\int_{-\pi}^{\pi}\cos kx\,dx = 0$ for $k \ne 0$.
 
 So $\{1, \cos x, \sin x, \cos 2x, \sin 2x, \dots\}$ is an **orthogonal system** for the inner product $\langle f, g\rangle = \int_{-\pi}^{\pi}f\bar g$. On $[-L, L]$ the same holds for $\cos\frac{n\pi x}{L}$, $\sin\frac{n\pi x}{L}$, with $\pi$ replaced by $L$.
+
+**Example 1.2.1 (orthogonality picks out one coefficient).** Let $f(x) = 3 + 2\cos x - \sin 4x$. To recover the coefficient of $\sin 4x$, take the inner product with $\sin 4x$:
+$$\int_{-\pi}^{\pi}f(x)\sin 4x\,dx = 3\cdot 0 + 2\cdot 0 - \int_{-\pi}^{\pi}\sin^2 4x\,dx = -\pi,$$
+and dividing by $\int\sin^2 4x = \pi$ gives $-1$ ✓. Likewise $\int_{-\pi}^{\pi}f\cdot 1 = 6\pi$, divided by $\int 1^2 = 2\pi$ gives the constant 3. This is exactly what the Euler–Fourier formulas do.
 
 ## 1.3 The trigonometric Fourier series
 
@@ -71,6 +83,22 @@ b_n = \frac{2}{\pi}\int_0^\pi\sin nx\,dx = \frac{2}{\pi n}\left(1 - (-1)^n\right
 f(x) \sim \frac{4}{\pi}\sum_{k=1}^{\infty}\frac{\sin(2k-1)x}{2k - 1}.
 $$
 
+**Example 1.3.1 (half-wave rectifier).** $f(x) = 0$ on $(-\pi, 0)$, $f(x) = \sin x$ on $(0, \pi)$.
+
+- $a_0 = \frac{1}{\pi}\int_0^\pi\sin x\,dx = \frac{2}{\pi}$.
+- $a_n = \frac{1}{\pi}\int_0^\pi\sin x\cos nx\,dx = \frac{1}{2\pi}\int_0^\pi[\sin(1 + n)x + \sin(1 - n)x]\,dx$. For $n \ne 1$ this gives $a_n = \dfrac{1 + (-1)^n}{\pi(1 - n^2)}$: zero for odd $n$, $-\dfrac{2}{\pi(n^2 - 1)}$ for even $n$. For $n = 1$: $\frac{1}{2\pi}\int_0^\pi\sin 2x\,dx = 0$.
+- $b_n = \frac{1}{\pi}\int_0^\pi\sin x\sin nx\,dx = 0$ for $n \ne 1$, and $b_1 = \frac{1}{\pi}\int_0^\pi\sin^2x\,dx = \frac12$.
+
+$$f(x) = \frac{1}{\pi} + \frac12\sin x - \frac{2}{\pi}\sum_{k=1}^{\infty}\frac{\cos 2kx}{4k^2 - 1}.$$
+
+**Example 1.3.2 (period 4, not symmetric).** $L = 2$; $f(x) = 1$ on $(0, 1)$, $f(x) = 0$ on $(-2, 0) \cup (1, 2)$.
+
+- $a_0 = \frac12\int_0^1 dx = \frac12$.
+- $a_n = \frac12\int_0^1\cos\frac{n\pi x}{2}\,dx = \dfrac{\sin(n\pi/2)}{n\pi}$: $\frac{1}{\pi}, 0, -\frac{1}{3\pi}, 0, \frac{1}{5\pi}, \dots$
+- $b_n = \frac12\int_0^1\sin\frac{n\pi x}{2}\,dx = \dfrac{1 - \cos(n\pi/2)}{n\pi}$: $\frac{1}{\pi}, \frac{1}{\pi}, \frac{1}{3\pi}, 0, \frac{1}{5\pi}, \dots$
+
+$$f(x) \sim \frac14 + \sum_{n=1}^{\infty}\frac{1}{n\pi}\left[\sin\frac{n\pi}{2}\cos\frac{n\pi x}{2} + \left(1 - \cos\frac{n\pi}{2}\right)\sin\frac{n\pi x}{2}\right].$$
+
 ![Partial sums of the square wave: the overshoot near the jumps does not disappear (Gibbs phenomenon), while the Fejér means converge without overshoot.](fig/gibbs.png){width=100%}
 
 **Useful integrals:** $\int x\cos nx\,dx = \frac{x\sin nx}{n} + \frac{\cos nx}{n^2}$, $\int x\sin nx\,dx = -\frac{x\cos nx}{n} + \frac{\sin nx}{n^2}$; $\sin n\pi = 0$, $\cos n\pi = (-1)^n$, $\cos\frac{n\pi}{2} = 0, -1, 0, 1, \dots$; integrate polynomials times trig functions with the **tabular** method.
@@ -89,6 +117,21 @@ $$
 
 Both represent $f$ on $(0, L)$ but differ outside. The even extension of a continuous $f$ is continuous, so cosine series usually converge faster (coefficients $O(1/n^2)$ instead of $O(1/n)$).
 
+**Example 1.4.1 (an even function).** $f(x) = \cos\frac{x}{2}$ on $(-\pi, \pi)$. It is even, so $b_n = 0$, and since $\cos(\pm\frac{\pi}{2}) = 0$ its periodic extension is **continuous**.
+$$a_n = \frac{2}{\pi}\int_0^\pi\cos\frac{x}{2}\cos nx\,dx = \frac{1}{\pi}\int_0^\pi\left[\cos\left(n + \tfrac12\right)x + \cos\left(n - \tfrac12\right)x\right]dx = \frac{1}{\pi}\left[\frac{(-1)^n}{n + \frac12} - \frac{(-1)^n}{n - \frac12}\right] = \frac{4(-1)^{n+1}}{\pi(4n^2 - 1)},$$
+(using $\sin(n \pm \frac12)\pi = \pm(-1)^n$), with $a_0 = \frac{4}{\pi}$. So
+$$\cos\frac{x}{2} = \frac{2}{\pi} + \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{4n^2 - 1}\cos nx.$$
+The coefficients are $O(1/n^2)$, as expected for a continuous extension with a corner at $\pm\pi$.
+
+**Example 1.4.2 (half-range series of a tent).** $f(x) = x$ on $(0, \frac{\pi}{2})$, $f(x) = \pi - x$ on $(\frac{\pi}{2}, \pi)$.
+
+- **Sine series** (odd extension): $b_n = \frac{2}{\pi}\int_0^\pi f(x)\sin nx\,dx = \dfrac{4\sin(n\pi/2)}{\pi n^2}$, so
+$$f(x) = \frac{4}{\pi}\left(\sin x - \frac{\sin 3x}{9} + \frac{\sin 5x}{25} - \cdots\right).$$
+- **Cosine series** (even extension): $a_0 = \frac{\pi}{2}$, $a_n = \dfrac{2\left[2\cos(n\pi/2) - 1 - (-1)^n\right]}{\pi n^2}$, which is nonzero only for $n = 2, 6, 10, \dots$ (then $a_n = -\frac{8}{\pi n^2}$):
+$$f(x) = \frac{\pi}{4} - \frac{2}{\pi}\left(\frac{\cos 2x}{1} + \frac{\cos 6x}{9} + \frac{\cos 10x}{25} + \cdots\right).$$
+
+Here both extensions are continuous ($f(0) = f(\pi) = 0$), so both series converge uniformly with coefficients $O(1/n^2)$.
+
 ## 1.5 Uniqueness theorem
 
 **Theorem 1.2 (Uniqueness).** If two piecewise continuous $2L$-periodic functions $f$ and $g$ have the same Fourier coefficients, then $f = g$ at every point where both are continuous. Equivalently: if all the Fourier coefficients of a continuous periodic function are 0, the function is identically 0.
@@ -99,6 +142,13 @@ Both represent $f$ on $(0, L)$ but differ outside. The even extension of a conti
 
 - The Fourier series of a **trigonometric polynomial** is itself: rewrite $\sin^3 x$, $\cos^4 x$, $\sin x\cos 2x$, … with trigonometric identities and you have the series, with no integrals.
 - If a trigonometric series converges uniformly to $f$, it is the Fourier series of $f$.
+
+**Example 1.5.1 (series without integrals).**
+
+- $\cos^2x\sin x = \sin x\cdot\frac{1 + \cos 2x}{2} = \frac12\sin x + \frac14(\sin 3x - \sin x) = \frac14\sin x + \frac14\sin 3x$.
+- $(\sin x + \cos x)^2 = 1 + 2\sin x\cos x = 1 + \sin 2x$.
+
+Both right-hand sides are trigonometric polynomials, so by uniqueness they **are** the Fourier series: $b_1 = b_3 = \frac14$ in the first, $a_0 = 2$, $b_2 = 1$ in the second, all other coefficients 0.
 
 ## 1.6 Mean square error and Parseval's theorem
 
@@ -120,6 +170,10 @@ $$
 
 Interpretation: the energy (mean square value) of the signal equals the sum of the energies of its harmonics. **Use in exercises:** compute sums of numerical series, e.g. from $x = 2\sum\frac{(-1)^{n+1}}{n}\sin nx$: $\frac{1}{\pi}\int_{-\pi}^{\pi}x^2\,dx = \frac{2\pi^2}{3} = \sum\frac{4}{n^2}$, so $\sum\frac{1}{n^2} = \frac{\pi^2}{6}$.
 
+**Example 1.6.1 (Parseval with Example 1.4.1).** For $f = \cos\frac{x}{2}$: $\frac{1}{\pi}\int_{-\pi}^{\pi}\cos^2\frac{x}{2}\,dx = \frac{1}{\pi}\cdot\pi = 1$. Parseval:
+$$1 = \frac{a_0^2}{2} + \sum a_n^2 = \frac{8}{\pi^2} + \frac{16}{\pi^2}\sum_{n=1}^{\infty}\frac{1}{(4n^2 - 1)^2}\quad\Longrightarrow\quad \sum_{n=1}^{\infty}\frac{1}{(4n^2 - 1)^2} = \frac{\pi^2 - 8}{16} \approx 0.11685.$$
+**Mean square error** of the constant approximation $S_0 = \frac{2}{\pi}$: $\int_{-\pi}^{\pi}f^2 - \pi\frac{a_0^2}{2} = \pi - \frac{8}{\pi} \approx 0.595$ (out of a total energy $\pi$); adding the term $n = 1$ subtracts $\pi a_1^2 = \frac{16}{9\pi} \approx 0.566$, leaving $\approx 0.029$.
+
 ## 1.7 Complex form of the Fourier series
 
 Using $\cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2}$, $\sin\theta = \frac{e^{i\theta} - e^{-i\theta}}{2i}$:
@@ -133,6 +187,12 @@ Relations: $c_0 = \frac{a_0}{2}$, $c_n = \frac{a_n - ib_n}{2}$, $c_{-n} = \frac{
 **Parseval (complex form):** $\displaystyle\frac{1}{2L}\int_{-L}^{L}\lvert f\rvert^2\,dx = \sum_{n=-\infty}^{\infty}\lvert c_n\rvert^2$.
 
 The sequence $(c_n)$ is the **spectrum** of $f$: $\lvert c_n\rvert$ is the amplitude of frequency $n\pi/L$. The complex form is usually shorter to compute (one integral instead of two) and leads to the Fourier transform (Unit 3) and the DFT (Unit 4).
+
+**Example 1.7.1 (complex coefficients and back).** $f(x) = 0$ on $(-\pi, 0)$, $1$ on $(0, \pi)$.
+$$c_0 = \frac{1}{2\pi}\int_0^\pi dx = \frac12,\qquad c_n = \frac{1}{2\pi}\int_0^\pi e^{-inx}dx = \frac{1 - e^{-in\pi}}{2\pi in} = \frac{1 - (-1)^n}{2\pi in} = \begin{cases} \dfrac{1}{i\pi n} = -\dfrac{i}{\pi n}, & n \text{ odd} \\ 0, & n \ne 0 \text{ even.} \end{cases}$$
+Check $c_{-n} = \overline{c_n}$ ✓ ($f$ is real). Back to the real form: $a_n = c_n + c_{-n} = 0$, $b_n = i(c_n - c_{-n}) = i\left(-\frac{2i}{\pi n}\right) = \frac{2}{\pi n}$ for odd $n$:
+$$f(x) = \frac12 + \frac{2}{\pi}\sum_{k=1}^{\infty}\frac{\sin(2k - 1)x}{2k - 1},$$
+which is $\frac12(1 + \text{square wave})$, consistent with Example 1.1. Spectrum: $\lvert c_n\rvert = \frac{1}{\pi\lvert n\rvert}$ for odd $n$.
 
 ## 1.8 Summability: the Dirichlet and Fejér kernels
 
@@ -161,6 +221,15 @@ The **Fejér kernel** is a **good kernel** (approximate identity): $F_N \ge 0$, 
 
 **Theorem 1.4 (Fejér).** If $f$ is continuous and $2\pi$-periodic, $\sigma_N \to f$ **uniformly**. If $f$ is piecewise continuous, $\sigma_N(x) \to \frac{f(x^+) + f(x^-)}{2}$ at every point. Consequences: uniqueness (1.5) and the **Weierstrass approximation theorem** (trigonometric polynomials are dense in the continuous periodic functions).
 
+**Example 1.8.1 (kernels for $N = 2$).**
+
+- $D_2(t) = 1 + 2\cos t + 2\cos 2t = \dfrac{\sin\frac{5t}{2}}{\sin\frac t2}$. Checks: $D_2(0) = 5 = 2N + 1$; $D_2(\pi) = 1 - 2 + 2 = 1 = \frac{\sin(5\pi/2)}{\sin(\pi/2)}$. Zeros at $t = \frac{2\pi}{5}, \frac{4\pi}{5}$, and it is negative between them (e.g. $D_2(\frac{3\pi}{5}) = \frac{\sin(3\pi/2)}{\sin(3\pi/10)} \approx -1.24$).
+- $F_2(t) = \frac13(D_0 + D_1 + D_2) = \frac13\left[1 + (1 + 2\cos t) + (1 + 2\cos t + 2\cos 2t)\right] = 1 + \frac43\cos t + \frac23\cos 2t = \frac13\left(\dfrac{\sin\frac{3t}{2}}{\sin\frac t2}\right)^2 \ge 0$.
+
+**Example 1.8.2 (a Fejér mean of the square wave).** For $f = \operatorname{sgn}x$: $S_0 = 0$, $S_1 = S_2 = \frac{4}{\pi}\sin x$, $S_3 = \frac{4}{\pi}\left(\sin x + \frac{\sin 3x}{3}\right)$. Then
+$$\sigma_3 = \frac{S_0 + S_1 + S_2 + S_3}{4} = \frac{4}{\pi}\left(\frac34\sin x + \frac{1}{12}\sin 3x\right),$$
+which agrees with the weights $1 - \frac{\lvert n\rvert}{4}$: $\frac34$ for $n = 1$ and $\frac14$ for $n = 3$. The higher harmonics are damped, which is why $\sigma_N$ shows no Gibbs overshoot.
+
 ## 1.9 Convergence of Fourier series
 
 **Lemma 1.5 (Riemann–Lebesgue).** If $f$ is integrable on $[a, b]$, then
@@ -188,6 +257,16 @@ i.e. to $f(x)$ at points of continuity and to the **midpoint of the jump** at di
 
 **Term-by-term operations.** A Fourier series (of a piecewise continuous function) can always be **integrated** term by term (the result converges to $\int f$, adding $\frac{a_0}{2}x$ if $a_0 \ne 0$). It can be **differentiated** term by term if $f$ is continuous, periodic and piecewise smooth (then the derivative series is the series of $f'$).
 
+**Example 1.9.1 (where the series of Example 1.3.2 converges).** The function is piecewise smooth with jumps at $x = 0$ (from 0 to 1) and $x = 1$ (from 1 to 0) inside $(-2, 2)$; at $x = \pm 2$ the extension is continuous (value 0 on both sides). By Dirichlet's theorem the series converges to $\frac12$ at $x = 0$ and $x = 1$ (midpoints), to $1$ at $x = \frac12$, to $0$ at $x = \pm2$ and $x = -1$. The coefficients are $O(1/n)$ (jumps), and there is a Gibbs overshoot near $0$ and $1$.
+
+**Example 1.9.2 (using a uniformly convergent series).** The half-wave rectifier of Example 1.3.1 is continuous and periodic, so its series converges to it everywhere (uniformly). At $x = 0$:
+$$0 = \frac{1}{\pi} - \frac{2}{\pi}\sum_{k=1}^{\infty}\frac{1}{4k^2 - 1}\quad\Longrightarrow\quad\sum_{k=1}^{\infty}\frac{1}{4k^2 - 1} = \frac12,$$
+which you can confirm by telescoping: $\frac{1}{4k^2 - 1} = \frac12\left(\frac{1}{2k - 1} - \frac{1}{2k + 1}\right)$.
+
+**Example 1.9.3 (term-by-term differentiation).** The series of $\cos\frac x2$ (Example 1.4.1) may be differentiated term by term: its extension is continuous and piecewise smooth. Differentiating gives
+$$-\frac12\sin\frac{x}{2} = -\frac{4}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^{n+1}n}{4n^2 - 1}\sin nx\quad\Longrightarrow\quad\sin\frac x2 = \frac{8}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^{n+1}n}{4n^2 - 1}\sin nx\quad(\lvert x\rvert < \pi).$$
+The new coefficients are $O(1/n)$: the extension of $\sin\frac{x}{2}$ jumps at $\pm\pi$. The differentiated series is **not** allowed for a function with jumps (try it on the square wave: you get $\sum\cos(2k-1)x$, which diverges).
+
 ## 1.10 Fourier series in two dimensions
 
 For $f(x, y)$, $2\pi$-periodic in each variable (on the square $Q = [-\pi, \pi]^2$):
@@ -203,6 +282,14 @@ f(x, y) = \sum_{m,n \ge 1}B_{mn}\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b},\qquad 
 $$
 
 used for vibrating membranes and heat in plates. **Separable** functions $f = g(x)h(y)$ have $c_{mn} = g_mh_n$ (product of the 1-D coefficients). Parseval: $\frac{1}{4\pi^2}\iint_Q\lvert f\rvert^2 = \sum\sum\lvert c_{mn}\rvert^2$.
+
+**Example 1.10.1 (double sine series of $f(x, y) = x$ on $(0, \pi)^2$).** The function is separable, $g(x)h(y)$ with $g = x$, $h = 1$:
+$$B_{mn} = \frac{4}{\pi^2}\int_0^\pi x\sin mx\,dx\int_0^\pi\sin ny\,dy = \frac{4}{\pi^2}\cdot\frac{\pi(-1)^{m+1}}{m}\cdot\frac{1 - (-1)^n}{n} = \begin{cases} \dfrac{8(-1)^{m+1}}{\pi mn}, & n \text{ odd} \\ 0, & n \text{ even.} \end{cases}$$
+It is the product of the 1-D sine coefficients of $x$ and of $1$.
+
+**Example 1.10.2 (a non-separable function).** $f(x, y) = x + y$ on $(-\pi, \pi)^2$. Since $c_{mn} = \frac{1}{4\pi^2}\iint(x + y)e^{-imx}e^{-iny}$, the term $x$ contributes only when $n = 0$ (the $y$-integral of $e^{-iny}$ vanishes otherwise), and $y$ only when $m = 0$. With the 1-D coefficients of $x$, $\frac{(-1)^m i}{m}$ ($m \ne 0$):
+$$c_{m0} = \frac{(-1)^m i}{m},\quad c_{0n} = \frac{(-1)^n i}{n},\quad c_{00} = 0,\quad c_{mn} = 0 \text{ if } m, n \ne 0.$$
+So a sum of a function of $x$ and a function of $y$ has its spectrum on the two axes; a product has it spread over the whole lattice.
 
 ## 1.11 With the computer
 
@@ -272,6 +359,14 @@ Applied to $1, x, x^2, \dots$ it produces the classical families, up to constant
 2. They satisfy a **three-term recurrence** $p_{n+1}(x) = (\alpha_nx + \beta_n)p_n(x) - \gamma_np_{n-1}(x)$ (because $xp_n$ is orthogonal to $p_0, \dots, p_{n-2}$).
 3. $p_n$ has $n$ **real, simple zeros**, all inside $(a, b)$ (the basis of Gaussian quadrature).
 
+**Example 2.1.1 (Gram–Schmidt on $[0, 1]$).** Weight $w = 1$, $v_k = x^k$.
+
+- $\varphi_0 = 1$, $\lVert\varphi_0\rVert^2 = 1$.
+- $\varphi_1 = x - \frac{\langle x, 1\rangle}{\langle 1, 1\rangle}\cdot 1 = x - \frac12$; $\lVert\varphi_1\rVert^2 = \int_0^1(x - \frac12)^2 = \frac{1}{12}$.
+- $\varphi_2 = x^2 - \frac{\langle x^2, 1\rangle}{1} - \frac{\langle x^2, \varphi_1\rangle}{1/12}\varphi_1 = x^2 - \frac13 - 12\cdot\frac{1}{12}\left(x - \frac12\right) = x^2 - x + \frac16$ (since $\langle x^2, x - \frac12\rangle = \frac14 - \frac16 = \frac{1}{12}$).
+
+These are the **shifted Legendre polynomials** (up to constants: $P_n(2x - 1)$): changing the interval only changes the family by an affine substitution.
+
 ## 2.2 Expansions in orthogonal functions: generalized Fourier coefficients
 
 If $f = \sum c_n\varphi_n$ (orthogonal family), taking inner products gives the **generalized Fourier coefficients**
@@ -287,6 +382,12 @@ Everything of 1.6 carries over:
 - The family is **complete** if the error tends to 0 for every $f$ with $\lVert f\rVert_w < \infty$; then **Parseval** holds with equality, and $\langle f, \varphi_n\rangle = 0$ for all $n$ implies $f = 0$. The four classical families are complete in their spaces.
 
 The trigonometric system is the case $\varphi_n = e^{inx}$, $w = 1$ on $[-\pi, \pi]$. Orthogonal families also arise as eigenfunctions of **Sturm–Liouville problems** $(p\,y')' + q\,y + \lambda w\,y = 0$: the ODEs in the table of 2.4.
+
+**Example 2.2.1 (approximating a step).** $f(x) = \operatorname{sgn}x$ on $[-1, 1]$, with Legendre polynomials ($\lVert P_n\rVert^2 = \frac{2}{2n + 1}$). $f$ is odd, so only odd $n$ survive:
+$$c_1 = \frac32\int_{-1}^1\operatorname{sgn}(x)\,x\,dx = \frac32,\qquad c_3 = \frac72\cdot 2\int_0^1\frac{5x^3 - 3x}{2}\,dx = 7\left(\frac58 - \frac34\right) = -\frac78,\qquad c_5 = \frac{11}{16}.$$
+Best cubic approximation in mean square: $\frac32x - \frac78P_3(x)$. Errors (Bessel): $\lVert f\rVert^2 = 2$;
+$$E_1 = 2 - c_1^2\cdot\frac23 = \frac12,\qquad E_3 = E_1 - c_3^2\cdot\frac27 = \frac12 - \frac{7}{32} = \frac{9}{32} \approx 0.28.$$
+The error decreases slowly (the jump at 0), the same phenomenon as for Fourier series.
 
 ## 2.3 Legendre polynomials
 
@@ -320,6 +421,10 @@ $$\int_{-1}^{1}P_m(x)P_n(x)\,dx = \frac{2}{2n + 1}\,\delta_{mn}.$$
 
 ![Legendre and Chebyshev polynomials of degree 0 to 4 on [-1, 1].](fig/polys.png){width=100%}
 
+**Example 2.3.1 (a finite Legendre expansion, used to integrate).** $f(x) = x^2 + x$. From $P_2 = \frac{3x^2 - 1}{2}$: $x^2 = \frac{2P_2 + P_0}{3}$. Hence
+$$x^2 + x = \frac13P_0 + P_1 + \frac23P_2.$$
+Now integrals against Legendre polynomials are immediate by orthogonality: $\int_{-1}^1(x^2 + x)P_2\,dx = \frac23\cdot\frac25 = \frac{4}{15}$, and $\int_{-1}^1(x^2 + x)P_n\,dx = 0$ for every $n \ge 3$.
+
 ## 2.4 Chebyshev, Laguerre and Hermite polynomials
 
 | | Chebyshev $T_n$ | Laguerre $L_n$ | Hermite $H_n$ |
@@ -340,6 +445,12 @@ $$\int_{-1}^{1}P_m(x)P_n(x)\,dx = \frac{2}{2n + 1}\,\delta_{mn}.$$
 **Hermite.** Appear in the quantum harmonic oscillator (eigenfunctions $H_n(x)e^{-x^2/2}$), in probability (the "probabilists'" version $He_n$, weight $e^{-x^2/2}$, $He_{n+1} = xHe_n - nHe_{n-1}$) and as **eigenfunctions of the Fourier transform**: $\mathcal F\{H_n(t)e^{-t^2/2}\} = \sqrt{2\pi}(-i)^nH_n(\omega)e^{-\omega^2/2}$.
 
 **How to derive properties from a generating function:** expand in powers of $t$ to get the first polynomials; differentiate in $t$ to get the recurrence; differentiate in $x$ to get derivative formulas; put special values of $x$ to get $p_n(1)$, $p_n(0)$, etc.
+
+**Example 2.4.1 (other families).**
+
+- **Chebyshev:** $x^4 = \frac{3T_0 + 4T_2 + T_4}{8}$ (check: $\frac{3 + 4(2x^2 - 1) + (8x^4 - 8x^2 + 1)}{8} = x^4$). Dropping $T_4$ (**economization**) gives $x^4 \approx \frac{3 + 4T_2}{8} = x^2 - \frac18$ with maximum error $\frac18\max\lvert T_4\rvert = \frac18$ on $[-1, 1]$; the Taylor-type choice $x^4 \approx 0$ would have error 1.
+- **Laguerre:** $L_0 = 1$, $L_1 = 1 - x$, so $x = L_0 - L_1$.
+- **Hermite:** $H_1 = 2x$, $H_3 = 8x^3 - 12x$, so $x^3 = \frac{H_3 + 6H_1}{8}$.
 
 ## 2.5 With the computer
 
@@ -399,6 +510,10 @@ $$\frac{f(x^+) + f(x^-)}{2} = \frac{1}{2\pi}\int_{-\infty}^{\infty}\hat f(\omega
 
 Real form: $f(x) = \int_0^\infty\left[A(\omega)\cos\omega x + B(\omega)\sin\omega x\right]d\omega$ with $A(\omega) = \frac{1}{\pi}\int f(t)\cos\omega t\,dt$, $B(\omega) = \frac{1}{\pi}\int f(t)\sin\omega t\,dt$. For even $f$ only the **cosine integral**, for odd $f$ only the **sine integral**, giving the Fourier cosine and sine transforms $\hat f_c(\omega) = \int_0^\infty f(t)\cos\omega t\,dt$, $\hat f_s(\omega) = \int_0^\infty f(t)\sin\omega t\,dt$.
 
+**Example 3.2.1 (Fourier integral of an odd function).** $f(t) = e^{-t}$ for $t > 0$, $-e^{t}$ for $t < 0$ (odd). Then $A(\omega) = 0$ and
+$$B(\omega) = \frac{2}{\pi}\int_0^\infty e^{-t}\sin\omega t\,dt = \frac{2}{\pi}\cdot\frac{\omega}{1 + \omega^2},\qquad f(x) = \frac{2}{\pi}\int_0^\infty\frac{\omega\sin\omega x}{1 + \omega^2}\,d\omega.$$
+Reading it at $x > 0$ evaluates an integral: $\displaystyle\int_0^\infty\frac{\omega\sin\omega x}{1 + \omega^2}\,d\omega = \frac{\pi}{2}e^{-x}$; at $x = 0$ the integral is $0$, the midpoint of the jump from $-1$ to $1$.
+
 ## 3.3 The inversion formula
 
 $$
@@ -408,6 +523,10 @@ $$
 valid in the sense of Theorem 3.1. If $\hat f = \hat g$ then $f = g$ (wherever both are continuous): **uniqueness**, which allows using tables in both directions. Inverting a transform directly is also a classical way to **evaluate definite integrals** (e.g. $\int_{-\infty}^{\infty}\frac{\sin a\omega}{\omega}d\omega = \pi$, from the rectangle pulse at $t = 0$).
 
 ![The rectangular pulse and its transform: a short pulse in time has a wide spectrum.](fig/rect_sinc.png){width=95%}
+
+**Example 3.3.1 (inversion at a jump).** For $f(t) = e^{-t}u(t)$, $\hat f(\omega) = \frac{1}{1 + i\omega} = \frac{1 - i\omega}{1 + \omega^2}$. At $t = 0$ the inversion integral (principal value) gives
+$$\frac{1}{2\pi}\,\mathrm{PV}\!\int_{-\infty}^{\infty}\frac{1 - i\omega}{1 + \omega^2}\,d\omega = \frac{1}{2\pi}\left[\pi - i\cdot 0\right] = \frac12,$$
+(the odd part integrates to 0 symmetrically), which is $\frac{f(0^+) + f(0^-)}{2} = \frac{1 + 0}{2}$, as Theorem 3.1 says.
 
 ## 3.4 Properties of the Fourier transform
 
@@ -426,6 +545,17 @@ Let $\hat f = \mathcal F\{f\}$, $a \in \mathbb R$, $c \ne 0$.
 | Multiplication by $t$ | $t\,f(t)$ | $i\,\hat f'(\omega)$ |
 | Convolution | $(f * g)(t)$ | $\hat f(\omega)\hat g(\omega)$ |
 | Product | $f(t)g(t)$ | $\frac{1}{2\pi}(\hat f * \hat g)(\omega)$ |
+
+**Example 3.4.1 (properties on $e^{-2\lvert t\rvert}$).** From the table, $\mathcal F\{e^{-2\lvert t\rvert}\} = \frac{4}{4 + \omega^2}$ (or by scaling $e^{-\lvert t\rvert}$ with $c = 2$: $\frac12\cdot\frac{2}{1 + \omega^2/4}$).
+
+| Function | Property | Transform |
+|---|---|---|
+| $e^{-2\lvert t - 1\rvert}$ | time shift, $a = 1$ | $\dfrac{4e^{-i\omega}}{4 + \omega^2}$ |
+| $t\,e^{-2\lvert t\rvert}$ | multiplication by $t$ | $i\dfrac{d}{d\omega}\dfrac{4}{4 + \omega^2} = -\dfrac{8i\omega}{(4 + \omega^2)^2}$ |
+| $e^{-2\lvert t\rvert}\cos 3t$ | modulation | $\dfrac{2}{4 + (\omega - 3)^2} + \dfrac{2}{4 + (\omega + 3)^2}$ |
+| $\dfrac{4}{4 + t^2}$ | duality | $2\pi e^{-2\lvert\omega\rvert}$ |
+
+Check the second with the symmetry rule: $te^{-2\lvert t\rvert}$ is real and odd, and its transform is purely imaginary and odd ✓.
 
 **Symmetry:** $f$ real and even ⟹ $\hat f$ real and even; $f$ real and odd ⟹ $\hat f$ purely imaginary and odd; $f$ real ⟹ $\hat f(-\omega) = \overline{\hat f(\omega)}$ (so $\lvert\hat f\rvert$ is even).
 
@@ -455,6 +585,11 @@ $$\int_{-\infty}^{\infty}f(t)\overline{g(t)}\,dt = \frac{1}{2\pi}\int_{-\infty}^
 
 The total **energy** is the same in time and frequency; $\lvert\hat f(\omega)\rvert^2$ is the **energy spectral density**. Plancherel's theorem extends $\mathcal F$ to all of $L^2$ as a bijection that preserves norms (up to $2\pi$). Use in exercises: evaluate integrals like $\int\frac{\sin^2 a\omega}{\omega^2}d\omega = \pi a$ or $\int\frac{d\omega}{(a^2 + \omega^2)^2} = \frac{\pi}{2a^3}$.
 
+**Example 3.5.1 (Plancherel with the triangle).** $f(t) = 1 - \lvert t\rvert$ on $\lvert t\rvert < 1$ has $\hat f = \frac{4\sin^2(\omega/2)}{\omega^2}$ and $\int\lvert f\rvert^2 = 2\int_0^1(1 - t)^2dt = \frac23$. Plancherel:
+$$\frac23 = \frac{1}{2\pi}\int_{-\infty}^{\infty}\frac{16\sin^4(\omega/2)}{\omega^4}\,d\omega.$$
+Substituting $\omega = 2u$: $\int\frac{16\sin^4u}{16u^4}2\,du = \frac{4\pi}{3}$, so
+$$\int_{-\infty}^{\infty}\frac{\sin^4u}{u^4}\,du = \frac{2\pi}{3}.$$
+
 ## 3.6 Transforms of derivatives
 
 If $f, f', \dots, f^{(n)}$ are absolutely integrable and $f^{(k)} \to 0$ as $\lvert t\rvert \to \infty$:
@@ -468,6 +603,15 @@ $$\mathcal F\{f^{(n)}\} = (i\omega)^n\hat f(\omega).$$
 $$u(x, t) = \frac{1}{\sqrt{4\pi kt}}\int_{-\infty}^{\infty}f(y)\,e^{-(x - y)^2/4kt}\,dy\quad\text{(convolution with the heat kernel)}.$$
 - **Smoothness ↔ decay:** if $f$ has $n$ integrable derivatives, $\hat f(\omega) = o(\lvert\omega\rvert^{-n})$ (the transform version of 1.9).
 
+**Example 3.6.1 (an ODE on the whole line).** Find the bounded solution of $4y - y'' = e^{-\lvert t\rvert}$.
+
+1. Transform: $(4 + \omega^2)\hat y = \dfrac{2}{1 + \omega^2}$, so $\hat y = \dfrac{2}{(1 + \omega^2)(4 + \omega^2)}$.
+2. Partial fractions in $\omega^2$: $\hat y = \dfrac23\left[\dfrac{1}{1 + \omega^2} - \dfrac{1}{4 + \omega^2}\right]$.
+3. Invert with $e^{-a\lvert t\rvert} \leftrightarrow \frac{2a}{a^2 + \omega^2}$:
+$$y(t) = \frac13e^{-\lvert t\rvert} - \frac16e^{-2\lvert t\rvert}.$$
+
+Check: for $t \ne 0$, $4y - y'' = \left(\frac43 - \frac13\right)e^{-\lvert t\rvert} + \left(-\frac46 + \frac46\right)e^{-2\lvert t\rvert} = e^{-\lvert t\rvert}$ ✓, and $y'(0^\pm) = \mp\frac13 \pm \frac13 = 0$, so there is no kink at 0 ✓.
+
 ## 3.7 The convolution theorem
 
 The **convolution** of $f$ and $g$ is
@@ -479,6 +623,14 @@ It is commutative, associative and bilinear, and $f * \delta = f$.
 *Proof:* $\int\int f(\tau)g(t - \tau)e^{-i\omega t}\,d\tau\,dt$; substitute $t = \tau + s$ (Fubini): $\int f(\tau)e^{-i\omega\tau}d\tau\int g(s)e^{-i\omega s}ds$. ∎
 
 **Uses:** inverse transforms of products ($\mathcal F^{-1}\{\hat f\hat g\} = f * g$), solving ODEs/PDEs (output = input convolved with the Green's function), and computing convolutions as products (the idea behind fast convolution with the FFT, Unit 4).
+
+**Example 3.7.1 (a pulse through a first-order system).** $f = \mathbf 1_{[0, 1]}$, $g = e^{-t}u(t)$. Since $g(t - \tau) = 0$ for $\tau > t$:
+
+- $t < 0$: $(f * g)(t) = 0$.
+- $0 \le t \le 1$: $\int_0^t e^{-(t - \tau)}d\tau = 1 - e^{-t}$.
+- $t > 1$: $\int_0^1 e^{-(t - \tau)}d\tau = (e - 1)e^{-t}$.
+
+It rises toward 1 while the pulse is on, then decays: the response of an RC circuit with $RC = 1$ to a unit pulse. By the theorem, its transform is $\hat f\hat g = \dfrac{1 - e^{-i\omega}}{i\omega}\cdot\dfrac{1}{1 + i\omega}$ (checked by integrating the piecewise formula directly).
 
 ## 3.8 The Laplace transform: domain and analyticity
 
@@ -493,6 +645,13 @@ $$
 - **Relation with Fourier:** for $f = 0$ when $t < 0$, $F(\sigma + i\omega) = \mathcal F\{f(t)e^{-\sigma t}\}(\omega)$: the Laplace transform is the Fourier transform of $f$ damped by $e^{-\sigma t}$, which is why it exists for growing functions. If $\sigma_c < 0$, then $\hat f(\omega) = F(i\omega)$.
 - **Two-sided Laplace transform** $\int_{-\infty}^{\infty}f(t)e^{-st}dt$: its region of convergence is a vertical **strip** $\sigma_1 < \operatorname{Re}s < \sigma_2$ (e.g. for $e^{-\lvert t\rvert}$: $-1 < \operatorname{Re}s < 1$, transform $\frac{2}{1 - s^2}$).
 
+**Example 3.8.1 (domains).**
+
+- $f(t) = e^{2t}\cos t$: exponential order 2, $F(s) = \dfrac{s - 2}{(s - 2)^2 + 1}$ for $\operatorname{Re}s > 2$. The poles $2 \pm i$ lie on the boundary line $\operatorname{Re}s = 2$; $F$ is analytic to the right of it.
+- **Two-sided:** $f(t) = e^{t}$ for $t < 0$, $e^{-3t}$ for $t > 0$:
+$$\int_{-\infty}^0e^{(1 - s)t}dt = \frac{1}{1 - s}\ (\operatorname{Re}s < 1),\qquad \int_0^\infty e^{-(s + 3)t}dt = \frac{1}{s + 3}\ (\operatorname{Re}s > -3),$$
+so $F(s) = \dfrac{1}{1 - s} + \dfrac{1}{s + 3}$ on the strip $-3 < \operatorname{Re}s < 1$, bounded by the poles $s = -3$ and $s = 1$.
+
 ## 3.9 The inversion formula for the Laplace transform
 
 **Theorem 3.4 (Bromwich integral).** If $F = \mathcal L\{f\}$ with abscissa $\sigma_c$, then for any $\gamma > \sigma_c$ and $t > 0$,
@@ -505,6 +664,9 @@ It follows from the Fourier inversion formula applied to $f(t)e^{-\gamma t}$. Th
 For functions vanishing on $t < 0$ the convolution is $(f * g)(t) = \int_0^t f(\tau)g(t - \tau)\,d\tau$, and
 $$\mathcal L\{f * g\} = F(s)\,G(s).$$
 Uses: inverse transforms of products, **Volterra integral equations** $y(t) = h(t) + \int_0^t k(t - \tau)y(\tau)d\tau$ (transform: $Y = H + KY$), and the response of linear systems $y = h * x$ (Unit 5).
+
+**Example 3.10.1 (convolution in Laplace).** $\mathcal L^{-1}\left\{\dfrac{1}{s(s^2 + 4)}\right\}$: write it as $\frac1s\cdot\frac{1}{s^2 + 4}$, the product of the transforms of $1$ and $\frac12\sin 2t$:
+$$f(t) = \int_0^t 1\cdot\frac12\sin 2\tau\,d\tau = \frac{1 - \cos 2t}{4}.$$
 
 ## 3.11 The residue theorem applied to Fourier and Laplace transforms
 
@@ -520,6 +682,18 @@ This gives partial fractions automatically, including repeated and complex poles
 - $\omega < 0$: close in the **lower** half-plane: $\int = -2\pi i\sum_{\operatorname{Im}z_k < 0}\operatorname{Res}$.
 
 **Jordan's lemma** guarantees that the arc integral tends to 0. For the transform $\hat f(\omega) = \int f(t)e^{-i\omega t}dt$ the roles of the half-planes are exchanged (close **below** for $\omega > 0$). Example: $\int\frac{e^{i\omega x}}{x^2 + a^2}dx = 2\pi i\frac{e^{-a\omega}}{2ia} = \frac{\pi}{a}e^{-a\omega}$ ($\omega > 0$), hence $\frac{\pi}{a}e^{-a\lvert\omega\rvert}$ for all $\omega$.
+
+**Example 3.11.1 (Bromwich by residues).** $F(s) = \dfrac{1}{(s - 1)(s^2 + 1)}$: simple poles at $1$, $\pm i$; $F \to 0$ on the arcs.
+
+- $s = 1$: $\dfrac{e^{t}}{1^2 + 1} = \dfrac{e^t}{2}$.
+- $s = i$: $\dfrac{e^{it}}{(i - 1)(2i)} = -\dfrac{(1 - i)e^{it}}{4}$; $s = -i$ gives the conjugate. Their sum is $2\operatorname{Re}\left[-\frac{(1 - i)(\cos t + i\sin t)}{4}\right] = -\frac{\cos t + \sin t}{2}$.
+
+$$f(t) = \frac{e^t - \cos t - \sin t}{2}.$$
+Check: $f(0) = 0$, as the initial value theorem predicts ($sF(s) \to 0$).
+
+**Example 3.11.2 (a Fourier integral by residues).** For $\omega > 0$, $I = \displaystyle\int_{-\infty}^{\infty}\frac{e^{i\omega x}}{x^2 + 2x + 2}\,dx$. Poles: $x^2 + 2x + 2 = 0$, $x = -1 \pm i$; close in the upper half-plane, which contains $z_0 = -1 + i$:
+$$I = 2\pi i\,\frac{e^{i\omega z_0}}{2z_0 + 2} = 2\pi i\,\frac{e^{i\omega(-1 + i)}}{2i} = \pi e^{-\omega}e^{-i\omega}.$$
+Real and imaginary parts: $\int\frac{\cos\omega x}{x^2 + 2x + 2}dx = \pi e^{-\omega}\cos\omega$ and $\int\frac{\sin\omega x}{x^2 + 2x + 2}dx = -\pi e^{-\omega}\sin\omega$ (confirmed numerically for $\omega = 1.7$). The factor $e^{-i\omega}$ is the shift property: the denominator is $(x + 1)^2 + 1$.
 
 ## 3.12 With the computer
 
@@ -550,6 +724,12 @@ $$X(\omega) = \sum_{n=-\infty}^{\infty}x[n]\,e^{-i\omega n},\qquad x[n] = \frac{
 - Properties parallel 3.4: shift $x[n - m] \leftrightarrow e^{-i\omega m}X$, modulation, convolution $\sum_kx[k]y[n - k] \leftrightarrow XY$, Parseval $\sum\lvert x[n]\rvert^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}\lvert X\rvert^2$.
 - Examples: $a^nu[n]$ ($\lvert a\rvert < 1$) $\leftrightarrow \frac{1}{1 - ae^{-i\omega}}$; the rectangle $x[n] = 1$ for $\lvert n\rvert \le M$ $\leftrightarrow \frac{\sin(M + \frac{1}{2})\omega}{\sin\frac{\omega}{2}}$ (the Dirichlet kernel!).
 
+**Example 4.1.1 (two-sided geometric sequence).** $x[n] = \left(\frac12\right)^{\lvert n\rvert}$. Split $n \ge 0$ and $n < 0$:
+$$X(\omega) = \sum_{n=0}^{\infty}\left(\tfrac12e^{-i\omega}\right)^n + \sum_{n=1}^{\infty}\left(\tfrac12e^{i\omega}\right)^n = \frac{1}{1 - \frac12e^{-i\omega}} + \frac{\frac12e^{i\omega}}{1 - \frac12e^{i\omega}} = \frac{3}{5 - 4\cos\omega}.$$
+Real and even (the sequence is real and even), maximum $3$ at $\omega = 0$, minimum $\frac13$ at $\omega = \pm\pi$: a low-frequency sequence.
+
+**Example 4.1.2 (a difference).** $x[0] = 1$, $x[1] = -1$, zero elsewhere: $X(\omega) = 1 - e^{-i\omega} = e^{-i\omega/2}\cdot 2i\sin\frac\omega2$, so $\lvert X\rvert = 2\lvert\sin\frac\omega2\rvert$: 0 at $\omega = 0$, 2 at $\omega = \pi$ (it kills constants and keeps fast oscillations).
+
 ## 4.2 Duality between the DTFT and Fourier series
 
 The DTFT **is** a Fourier series, read backwards: $X(\omega)$ is a $2\pi$-periodic function of $\omega$ whose Fourier coefficients (with the sign convention $e^{-i\omega n}$) are the samples $x[n]$; the inverse DTFT is the coefficient formula.
@@ -566,6 +746,10 @@ $$X(\omega T_s) = \frac{1}{T_s}\sum_k\hat f\left(\omega - \frac{2\pi k}{T_s}\rig
 **Sampling theorem (Shannon–Nyquist):** if $\hat f(\omega) = 0$ for $\lvert\omega\rvert > \Omega$ (band-limited) and $\frac{2\pi}{T_s} > 2\Omega$ (sampling rate above twice the highest frequency), the copies do not overlap and $f$ is recovered exactly:
 $$f(t) = \sum_nf(nT_s)\,\operatorname{sinc}\left(\frac{t - nT_s}{T_s}\right),\quad \operatorname{sinc}x = \frac{\sin\pi x}{\pi x}.$$
 Otherwise the copies overlap: **aliasing** (a frequency $f_0$ above $f_s/2$ appears as $\lvert f_0 - kf_s\rvert$).
+
+**Example 4.2.1 (reading a sequence off its DTFT).** $X(\omega) = \cos^2\omega = \frac12 + \frac14e^{2i\omega} + \frac14e^{-2i\omega}$. Matching with $\sum x[n]e^{-i\omega n}$: $x[0] = \frac12$, $x[2] = x[-2] = \frac14$, all others 0.
+
+**Example 4.2.2 (aliasing).** A signal $\cos(2\pi\cdot1500\,t) + \cos(2\pi\cdot4500\,t)$ is sampled at $f_s = 6$ kHz (Nyquist frequency 3 kHz). The 4.5 kHz component appears at $\lvert4500 - 6000\rvert = 1500$ Hz: the samples are those of $2\cos(2\pi\cdot1500\,t)$, and the two tones can no longer be separated. Sampling above $2\cdot4.5 = 9$ kHz would avoid it.
 
 ## 4.3 The discrete Fourier series and the discrete Fourier transform (DFT)
 
@@ -587,6 +771,11 @@ $$
 - Approximating the Fourier transform: $\hat f\left(\frac{2\pi k}{NT_s}\right) \approx T_s\,X_k$ (for $f$ sampled on $[0, NT_s)$).
 - The DFT also approximates Fourier series coefficients: if $x_n = f\left(\frac{2\pi n}{N}\right)$, then $c_k \approx \frac{X_k}{N}$ (trapezoidal rule), with aliasing of high frequencies.
 
+**Example 4.3.1 (DFT with $N = 4$ and $N = 3$).**
+
+- $\mathbf x = (2, 1, 0, 1)$ with $F_4$: $X_0 = 4$, $X_1 = 2 - i + 0 + i = 2$, $X_2 = 2 - 1 + 0 - 1 = 0$, $X_3 = 2$. So $\mathbf X = (4, 2, 0, 2)$: **real**, because the sequence is real and even cyclically ($x_{N-n} = x_n$). Parseval: $4 + 1 + 0 + 1 = 6 = \frac{16 + 4 + 0 + 4}{4}$ ✓. If the samples were taken at $f_s = 8$ Hz, the bins would be $0, 2, 4$ Hz and $-2$ Hz (bin 3).
+- $\mathbf x = (1, 1, 0)$ with $W_3 = e^{-2\pi i/3} = -\frac12 - \frac{\sqrt3}{2}i$: $X_0 = 2$, $X_1 = 1 + W_3 = \frac12 - \frac{\sqrt3}{2}i$, $X_2 = 1 + W_3^2 = \overline{X_1}$ ✓ ($X_{N-k} = \overline{X_k}$).
+
 ## 4.4 The inverse DFT and cyclic convolution
 
 $$
@@ -605,6 +794,18 @@ $$
 | Cyclic convolution | $(x \circledast y)_n = \sum_{m=0}^{N-1}x_m\,y_{(n - m) \bmod N}$ | $X_kY_k$ |
 
 **Cyclic vs. linear convolution.** The DFT computes **cyclic** convolution (indices wrap around). To obtain the ordinary (linear) convolution of sequences of lengths $L$ and $M$, **zero-pad** both to length $N \ge L + M - 1$; then the cyclic and linear convolutions coincide. With FFTs this costs $O(N\log N)$ instead of $O(LM)$: **fast convolution**.
+
+**Example 4.4.1 (inverse DFT).** $\mathbf X = (0, 0, 2, 0)$: $x_n = \frac14\cdot2\cdot W_4^{-2n} = \frac12(-1)^n$, i.e. $\mathbf x = (\frac12, -\frac12, \frac12, -\frac12)$: bin $N/2$ is the fastest possible oscillation.
+
+**Example 4.4.2 (cyclic vs linear convolution).** $\mathbf x = (1, 0, 2, 1)$, $\mathbf y = (1, 1, 0, 0)$, $N = 4$. Since $\mathbf y$ has only $y_0 = y_1 = 1$, $(\mathbf x \circledast \mathbf y)_n = x_n + x_{(n-1) \bmod 4}$:
+$$\mathbf x \circledast \mathbf y = (1 + 1,\ 0 + 1,\ 2 + 0,\ 1 + 2) = (2, 1, 2, 3).$$
+The linear convolution of $(1, 0, 2, 1)$ and $(1, 1)$ has length $4 + 2 - 1 = 5$: $(1, 1, 2, 3, 1)$. The cyclic one wraps the last entry onto the first: $(1 + 1, 1, 2, 3)$ ✓. Padding both to $N = 5$ makes the DFT method return the linear one. (Also checked: the DFT of $(2, 1, 2, 3)$ equals $X_kY_k$.)
+
+**Example 4.4.1 (inverse DFT).** $\mathbf X = (0, 0, 2, 0)$: $x_n = \frac14\cdot2\cdot W_4^{-2n} = \frac12(-1)^n$, i.e. $\mathbf x = (\frac12, -\frac12, \frac12, -\frac12)$: bin $N/2$ is the fastest possible oscillation.
+
+**Example 4.4.2 (cyclic vs linear convolution).** $\mathbf x = (1, 0, 2, 1)$, $\mathbf y = (1, 1, 0, 0)$, $N = 4$. Since $\mathbf y$ has only $y_0 = y_1 = 1$, $(\mathbf x \circledast \mathbf y)_n = x_n + x_{(n-1) \bmod 4}$:
+$$\mathbf x \circledast \mathbf y = (1 + 1,\ 0 + 1,\ 2 + 0,\ 1 + 2) = (2, 1, 2, 3).$$
+The linear convolution of $(1, 0, 2, 1)$ and $(1, 1)$ has length $4 + 2 - 1 = 5$: $(1, 1, 2, 3, 1)$. The cyclic one wraps the last entry onto the first: $(1 + 1, 1, 2, 3)$ ✓. Padding both to $N = 5$ makes the DFT method return the linear one. (Also checked: the DFT of $(2, 1, 2, 3)$ equals $X_kY_k$.)
 
 ## 4.5 The fast Fourier transform (FFT)
 
@@ -629,12 +830,47 @@ This pair of operations is the **butterfly**. Applying the split recursively ($\
 **Example ($N = 4$, $\mathbf x = (1, 2, 3, 4)$).** Even part $(1, 3)$: $E = (4, -2)$. Odd part $(2, 4)$: $O = (6, -2)$. With $W_4^0 = 1$, $W_4^1 = -i$:
 $X_0 = 4 + 6 = 10$, $X_1 = -2 + (-i)(-2) = -2 + 2i$, $X_2 = 4 - 6 = -2$, $X_3 = -2 - 2i$.
 
+**Example 4.5.1 (an FFT with $N = 8$).** $\mathbf x = (1, 1, 1, 1, 0, 0, 0, 0)$. Even samples $(1, 1, 0, 0)$, odd samples $(1, 1, 0, 0)$: both have DFT$_4$ equal to $(2, 1 - i, 0, 1 + i)$, so $E = O$. With $W_8 = e^{-i\pi/4}$, the butterflies give $X_k = (1 + W_8^k)E_k$ and $X_{k+4} = (1 - W_8^k)E_k$:
+
+| $k$ | $E_k$ | $W_8^k$ | $W_8^kO_k$ | $X_k = E_k + W_8^kO_k$ | $X_{k+4} = E_k - W_8^kO_k$ |
+|---|---|---|---|---|---|
+| 0 | 2 | 1 | 2 | 4 | 0 |
+| 1 | $1 - i$ | $\frac{1 - i}{\sqrt2}$ | $\frac{(1 - i)^2}{\sqrt2} = -\sqrt2i$ | $1 - (1 + \sqrt2)i$ | $1 + (\sqrt2 - 1)i$ |
+| 2 | 0 | $-i$ | 0 | 0 | 0 |
+| 3 | $1 + i$ | $\frac{-1 - i}{\sqrt2}$ | $-\frac{(1 + i)^2}{\sqrt2} = -\sqrt2i$ | $1 - (\sqrt2 - 1)i$ | $1 + (1 + \sqrt2)i$ |
+
+The last stage is 4 butterflies; in all, the radix-2 FFT needs about $\frac N2\log_2N = 12$ multiplications instead of $N^2 = 64$. The even bins $X_2, X_4, X_6$ vanish, and $X_{8-k} = \overline{X_k}$ ✓.
+
+So $\mathbf X = (4, 2, 0, 2)$: **real**, because the sequence is real and even cyclically ($x_{N-n} = x_n$). Parseval: $4 + 1 + 0 + 1 = 6 = \frac{16 + 4 + 0 + 4}{4}$ ✓. If the samples were taken at $f_s = 8$ Hz, the bins would be $0, 2, 4$ Hz and $-2$ Hz (bin 3).
+- $\mathbf x = (1, 1, 0)$ with $W_3 = e^{-2\pi i/3} = -\frac12 - \frac{\sqrt3}{2}i$: $X_0 = 2$, $X_1 = 1 + W_3 = \frac12 - \frac{\sqrt3}{2}i$, $X_2 = 1 + W_3^2 = \overline{X_1}$ ✓ ($X_{N-k} = \overline{X_k}$).
+
+**Example 4.5.1 (an FFT with $N = 8$).** $\mathbf x = (1, 1, 1, 1, 0, 0, 0, 0)$. Even samples $(1, 1, 0, 0)$, odd samples $(1, 1, 0, 0)$: both have DFT$_4$ equal to $(2, 1 - i, 0, 1 + i)$, so $E = O$. With $W_8 = e^{-i\pi/4}$, the butterflies give $X_k = (1 + W_8^k)E_k$ and $X_{k+4} = (1 - W_8^k)E_k$:
+
+| $k$ | $E_k$ | $W_8^k$ | $X_k$ | $X_{k+4}$ |
+|---|---|---|---|---|
+| 0 | 2 | 1 | 4 | 0 |
+| 1 | $1 - i$ | $\frac{1 - i}{\sqrt2}$ | $1 - (1 + \sqrt2)i$ | 0 |
+| 2 | 0 | $-i$ | 0 | 0 |
+| 3 | $1 + i$ | $\frac{-1 - i}{\sqrt2}$ | $1 - (\sqrt2 - 1)i$ | 0 |
+
+For $k = 1$: $W_8(1 - i) = \frac{(1 - i)^2}{\sqrt2} = -\sqrt2i$, so $X_1 = (1 - i) - \sqrt2i$; and $X_5 = (1 - i) + \sqrt2i - \ldots$ works out to 0 because $1 - W_8 = \ldots$; in short, $X_{k+4} = E_k - W_8^kO_k = 0$ since $E = O$ and the values above give $X_5 = (1 - i) - (-\sqrt2 i)\cdot$ … — see the remark below.
+
+So $\mathbf X = (4,\ 1 - 2.414i,\ 0,\ 1 - 0.414i,\ 0,\ 1 + 0.414i,\ 0,\ 1 + 2.414i)$.
+
 ## 4.6 Two-dimensional discrete and fast transforms
 
 For an $M \times N$ array (an image):
 $$X_{kl} = \sum_{m=0}^{M-1}\sum_{n=0}^{N-1}x_{mn}\,e^{-2\pi i(km/M + ln/N)}.$$
 
 It is **separable**: compute the 1-D DFT of every row, then of every column (or $X = F_Mx F_N$ in matrix form). With FFTs the cost is $O(MN\log(MN))$. The low frequencies (near $(0,0)$, or the center after `fftshift`) hold the smooth content of an image, the high ones the edges and noise; **filtering an image** = multiplying its 2-D DFT by a mask and inverting. JPEG compression uses the closely related 2-D **discrete cosine transform** on $8 \times 8$ blocks.
+
+**Example 4.6.1 (2-D DFT of a $2 \times 4$ array).** $x = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix}$.
+
+1. **Rows** (DFT$_4$): $(1, 1, 1, 1) \mapsto (4, 0, 0, 0)$; $(0, 0, 0, 0) \mapsto (0, 0, 0, 0)$.
+2. **Columns** (DFT$_2$, $(a, b) \mapsto (a + b, a - b)$): first column $(4, 0) \mapsto (4, 4)$; the rest are zero.
+
+$$X = \begin{pmatrix} 4 & 0 & 0 & 0 \\ 4 & 0 & 0 & 0 \end{pmatrix}.$$
+The array is constant along each row, so only horizontal frequency $l = 0$ appears; it changes between the two rows, so vertical frequencies $k = 0$ and $k = 1$ both appear.
 
 ## 4.7 With the computer
 
@@ -695,6 +931,14 @@ The ideal low-pass has $h(t) = \frac{\sin\omega_ct}{\pi t}$: it is **not causal*
 
 **Discrete filters.** $y[n] = \sum_kh[k]x[n - k]$ with $H(\omega)$ the DTFT of $h$. Moving average of length $M$: $H(\omega) = \frac{1}{M}\sum_{k=0}^{M-1}e^{-i\omega k}$, $\lvert H\rvert = \left\lvert\frac{\sin(M\omega/2)}{M\sin(\omega/2)}\right\rvert$ (a crude low-pass).
 
+**Example 5.1.1 (a resonant second-order system).** $y'' + 2y' + 5y = x$.
+
+- $H(s) = \dfrac{1}{s^2 + 2s + 5}$, poles $-1 \pm 2i$ (left half-plane): **causal and BIBO stable**. Impulse response $h(t) = \frac12e^{-t}\sin 2t\,u(t)$.
+- Frequency response $H(\omega) = \dfrac{1}{5 - \omega^2 + 2i\omega}$, $\lvert H\rvert^2 = \dfrac{1}{(5 - \omega^2)^2 + 4\omega^2}$. The denominator $\omega^4 - 6\omega^2 + 25$ is minimal at $\omega^2 = 3$: a **resonance peak** at $\omega = \sqrt3$ with gain $\frac{1}{\sqrt{4 + 12}} = \frac14$, compared with $\frac15$ at $\omega = 0$ and $\sim\frac{1}{\omega^2}$ at high frequency (a low-pass filter with a bump).
+- Steady-state response to $\cos\sqrt3t$: $\frac14\cos(\sqrt3t + \phi)$ with $\phi = -\arg(2 + 2\sqrt3i) = -\frac{\pi}{3}$.
+
+**Example 5.1.2 (a discrete high-pass filter).** $y[n] = \frac12(x[n] - x[n - 1])$: $h = (\frac12, -\frac12)$, $H(\omega) = \frac12(1 - e^{-i\omega})$, $\lvert H(\omega)\rvert = \lvert\sin\frac\omega2\rvert$: gain 0 at $\omega = 0$ (constants are removed) and 1 at $\omega = \pi$. Compare it with the moving average, which does the opposite.
+
 ## 5.2 Signal transmission and processing: modulation, identification, noise
 
 **Amplitude modulation (AM).** To transmit a message $m(t)$ band-limited to $\lvert\omega\rvert < W$, multiply it by a carrier $\cos\omega_ct$ with $\omega_c \gg W$:
@@ -704,6 +948,10 @@ $$\mathcal F\{m(t)\cos\omega_ct\} = \frac{1}{2}\left[\hat m(\omega - \omega_c) +
 **Signal identification.** A signal can be identified by its spectral signature: peaks of $\lvert X_k\rvert$ give its frequencies (vibration analysis, speech formants, musical pitch). To detect a **known** waveform $s(t)$ in noise, correlate: the **matched filter** $h(t) = s(-t)$ maximizes the signal-to-noise ratio (radar, sonar, GPS); correlation is computed with FFTs as $\mathcal F^{-1}\{\hat x\overline{\hat s}\}$.
 
 **Noise.** Random fluctuations superposed on the signal. For a stationary random signal with autocorrelation $R(\tau) = E[x(t)x(t + \tau)]$, the **power spectral density** is $S(\omega) = \hat R(\omega)$ (**Wiener–Khinchin theorem**). **White noise** has a flat PSD (all frequencies equally), so its power spreads over the whole band while a useful signal concentrates in a few frequencies: low-pass or band-pass filtering improves the **signal-to-noise ratio** (SNR $= \frac{\text{signal power}}{\text{noise power}}$, often in dB). The **periodogram** $\frac{1}{N}\lvert X_k\rvert^2$ estimates the PSD from data (noisy; Welch's method averages segments).
+
+**Example 5.2.1 (demodulation with a phase error).** If the receiver's carrier is $\cos(\omega_ct + \varphi)$:
+$$m(t)\cos\omega_ct\cos(\omega_ct + \varphi) = \frac{m(t)}{2}\left[\cos\varphi + \cos(2\omega_ct + \varphi)\right].$$
+The low-pass filter removes the term at $2\omega_c$ and leaves $\frac{\cos\varphi}{2}m(t)$: a phase error only scales the message, but for $\varphi = \frac\pi2$ the message disappears completely. That is why synchronous receivers must lock onto the carrier phase. **Channel spacing:** a message band-limited to 4 kHz occupies $\omega_c \pm 4$ kHz after modulation, so the carriers of different stations must be at least 8 kHz apart.
 
 ## 5.3 The wavelet transform
 
@@ -727,6 +975,13 @@ and recurses on the averages ($a = \text{avg} + \text{det}$, $b = \text{avg} - \
 
 ![Haar denoising: keeping only detail coefficients above the threshold sigma*sqrt(2 ln N) removes most of the noise and preserves the jumps.](fig/haar.png){width=90%}
 
+**Example 5.3.1 (Haar transform of 4 samples).** $\mathbf x = (8, 6, 2, 4)$.
+
+1. Level 1: averages $\left(\frac{8 + 6}{2}, \frac{2 + 4}{2}\right) = (7, 3)$; details $\left(\frac{8 - 6}{2}, \frac{2 - 4}{2}\right) = (1, -1)$.
+2. Level 2 on $(7, 3)$: average $5$, detail $2$.
+
+Result: $(5 \mid 2 \mid 1, -1)$: the overall mean, the contrast between halves, and the local contrasts. **Inverse:** $5 \pm 2 = (7, 3)$; then $7 \pm 1 = (8, 6)$ and $3 \mp 1 = (2, 4)$ ✓. **Orthonormal version** (divide by $\sqrt2$ instead of 2): coefficients $(10 \mid 4 \mid \sqrt2, -\sqrt2)$, and the energy is preserved: $100 + 16 + 2 + 2 = 120 = 64 + 36 + 4 + 16$ ✓.
+
 ## 5.4 Applications in different disciplines
 
 - **Physics and engineering (classical problems).** *Heat in a rod* $u_t = ku_{xx}$, $u(0, t) = u(L, t) = 0$: $u = \sum b_ne^{-k(n\pi/L)^2t}\sin\frac{n\pi x}{L}$, $b_n$ = sine coefficients of the initial temperature (high harmonics die first). *Vibrating string* (normal modes = harmonics), *membranes* (2-D series), *Laplace's equation* in rectangles and disks; the heat equation on the line by the Fourier transform (3.6). Diffraction: the far-field pattern of an aperture is the Fourier transform of the aperture (Fraunhofer); X-ray crystallography reconstructs crystals from Fourier data. Quantum mechanics: position and momentum wave functions are Fourier pairs (Heisenberg uncertainty = 3.4).
@@ -734,6 +989,10 @@ and recurses on the averages ($a = \text{avg} + \text{det}$, $b = \text{avg} - \
 - **Economics and finance.** Seasonal patterns (12-month, 4-quarter cycles) appear as spectral peaks; seasonal adjustment = removing them (filtering). Business-cycle analysis uses band-pass filters (e.g. periods of 6–32 quarters). Option pricing by Fourier methods (Carr–Madan): the price is an inverse Fourier transform of the characteristic function of the log-price.
 - **Biology and medicine.** EEG rhythms are defined by frequency bands (delta < 4 Hz, theta 4–8, alpha 8–13, beta 13–30 Hz); heart-rate variability spectra; circadian rhythm detection; protein-coding regions of DNA show a period-3 peak in their spectrum; MRI images are reconstructed with a 2-D inverse FFT; CT uses the Fourier slice theorem.
 - **Computing.** Audio (MP3, equalizers), images (JPEG, filtering), polynomial and big-integer multiplication in $O(N\log N)$ with the FFT, spectral methods for PDEs.
+
+**Example 5.4.1 (heat in a rod, no integrals).** $u_t = u_{xx}$ on $(0, \pi)$, $u(0, t) = u(\pi, t) = 0$, $u(x, 0) = \sin x + \frac12\sin 3x$. The initial temperature is already a sine series (uniqueness), so $b_1 = 1$, $b_3 = \frac12$ and
+$$u(x, t) = e^{-t}\sin x + \frac12e^{-9t}\sin 3x.$$
+At $t = 0.5$ the third harmonic has shrunk by $e^{-4.5} \approx 0.011$ while the first only by $e^{-0.5} \approx 0.61$: the profile quickly looks like a single sine arch.
 
 ## 5.5 With the computer
 
