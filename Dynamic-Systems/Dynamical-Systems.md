@@ -25,6 +25,8 @@
 
 ---
 
+> **Worked examples** are numbered by section (Example 3.3.2 is the second example of Section 3.3), so the numbers of definitions and theorems do not change. The examples that were already in the notes (2.1, 2.3, 4.3, and the loan and Fibonacci examples) keep their places. No new example repeats a problem of the exercise file.
+
 ## **1.1 The concept of a dynamical system**
 
 A **dynamical system** consists of
@@ -68,6 +70,14 @@ $$
 
 Any ODE of order $n$ is a first-order system of dimension $n$ ($x_1 = x$, $x_2 = \dot x$, …), and a non-autonomous system in $\mathbb R^n$ becomes autonomous in $\mathbb R^{n+1}$ by adding $\dot t = 1$.
 
+### **Example 1.3.1 (classifying)**
+
+1. $\ddot x + 0.2\dot x + x^3 = \cos t$ (forced Duffing oscillator): continuous; **non-autonomous** ($\cos t$); nonlinear ($x^3$); order 2, so dimension 2 with $x_1 = x$, $x_2 = \dot x$:
+$$\dot x_1 = x_2,\qquad \dot x_2 = -0.2x_2 - x_1^3 + \cos t.$$
+   Adding $x_3 = t$ ($\dot x_3 = 1$) makes it autonomous of dimension 3.
+2. $x_{n+1} = x_n + 0.1\sin x_n$: discrete, autonomous, nonlinear, dimension 1.
+3. $\mathbf x_{n+1} = \begin{pmatrix} 0 & 2 \\ 0.5 & 0 \end{pmatrix}\mathbf x_n + \begin{pmatrix} 1 \\ 0 \end{pmatrix}$: discrete, autonomous, linear (affine), dimension 2.
+
 ## **1.4 State space and trajectories**
 
 - A **solution** (solution curve) is a function $t \mapsto \mathbf x(t)$; its graph lives in $T \times X$.
@@ -76,6 +86,14 @@ Any ODE of order $n$ is a first-order system of dimension $n$ ($x_1 = x$, $x_2 =
 - **Equilibrium** (fixed point): $\mathbf f(\mathbf x^*) = \mathbf 0$ (continuous) or $\mathbf f(\mathbf x^*) = \mathbf x^*$ (discrete); its orbit is a single point.
 - **Periodic orbit:** $\varphi_T(\mathbf x_0) = \mathbf x_0$ for some $T > 0$; a closed curve (continuous) or a finite cycle of points (discrete).
 - For autonomous ODEs with $\mathbf f$ of class $C^1$, **orbits never cross**: through each point passes exactly one orbit (existence and uniqueness).
+
+### **Example 1.4.1 (solution curve vs. orbit)**
+
+$\ddot x + 4x = 0$ becomes $\dot x = y$, $\dot y = -4x$. With $\mathbf x_0 = (1, 0)$ the solution is $x = \cos 2t$, $y = -2\sin 2t$.
+
+- **Solution curve:** the helix $t \mapsto (t, \cos 2t, -2\sin 2t)$ in $(t, x, y)$ space.
+- **Orbit:** its projection on the $(x, y)$ plane: $x^2 + \frac{y^2}{4} = \cos^2 2t + \sin^2 2t = 1$, an **ellipse**, run clockwise (at $(1, 0)$ the velocity is $(0, -4)$, pointing down). It is a **periodic orbit** of period $\pi$.
+- Every orbit is an ellipse $4x^2 + y^2 = C$ (because $\frac{d}{dt}(4x^2 + y^2) = 8x\dot x + 2y\dot y = 8xy - 8xy = 0$), and the only equilibrium is the origin. Different ellipses never cross.
 
 ## **1.5 Methods for analyzing dynamical systems**
 
@@ -137,6 +155,21 @@ Let $f \in C^1$ and $f(x^*) = 0$. The equilibrium is **hyperbolic** if $f'(x^*) 
 
 If $f'(x^*) = 0$ (**non-hyperbolic**) the test is inconclusive: study the **sign of $f$** on both sides. Examples: $\dot x = -x^3$ (stable), $\dot x = x^3$ (unstable), $\dot x = x^2$ (semistable).
 
+### **Example 2.2.1 (criterion and a non-hyperbolic case)**
+
+$\dot x = x(x - 1)^2$. Equilibria: $x = 0$ and $x = 1$. $f'(x) = (x - 1)^2 + 2x(x - 1)$.
+
+- $f'(0) = 1 > 0$: $x = 0$ is **unstable** (hyperbolic).
+- $f'(1) = 0$: the criterion is **inconclusive**. Sign of $f$ near 1: $(x - 1)^2 \ge 0$ and $x > 0$, so $f > 0$ on both sides of 1. Arrows point right on both sides: orbits arrive at 1 from the left and leave it to the right → **semistable**.
+
+### **Example 2.2.2 (isoclines)**
+
+$\dot x = t + x$. The isocline of slope $c$ is $t + x = c$, i.e. the line $x = c - t$, of slope $-1$.
+
+- $c = 0$ (nullcline): $x = -t$. Above it ($x > -t$) solutions increase, below they decrease.
+- $c = -1$: the line $x = -1 - t$ has slope $-1$, exactly the slope the field prescribes on it, so **this isocline is a solution**.
+- Solving (linear): $x = Ce^{t} - t - 1$. Every other solution separates from $x = -1 - t$ exponentially ($Ce^t$): that straight-line solution is unstable.
+
 ## **2.3 Phase line and phase portrait**
 
 **Algorithm (phase line)**
@@ -154,6 +187,25 @@ If $f'(x^*) = 0$ (**non-hyperbolic**) the test is inconclusive: study the **sign
 - $h > \frac{1}{4}$: no equilibria; $\dot x < 0$ always: extinction.
 
 The qualitative change at $h = \frac{1}{4}$ is a **bifurcation** (saddle-node: two equilibria collide and disappear).
+
+### **Example 2.3.1 (complete phase line)**
+
+$\dot x = x^2 - x - 2 = (x - 2)(x + 1)$.
+
+1. Equilibria: $x = -1$, $x = 2$.
+2. Signs: $f > 0$ for $x < -1$ and $x > 2$; $f < 0$ for $-1 < x < 2$ (test $x = 0$: $f = -2$).
+3. Phase line: $\rightarrow\ \bullet_{-1}\ \leftarrow\ \circ_{2}\ \rightarrow$. So $-1$ is stable ($f'(-1) = -3$) and $2$ unstable ($f'(2) = 3$).
+4. Solutions: for $x_0 < 2$, $x(t) \to -1$; for $x_0 > 2$, $x(t)$ grows without bound (in fact it blows up in finite time, since $f \sim x^2$). Inflection points where $f'(x) = 2x - 1 = 0$: on the line $x = \tfrac12$, so solutions starting in $(\tfrac12, 2)$ are concave down, then change concavity when they cross $x = \tfrac12$ on their way to $-1$.
+
+### **Example 2.3.2 (pitchfork bifurcation)**
+
+$\dot x = \mu x - x^3 = x(\mu - x^2)$, with parameter $\mu$.
+
+- $\mu < 0$: only $x = 0$, with $f'(0) = \mu < 0$: stable.
+- $\mu = 0$: $\dot x = -x^3$: only $x = 0$, non-hyperbolic but stable (sign of $f$).
+- $\mu > 0$: three equilibria $0, \pm\sqrt\mu$. $f'(0) = \mu > 0$: unstable; $f'(\pm\sqrt\mu) = \mu - 3\mu = -2\mu < 0$: both stable.
+
+At $\mu = 0$ the stable origin splits into two stable branches $x = \pm\sqrt\mu$ and becomes unstable: in the bifurcation diagram ($x$ against $\mu$) the curves look like a pitchfork.
 
 In one dimension there are **no oscillations and no periodic orbits**: a solution is monotone, tends to an equilibrium or to $\pm\infty$.
 
@@ -181,6 +233,15 @@ The **flow** of $\dot x = f(x)$ is the map $\varphi(t, x_0) = \varphi_t(x_0)$ = 
 
 **Geometry:** the flow moves every point of the line along its orbit; the orbits of a 1-D flow are the equilibria and the open intervals between them (and the half-lines to $\pm\infty$).
 
+### **Example 2.4.1 (flow of $\dot x = 1 - x^2$)**
+
+1. Separate: $\int\frac{dx}{1 - x^2} = \operatorname{artanh} x = t + C$ for $\lvert x\rvert < 1$, so $x = \tanh(t + C)$ with $\tanh C = x_0$.
+2. Addition formula $\tanh(a + b) = \frac{\tanh a + \tanh b}{1 + \tanh a\tanh b}$:
+$$\varphi_t(x_0) = \frac{x_0 + \tanh t}{1 + x_0\tanh t}.$$
+   (The same formula holds for $\lvert x_0\rvert \ge 1$: check that it satisfies $\dot x = 1 - x^2$ and $\varphi_0(x_0) = x_0$.)
+3. **Domain:** the denominator vanishes when $\tanh t = -1/x_0$, which happens for some $t > 0$ only if $x_0 < -1$: those solutions blow up to $-\infty$ at $t = \operatorname{artanh}(-1/x_0)$. For $x_0 \ge -1$ the flow exists for all $t \ge 0$.
+4. **Limits:** for $x_0 > -1$, $\varphi_t(x_0) \to \frac{x_0 + 1}{1 + x_0} = 1$: the equilibrium $1$ attracts, $-1$ repels (consistent with $f'(1) = -2$, $f'(-1) = 2$).
+
 ## **2.5 Qualitative (topological) equivalence**
 
 ### **Definition 2.5**
@@ -202,6 +263,23 @@ Special cases:
 - $\dot x = ax$ and $\dot y = by$ with $ab > 0$ are conjugate; with $ab < 0$ they are not equivalent (a sink is never equivalent to a source).
 - Two flows with **one hyperbolic equilibrium** of the same type are equivalent regardless of the specific formula.
 
+### **Example 2.5.1 (equivalence classes in 1-D)**
+
+Compare (a) $\dot x = -x(x - 1)(x - 2)$, (b) $\dot x = x - x^3$, (c) $\dot x = x^3 - x$, (d) $\dot x = (x - 1)(x - 3)$.
+
+| System | Equilibria (left to right) | Types |
+|---|---|---|
+| (a) | $0, 1, 2$ | S, U, S |
+| (b) | $-1, 0, 1$ | S, U, S |
+| (c) | $-1, 0, 1$ | U, S, U |
+| (d) | $1, 3$ | S, U |
+
+(Signs from test points, e.g. for (a): $f(-1) = 6 > 0$, $f(\tfrac12) = -\tfrac38 < 0$, $f(\tfrac32) = \tfrac38 > 0$, $f(3) = -6 < 0$.)
+
+By Theorem 2.6: (a) and (b) are **equivalent** (same sequence S, U, S). (c) is not equivalent to them: U, S, U read backwards is still U, S, U. (d) has only two equilibria, so it is equivalent to none of the others.
+
+**Explicit homeomorphism (a) → (b):** send $0 \mapsto -1$, $1 \mapsto 0$, $2 \mapsto 1$ with an increasing map; here $h(x) = x - 1$ works. It maps each interval between equilibria onto the corresponding interval, where both flows move in the same direction, so it maps orbits onto orbits preserving time direction.
+
 ## **2.6 Homeomorphisms**
 
 A **homeomorphism** is a bijection $h$ that is continuous with continuous inverse. (A **diffeomorphism** is additionally differentiable with differentiable inverse.) $h(x) = x^3$ is a homeomorphism of $\mathbb R$ but not a diffeomorphism ($h^{-1}(y) = y^{1/3}$ is not differentiable at 0).
@@ -216,6 +294,14 @@ h(x) = \operatorname{sign}(x)\,\lvert x\rvert^{b/a}
 $$
 conjugates $\dot x = ax$ with $\dot y = by$ when $ab > 0$ (check: $h(xe^{at}) = \operatorname{sign}(x)\lvert x\rvert^{b/a}e^{bt}$).
 4. **Change of variables** $y = h(x)$ with $h$ a diffeomorphism transforms $\dot x = f(x)$ into $\dot y = h'(h^{-1}(y))\,f(h^{-1}(y))$: a way to check or to find conjugacies.
+
+### **Example 2.6.1 (a conjugacy between two sinks)**
+
+Conjugate $\dot x = -2x$ ($\varphi_t(x) = xe^{-2t}$) with $\dot y = -y$ ($\psi_t(y) = ye^{-t}$). Here $a = -2$, $b = -1$, $ab > 0$, and the recipe gives $h(x) = \operatorname{sign}(x)\lvert x\rvert^{b/a} = \operatorname{sign}(x)\sqrt{\lvert x\rvert}$.
+
+1. **Homeomorphism:** $h$ is continuous, strictly increasing and onto $\mathbb R$; its inverse $h^{-1}(y) = \operatorname{sign}(y)\,y^2$ is continuous.
+2. **Conjugacy:** $h(\varphi_t(x)) = \operatorname{sign}(xe^{-2t})\sqrt{\lvert x\rvert e^{-2t}} = \operatorname{sign}(x)\sqrt{\lvert x\rvert}\,e^{-t} = \psi_t(h(x))$ ✓.
+3. **Not a diffeomorphism:** $h'(x) = \frac{1}{2\sqrt{\lvert x\rvert}} \to \infty$ at 0. (No diffeomorphism can conjugate them: it would preserve the eigenvalue, $-2$ vs $-1$.)
 
 ## **2.7 With software**
 
@@ -279,6 +365,36 @@ The change of variables $\mathbf x = P\mathbf y$ turns $\dot{\mathbf x} = A\math
 
 In dimension $n$, $J$ is block-diagonal with Jordan blocks $J_k(\lambda) = \lambda I + N$, where $N$ has ones on the superdiagonal and $N^k = 0$.
 
+### **Example 3.3.1 (Jordan form, real distinct eigenvalues)**
+
+$A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$: $\tau = 7$, $\Delta = 10$, $\lambda^2 - 7\lambda + 10 = 0$, so $\lambda = 5, 2$.
+
+- $\lambda = 5$: $(A - 5I)\mathbf v = \begin{pmatrix} -1 & 1 \\ 2 & -2 \end{pmatrix}\mathbf v = \mathbf 0$ → $\mathbf v_1 = (1, 1)$.
+- $\lambda = 2$: $\begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix}\mathbf v = \mathbf 0$ → $\mathbf v_2 = (1, -2)$.
+
+$P = \begin{pmatrix} 1 & 1 \\ 1 & -2 \end{pmatrix}$, $J = \begin{pmatrix} 5 & 0 \\ 0 & 2 \end{pmatrix}$, $P^{-1} = \frac13\begin{pmatrix} 2 & 1 \\ 1 & -1 \end{pmatrix}$, and
+
+$$
+e^{tA} = Pe^{tJ}P^{-1} = \frac13\begin{pmatrix} 2e^{5t} + e^{2t} & e^{5t} - e^{2t} \\ 2e^{5t} - 2e^{2t} & e^{5t} + 2e^{2t} \end{pmatrix}.
+$$
+
+Check: at $t = 0$ it gives $I$ ✓.
+
+### **Example 3.3.2 (complex eigenvalues)**
+
+$B = \begin{pmatrix} 1 & -2 \\ 1 & 3 \end{pmatrix}$: $\tau = 4$, $\Delta = 5$, $\lambda = 2 \pm i$.
+
+- Eigenvector for $\lambda = 2 + i$: $(B - (2 + i)I)\mathbf v = \begin{pmatrix} -1 - i & -2 \\ 1 & 1 - i \end{pmatrix}\mathbf v = \mathbf 0$. The second row gives $v_1 = -(1 - i)v_2$; with $v_2 = 1$: $\mathbf v = (-1 + i,\ 1) = \underbrace{(-1, 1)}_{\mathbf v_1} + i\underbrace{(1, 0)}_{\mathbf v_2}$.
+- $P = [\mathbf v_1 \mid \mathbf v_2] = \begin{pmatrix} -1 & 1 \\ 1 & 0 \end{pmatrix}$ and indeed $P^{-1}BP = \begin{pmatrix} 2 & 1 \\ -1 & 2 \end{pmatrix}$.
+- Then $e^{tB} = P\,e^{2t}\begin{pmatrix} \cos t & \sin t \\ -\sin t & \cos t \end{pmatrix}P^{-1}$, which multiplies out to
+$$e^{tB} = e^{2t}\begin{pmatrix} \cos t - \sin t & -2\sin t \\ \sin t & \cos t + \sin t \end{pmatrix}.$$
+
+### **Example 3.3.3 (repeated eigenvalue, one eigenvector)**
+
+$C = \begin{pmatrix} 1 & 1 \\ -1 & 3 \end{pmatrix}$: $\tau = 4$, $\Delta = 4$, $\lambda = 2$ (double). $C - 2I = \begin{pmatrix} -1 & 1 \\ -1 & 1 \end{pmatrix} \ne 0$ but $(C - 2I)^2 = 0$, so the shortcut applies:
+$$e^{tC} = e^{2t}\left[I + t(C - 2I)\right] = e^{2t}\begin{pmatrix} 1 - t & t \\ -t & 1 + t \end{pmatrix}.$$
+(Jordan form: $J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ with $\mathbf v = (1, 1)$ and $\mathbf w$ solving $(C - 2I)\mathbf w = \mathbf v$, e.g. $\mathbf w = (0, 1)$.)
+
 ### **3.3.2 Matrix exponential: definition and properties**
 
 $$
@@ -339,6 +455,12 @@ $$
 
 **Sketching a general $A$:** draw the eigenvector lines (straight-line solutions), mark their direction by the sign of $\lambda$, and fill in the other orbits following the canonical picture (for nodes, tangent to the slow direction near $\mathbf 0$ and parallel to the fast one far away).
 
+### **Example 3.4.1 (sketching a saddle and a spiral)**
+
+**Saddle:** $A = \begin{pmatrix} 1 & 3 \\ 1 & -1 \end{pmatrix}$, $\lambda = \pm 2$. Eigenvectors: $\lambda = 2$: $(3, 1)$ (unstable line, orbits move away); $\lambda = -2$: $(1, -1)$ (stable line, orbits move in). Draw both lines through the origin with arrows, then hyperbola-like orbits that come in along $(1, -1)$ and leave along $(3, 1)$.
+
+**Spiral:** $A = \begin{pmatrix} -1 & -4 \\ 1 & -1 \end{pmatrix}$, $\lambda = -1 \pm 2i$: stable spiral ($\alpha = -1 < 0$). Rotation: at $(1, 0)$ the velocity is $(-1, 1)$, whose second component is positive → **counterclockwise**. Period of one turn $= \frac{2\pi}{\beta} = \pi$, and in that time the distance to the origin shrinks by the factor $e^{-\pi}$.
+
 ## **3.5 Stability and asymptotic stability**
 
 For the equilibrium $\mathbf 0$ of $\dot{\mathbf x} = A\mathbf x$:
@@ -353,6 +475,10 @@ Examples: center (stable, not asymptotic); $A = 0$ (stable); $A = \begin{pmatrix
 
 The equilibrium is **hyperbolic** if no eigenvalue has zero real part.
 
+### **Example 3.5.1 (zero eigenvalue in a Jordan block, 3-D)**
+
+$A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -2 \end{pmatrix}$: eigenvalues $0, 0, -2$. The eigenvalue 0 has only one eigenvector ($e_1$): a Jordan block of size 2 with $\operatorname{Re}\lambda = 0$ → **unstable** by Theorem 3.1. Indeed $x_1 = x_{10} + x_{20}t$ grows linearly while $x_3 = x_{30}e^{-2t} \to 0$.
+
 ## **3.6 Eigenvalue–eigenvector method and fundamental matrix**
 
 (Review of ED II.) For distinct real eigenvalues:
@@ -365,6 +491,16 @@ $$
 - Repeated $\lambda$ with one eigenvector: $e^{\lambda t}\mathbf v$ and $e^{\lambda t}(t\mathbf v + \mathbf w)$, $(A - \lambda I)\mathbf w = \mathbf v$.
 
 Then $e^{tA} = \Phi(t)\Phi(0)^{-1}$, and $\mathbf x(t) = e^{tA}\mathbf x_0$.
+
+### **Example 3.6.1 (fundamental matrix and IVP)**
+
+$\ddot x + 3\dot x + 2x = 0$ as a system: $A = \begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix}$, $\mathbf x(0) = (1, 0)$.
+
+1. $\lambda^2 + 3\lambda + 2 = 0$: $\lambda = -1, -2$; eigenvectors $\mathbf v_1 = (1, -1)$, $\mathbf v_2 = (1, -2)$.
+2. $\Phi(t) = \begin{pmatrix} e^{-t} & e^{-2t} \\ -e^{-t} & -2e^{-2t} \end{pmatrix}$, $\Phi(0)^{-1} = \begin{pmatrix} 1 & 1 \\ -1 & -2 \end{pmatrix}^{-1} = \begin{pmatrix} 2 & 1 \\ -1 & -1 \end{pmatrix}$.
+3. $\mathbf x(t) = \Phi(t)\Phi(0)^{-1}\mathbf x_0 = \Phi(t)\begin{pmatrix} 2 \\ -1 \end{pmatrix} = \begin{pmatrix} 2e^{-t} - e^{-2t} \\ -2e^{-t} + 2e^{-2t} \end{pmatrix}$.
+
+Check: $\mathbf x(0) = (1, 0)$ ✓ and the second component is the derivative of the first ✓. Both eigenvalues are negative: stable node; the orbit approaches the origin tangent to the slow direction $\mathbf v_1$.
 
 ## **3.7 Trace–determinant diagram (bifurcation diagram)**
 
@@ -391,6 +527,19 @@ $$
 - the positive $\Delta$-axis ($\tau = 0$, $\Delta > 0$): stable spiral ↔ center ↔ unstable spiral (a pair $\pm i\beta$ crosses the imaginary axis; in nonlinear systems this is where **Hopf** bifurcations happen);
 - the parabola $\tau^2 = 4\Delta$: node ↔ spiral (no change of stability).
 
+### **Example 3.7.1 (classifying with $\tau$ and $\Delta$)**
+
+| $A$ | $\tau$ | $\Delta$ | $\tau^2 - 4\Delta$ | Type |
+|---|---|---|---|---|
+| $\begin{pmatrix} 2 & -1 \\ 3 & -2 \end{pmatrix}$ | 0 | $-1$ | — | saddle ($\Delta < 0$) |
+| $\begin{pmatrix} -3 & 1 \\ -1 & -1 \end{pmatrix}$ | $-4$ | 4 | 0 | stable degenerate node ($A \ne -2I$) |
+| $\begin{pmatrix} 1 & -2 \\ 1 & 3 \end{pmatrix}$ | 4 | 5 | $-4$ | unstable spiral |
+| $\begin{pmatrix} 1 & 2 \\ -1 & -1 \end{pmatrix}$ | 0 | 1 | $-4$ | center ($\lambda = \pm i$) |
+
+### **Example 3.7.2 (a family crossing the $\Delta$-axis)**
+
+$A(\mu) = \begin{pmatrix} \mu & -1 \\ 1 & \mu \end{pmatrix}$: $\tau = 2\mu$, $\Delta = \mu^2 + 1 > 0$, $\tau^2 - 4\Delta = -4 < 0$. The point $(\tau, \Delta)$ moves along the parabola $\Delta = \frac{\tau^2}{4} + 1$, always above $\tau^2 = 4\Delta$: stable spiral for $\mu < 0$, center at $\mu = 0$, unstable spiral for $\mu > 0$. The eigenvalues $\mu \pm i$ cross the imaginary axis at $\mu = 0$.
+
 ## **3.8 Topologically equivalent flows**
 
 ### **Theorem 3.2 (Classification of hyperbolic linear flows)**
@@ -406,6 +555,12 @@ In the plane this gives only **three** classes of hyperbolic systems:
 | saddle (1 with $\operatorname{Re} < 0$) | all saddles |
 
 Topological equivalence cannot distinguish a node from a spiral (a homeomorphism can "unwind" the spiral), but it does distinguish sinks, sources and saddles. Non-hyperbolic systems (centers, lines of equilibria) need finer classification: e.g. centers are equivalent to each other but not to any hyperbolic system.
+
+### **Example 3.8.1**
+
+Group by topological equivalence: $A_1 = \operatorname{diag}(-1, -2)$, $A_2 = \begin{pmatrix} -1 & -4 \\ 1 & -1 \end{pmatrix}$, $A_3 = \begin{pmatrix} 1 & 3 \\ 1 & -1 \end{pmatrix}$, $A_4 = \operatorname{diag}(1, 2)$.
+
+Count eigenvalues with negative real part: $A_1$: 2 (stable node); $A_2$: 2 ($-1 \pm 2i$, stable spiral); $A_3$: 1 ($\pm 2$, saddle); $A_4$: 0 (source). All four are hyperbolic, so by Theorem 3.2: **$A_1 \sim A_2$** (both sinks, although one is a node and the other a spiral); $A_3$ and $A_4$ are each in their own class.
 
 ## **3.9 Gradient systems**
 
@@ -428,6 +583,20 @@ $$
 5. Isolated minima of $V$ are asymptotically stable; maxima are sources; saddle points of $V$ are saddles.
 6. A linear system $\dot{\mathbf x} = A\mathbf x$ is gradient iff $A$ is symmetric, with $V = -\frac{1}{2}\mathbf x^{T}A\mathbf x$.
 
+### **Example 3.9.1 (finding the potential)**
+
+$\dot x = y^2 - 2x$, $\dot y = 2xy - 4y$.
+
+1. **Test:** $\frac{\partial f}{\partial y} = 2y = \frac{\partial g}{\partial x}$ ✓ → gradient.
+2. **Potential:** $-\frac{\partial V}{\partial x} = y^2 - 2x$ gives $V = x^2 - xy^2 + h(y)$. Then $-\frac{\partial V}{\partial y} = 2xy - h'(y)$ must equal $2xy - 4y$, so $h'(y) = 4y$, $h = 2y^2$:
+$$V(x, y) = x^2 - xy^2 + 2y^2.$$
+3. **Equilibria:** $y^2 = 2x$ and $2y(x - 2) = 0$. If $y = 0$: $x = 0$. If $x = 2$: $y^2 = 4$, $y = \pm2$. So $(0,0)$, $(2, 2)$, $(2, -2)$.
+4. **Types** from the Hessian of $V$, $\begin{pmatrix} 2 & -2y \\ -2y & 4 - 2x \end{pmatrix}$ (the Jacobian is minus it):
+   - $(0,0)$: $\begin{pmatrix} 2 & 0 \\ 0 & 4 \end{pmatrix}$, positive definite → minimum of $V$ → **stable node** (eigenvalues of $J$: $-2, -4$).
+   - $(2, \pm 2)$: $\begin{pmatrix} 2 & \mp4 \\ \mp4 & 0 \end{pmatrix}$, determinant $-16 < 0$ → saddle point of $V$ → **saddles**.
+
+*Not gradient:* $\dot x = x + 2y$, $\dot y = -y$ has $\frac{\partial f}{\partial y} = 2 \ne 0 = \frac{\partial g}{\partial x}$. Its eigenvalues ($1, -1$) are real, but its matrix is not symmetric: real eigenvalues do not imply gradient.
+
 ### **3.9.1 Non-autonomous linear systems**
 
 $$
@@ -436,6 +605,12 @@ $$
 
 - If $\mathbf b$ is constant and $A$ invertible: equilibrium $\mathbf x^* = -A^{-1}\mathbf b$ and $\mathbf x(t) = \mathbf x^* + e^{tA}(\mathbf x_0 - \mathbf x^*)$: the portrait is that of $A$, shifted to $\mathbf x^*$.
 - For $\dot{\mathbf x} = A(t)\mathbf x$ with variable $A(t)$: in general there is no formula; $e^{\int A}$ works only when the matrices $A(t)$ commute among themselves. Warning: eigenvalues of $A(t)$ with negative real part for every $t$ do **not** guarantee stability.
+
+### **Example 3.9.2 (constant forcing)**
+
+$\dot{\mathbf x} = \begin{pmatrix} -1 & 0 \\ 0 & -2 \end{pmatrix}\mathbf x + \begin{pmatrix} 2 \\ 4 \end{pmatrix}$. Equilibrium $\mathbf x^* = -A^{-1}\mathbf b = (2, 2)$. Solution:
+$$\mathbf x(t) = \begin{pmatrix} 2 \\ 2 \end{pmatrix} + \begin{pmatrix} e^{-t} & 0 \\ 0 & e^{-2t} \end{pmatrix}(\mathbf x_0 - \mathbf x^*).$$
+The phase portrait is a stable node centered at $(2, 2)$: every solution tends to it.
 
 ### **3.9.2 Systems of dimension 3 and higher**
 
@@ -470,6 +645,10 @@ plt.show()
 - **RLC circuits**: the same equation with $L\ddot q + R\dot q + q/C = E(t)$.
 - **Compartment models** (drugs, pollutants in tanks): $\dot{\mathbf x} = A\mathbf x + \mathbf b$ with $A$ having negative diagonal and non-negative off-diagonal entries.
 - **Linear economic models**, coupled oscillators (normal modes = eigenvectors).
+
+### **Example 3.11.1 (underdamped spring)**
+
+$\ddot x + 2\dot x + 5x = 0$ ($m = 1$, $c = 2$, $k = 5$): $\tau = -2$, $\Delta = 5$, $\tau^2 - 4\Delta = -16 < 0$ → **stable spiral** ($\lambda = -1 \pm 2i$): the mass oscillates with angular frequency 2 while the amplitude decays like $e^{-t}$. Critical damping would need $c^2 = 4mk$, i.e. $c = 2\sqrt5 \approx 4.47$.
 
 ---
 
@@ -527,6 +706,19 @@ If $\mathbf x^*$ is a **hyperbolic** equilibrium (no eigenvalue of $J$ with zero
 - **Global asymptotic stability:** **every** solution converges to $\mathbf x^*$. Requires a global argument (e.g. a Lyapunov function with $\dot V < 0$ everywhere and $V \to \infty$ as $\lVert\mathbf x\rVert \to \infty$).
 - **Basin of attraction:** the set of initial conditions whose solutions converge to a given attractor.
 
+### **Example 4.5.1 (complete analysis: damped double well)**
+
+$\dot x = y$, $\dot y = x - x^3 - y$.
+
+1. **Equilibria:** $y = 0$ and $x - x^3 = x(1 - x^2) = 0$: $(0, 0)$, $(1, 0)$, $(-1, 0)$.
+2. **Jacobian:** $J = \begin{pmatrix} 0 & 1 \\ 1 - 3x^2 & -1 \end{pmatrix}$.
+   - $(0,0)$: $J = \begin{pmatrix} 0 & 1 \\ 1 & -1 \end{pmatrix}$, $\Delta = -1 < 0$ → **saddle**. Eigenvalues $\frac{-1 \pm \sqrt5}{2}$; separatrices along $(1, \lambda)$: unstable direction $(1, 0.618)$, stable direction $(1, -1.618)$.
+   - $(\pm1, 0)$: $J = \begin{pmatrix} 0 & 1 \\ -2 & -1 \end{pmatrix}$, $\tau = -1$, $\Delta = 2$, $\tau^2 - 4\Delta = -7 < 0$ → **stable spirals**.
+3. **Hartman–Grobman:** all three are hyperbolic, so the nonlinear system has a saddle at the origin and stable spirals at $(\pm1, 0)$ (locally).
+4. **Nullclines:** $\dot x = 0$ on $y = 0$ (flow vertical); $\dot y = 0$ on the cubic $y = x - x^3$ (flow horizontal). Above the $x$-axis $x$ increases, below it decreases.
+5. **Energy:** $E = \frac{y^2}{2} - \frac{x^2}{2} + \frac{x^4}{4}$ satisfies $\dot E = y\dot y + (x^3 - x)\dot x = y(x - x^3 - y) + (x^3 - x)y = -y^2 \le 0$. Energy decreases, so there are no closed orbits, and (LaSalle) every orbit tends to an equilibrium.
+6. **Global picture:** the two branches of the stable manifold of the saddle separate the **basins of attraction** of $(1, 0)$ and $(-1, 0)$; almost every orbit spirals into one of the two wells.
+
 ## **4.6 Limit cycles. Lyapunov functions**
 
 ### **Lyapunov functions**
@@ -549,6 +741,15 @@ $$
 
 Lyapunov functions decide **non-hyperbolic** cases where linearization fails.
 
+### **Example 4.6.1 (Lyapunov where linearization fails)**
+
+$\dot x = -x - 2y^2$, $\dot y = xy - y^3$.
+
+- **Linearization** at the origin: $J = \begin{pmatrix} -1 & 0 \\ 0 & 0 \end{pmatrix}$, eigenvalues $-1, 0$: non-hyperbolic, **inconclusive**.
+- **Try** $V = ax^2 + by^2$: $\dot V = 2ax(-x - 2y^2) + 2by(xy - y^3) = -2ax^2 + (2b - 4a)xy^2 - 2by^4$. Choose $b = 2a$ to cancel the cross term; with $a = 1$: $V = x^2 + 2y^2$ and
+$$\dot V = -2x^2 - 4y^4 < 0\quad\text{for } (x, y) \ne (0, 0).$$
+- $V$ is positive definite and radially unbounded, and $\dot V < 0$ everywhere except the origin: **globally asymptotically stable** (Theorem 4.2).
+
 ### **Limit cycles**
 
 A **limit cycle** is an **isolated** closed orbit: nearby orbits are not closed and spiral toward it (**stable** cycle) or away from it (**unstable**), or toward it on one side only (semistable). They are typically nonlinear (a linear center has a continuum of closed orbits, none isolated).
@@ -556,6 +757,20 @@ A **limit cycle** is an **isolated** closed orbit: nearby orbits are not closed 
 **Example 4.3.** In polar coordinates $\dot r = r(1 - r^2)$, $\dot\theta = 1$ (in Cartesian form $\dot x = x - y - x(x^2 + y^2)$, $\dot y = x + y - y(x^2 + y^2)$): the circle $r = 1$ is a **stable limit cycle**; the origin is an unstable spiral.
 
 **Polar coordinates trick:** $r\dot r = x\dot x + y\dot y$ and $r^2\dot\theta = x\dot y - y\dot x$.
+
+### **Example 4.6.2 (two limit cycles)**
+
+$\dot r = r(r - 1)(r - 2)$, $\dot\theta = 1$. Closed orbits are the circles where $\dot r = 0$ with $r > 0$: $r = 1$ and $r = 2$. Sign of $\dot r$:
+
+| $r$ | $(0, 1)$ | $(1, 2)$ | $(2, \infty)$ |
+|---|---|---|---|
+| $\dot r$ | $+$ | $-$ | $+$ |
+
+- $r = 1$: orbits on both sides move toward it → **stable limit cycle**.
+- $r = 2$: orbits on both sides move away → **unstable limit cycle**.
+- Origin: $\dot r > 0$ near it → unstable spiral (counterclockwise, $\dot\theta = 1$).
+
+Basin of the stable cycle: the disk $r < 2$ minus the origin. Orbits starting at $r > 2$ go to infinity.
 
 ## **4.7 Periodic orbits: the Poincaré–Bendixson theorem**
 
@@ -573,6 +788,20 @@ Consequence: in the plane, bounded orbits tend to an equilibrium, a closed orbit
 - **Index theory:** a closed orbit must enclose at least one equilibrium (the sum of indices inside is $+1$; saddles have index $-1$, nodes/spirals/centers $+1$).
 - **Bendixson–Dulac criterion:** if on a simply connected region $D$ there is a $C^1$ function $g(x, y)$ such that $\nabla\cdot(g\mathbf f) = \frac{\partial(gf_1)}{\partial x} + \frac{\partial(gf_2)}{\partial y}$ has **constant sign** (and is not identically 0), then $D$ contains no closed orbit. With $g = 1$: divergence of a constant sign ⟹ no periodic orbits.
 - **Lyapunov function** with $\dot V < 0$ everywhere except at an equilibrium.
+
+### **Example 4.7.1 (Poincaré–Bendixson with an angle-dependent radius)**
+
+In polar coordinates: $\dot r = r(1 - r^2) + \tfrac12 r\cos\theta$, $\dot\theta = 1$.
+
+- **No equilibria** (except possibly the origin; we stay away from it), since $\dot\theta = 1 \ne 0$.
+- Since $-\tfrac12 \le \tfrac12\cos\theta \le \tfrac12$: $\ r\left(\tfrac12 - r^2\right) \le \dot r \le r\left(\tfrac32 - r^2\right)$.
+  - On $r = r_1 = 0.6$: $\dot r \ge 0.6(0.5 - 0.36) > 0$ (flow points outward).
+  - On $r = r_2 = 1.3$: $\dot r \le 1.3(1.5 - 1.69) < 0$ (flow points inward).
+- The annulus $0.6 \le r \le 1.3$ is a trapping region with no equilibria → by Poincaré–Bendixson it contains a **closed orbit** (not a circle, since $\dot r$ depends on $\theta$).
+
+### **Example 4.7.2 (Bendixson: no closed orbits)**
+
+$\dot x = 2x + y^3$, $\dot y = x^2 + 3y$: $\nabla\cdot\mathbf f = \frac{\partial}{\partial x}(2x + y^3) + \frac{\partial}{\partial y}(x^2 + 3y) = 2 + 3 = 5 > 0$ on the whole plane (simply connected, $g = 1$): **no closed orbits**.
 
 ## **4.8 Applications**
 
@@ -620,6 +849,15 @@ A **$k$-cycle** $\{p_1, \dots, p_k\}$ is attracting if $\lvert(f^k)'(p_1)\rvert 
 
 **Difference from the continuous case:** stability is about $\lvert\lambda\rvert$ compared with **1** (multipliers), not the sign of $\operatorname{Re}\lambda$. Even 1-D maps can oscillate and be chaotic.
 
+### **Example 5.1.1 (fixed points of a nonlinear map)**
+
+$f(x) = \dfrac{x^2 + 3}{4}$. Fixed points: $x = \frac{x^2 + 3}{4} \iff x^2 - 4x + 3 = 0 \iff x = 1, 3$. $f'(x) = \frac{x}{2}$:
+
+- $x^* = 1$: $f'(1) = \tfrac12$, $\lvert f'\rvert < 1$ → **attracting**, monotone approach ($f' > 0$, a staircase cobweb).
+- $x^* = 3$: $f'(3) = \tfrac32 > 1$ → **repelling**.
+
+Orbits with $\lvert x_0\rvert < 3$ converge to 1 (e.g. $x_0 = 0$: $0.75, 0.89, 0.95, \dots$); orbits with $\lvert x_0\rvert > 3$ go to infinity.
+
 ## **5.2 First-order linear difference equations**
 
 ### **Homogeneous** $x_{n+1} = ax_n$
@@ -651,6 +889,13 @@ $$
 
 or **undetermined coefficients**: general solution = $ca^n$ + particular solution with the form of $b_n$ ($b_n = \beta^n$ → try $A\beta^n$, multiplied by $n$ if $\beta = a$; polynomial → polynomial).
 
+### **Example 5.2.1 (three first-order equations)**
+
+1. $x_{n+1} = 1.5x_n - 2$: $x^* = \frac{-2}{1 - 1.5} = 4$, $x_n = 4 + (x_0 - 4)(1.5)^n$. $\lvert a\rvert > 1$: **unstable**; any $x_0 \ne 4$ moves away monotonically.
+2. $x_{n+1} = -0.5x_n + 6$: $x^* = \frac{6}{1.5} = 4$, $x_n = 4 + (x_0 - 4)(-0.5)^n$: **stable**, alternating around 4 (a spiral cobweb). With $x_0 = 0$: $6, 3, 4.5, 3.75, \dots \to 4$.
+3. $x_{n+1} = 0.5x_n + n$ (polynomial forcing): try $x_n^{(p)} = An + B$. Then $A(n + 1) + B = 0.5(An + B) + n$; comparing coefficients, $A = 0.5A + 1 \Rightarrow A = 2$, and $A + B = 0.5B \Rightarrow B = -4$. General solution:
+$$x_n = C(0.5)^n + 2n - 4.$$
+
 **Example (loan amortization).** Debt $D_{n+1} = (1 + i)D_n - P$: fixed point $D^* = P/i$, $D_n = (1 + i)^n(D_0 - P/i) + P/i$. Paying it off in $N$ periods ($D_N = 0$):
 
 $$
@@ -677,6 +922,15 @@ $$
 
 **Example (Fibonacci).** $F_{n+2} = F_{n+1} + F_n$, $r^2 = r + 1$, $r = \frac{1 \pm \sqrt5}{2}$: $F_n = \frac{1}{\sqrt5}\left(\varphi^n - \psi^n\right)$, with $\varphi = \frac{1 + \sqrt 5}{2}$, $\psi = \frac{1 - \sqrt5}{2}$; $F_{n+1}/F_n \to \varphi$.
 
+### **Example 5.3.1 (distinct real and complex roots)**
+
+1. $x_{n+2} - x_{n+1} - 6x_n = 0$, $x_0 = 0$, $x_1 = 5$: $r^2 - r - 6 = 0$, $r = 3, -2$. $x_n = A3^n + B(-2)^n$; $A + B = 0$, $3A - 2B = 5$ give $A = 1$, $B = -1$:
+$$x_n = 3^n - (-2)^n.$$
+   The dominant root is 3: $x_n \approx 3^n$ for large $n$.
+2. $x_{n+2} - 2x_{n+1} + 2x_n = 0$: $r^2 - 2r + 2 = 0$, $r = 1 \pm i = \sqrt2\,e^{\pm i\pi/4}$:
+$$x_n = (\sqrt2)^n\left(c_1\cos\frac{n\pi}{4} + c_2\sin\frac{n\pi}{4}\right).$$
+   Oscillation with period 8 in the angle and amplitude growing like $(\sqrt2)^n$: unstable.
+
 ## **5.4 Reduction to first-order systems**
 
 $x_{n+2} = a_1x_{n+1} + a_0x_n$ with $\mathbf u_n = (x_{n+1}, x_n)^{T}$:
@@ -701,6 +955,12 @@ $$
 
 For large $n$, $\mathbf x_n \approx c_1\lambda_1^n\mathbf v_1$ where $\lambda_1$ is the **dominant** eigenvalue (largest $\lvert\lambda\rvert$): the state aligns with $\mathbf v_1$ and grows by the factor $\lambda_1$ each step.
 
+### **Example 5.4.1 (discrete saddle)**
+
+$A = \begin{pmatrix} 2 & 1 \\ 0 & 0.5 \end{pmatrix}$: eigenvalues $2$ and $0.5$ (triangular). Eigenvectors: $\lambda = 2$: $\mathbf v_1 = (1, 0)$; $\lambda = 0.5$: $\begin{pmatrix} 1.5 & 1 \\ 0 & 0 \end{pmatrix}\mathbf v = \mathbf 0$ → $\mathbf v_2 = (2, -3)$.
+$$\mathbf x_n = c_1 2^n\begin{pmatrix} 1 \\ 0 \end{pmatrix} + c_2(0.5)^n\begin{pmatrix} 2 \\ -3 \end{pmatrix}.$$
+Points on the line of $\mathbf v_2$ jump toward the origin (halving each step); all others end up moving away along the line of $\mathbf v_1$ (doubling): a **discrete saddle**.
+
 ### **5.4.3 Similar matrices**
 
 $A$ and $B$ are **similar** if $B = P^{-1}AP$. Similar matrices have the same eigenvalues, trace, determinant and characteristic polynomial, and
@@ -721,6 +981,12 @@ $$
 $$
 
 **Shortcut** for a repeated eigenvalue with one eigenvector ($2 \times 2$): $A^n = \lambda^nI + n\lambda^{n-1}(A - \lambda I)$.
+
+### **Example 5.4.2 ($A^n$ by diagonalization)**
+
+$A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix} = PJP^{-1}$ with $J = \operatorname{diag}(5, 2)$ and $P$ from Example 3.3.1:
+$$A^n = P\begin{pmatrix} 5^n & 0 \\ 0 & 2^n \end{pmatrix}P^{-1} = \frac13\begin{pmatrix} 2\cdot5^n + 2^n & 5^n - 2^n \\ 2\cdot5^n - 2\cdot2^n & 5^n + 2\cdot2^n \end{pmatrix}.$$
+Compare with $e^{tA}$ of Example 3.3.1: the same structure with $e^{\lambda t}$ replaced by $\lambda^n$. Check $n = 1$: $\frac13\begin{pmatrix} 12 & 3 \\ 6 & 9 \end{pmatrix} = A$ ✓.
 
 ### **5.4.4 Phase portraits of the planar canonical systems**
 
@@ -762,6 +1028,15 @@ Its sides are bifurcation lines:
 
 Inside the triangle, below the parabola $\tau^2 = 4\Delta$ the eigenvalues are real (nodes, possibly with flipping), above it complex (spirals).
 
+### **Example 5.4.3 (Jury conditions)**
+
+| $A$ | $\tau$ | $\Delta$ | $\lvert\tau\rvert < 1 + \Delta < 2$? | Origin |
+|---|---|---|---|---|
+| $\begin{pmatrix} 0.5 & 0.4 \\ -0.3 & 0.2 \end{pmatrix}$ | 0.7 | 0.22 | $0.7 < 1.22 < 2$ ✓ | asymptotically stable |
+| $\begin{pmatrix} 1 & 0.5 \\ 0.5 & 1 \end{pmatrix}$ | 2 | 0.75 | $2 < 1.75$? ✗ | unstable (eigenvalues 1.5, 0.5) |
+
+In the first case $\tau^2 - 4\Delta = 0.49 - 0.88 < 0$: complex eigenvalues of modulus $\sqrt{0.22} \approx 0.47$, so the orbits spiral into the origin.
+
 ## **5.5 Non-homogeneous first-order systems**
 
 $$
@@ -775,6 +1050,14 @@ $$
 $$
 
 stable iff $\rho(A) < 1$. With variable forcing: $\mathbf x_n = A^n\mathbf x_0 + \sum_{k=0}^{n-1}A^{n-1-k}\mathbf b_k$.
+
+### **Example 5.5.1**
+
+$\mathbf x_{n+1} = \begin{pmatrix} 0.5 & 0.1 \\ 0 & 0.4 \end{pmatrix}\mathbf x_n + \begin{pmatrix} 2 \\ 3 \end{pmatrix}$.
+
+1. **Fixed point:** $(I - A)\mathbf x^* = \mathbf b$: $\begin{pmatrix} 0.5 & -0.1 \\ 0 & 0.6 \end{pmatrix}\mathbf x^* = \begin{pmatrix} 2 \\ 3 \end{pmatrix}$ → $x_2^* = 5$, then $0.5x_1^* - 0.5 = 2$ → $x_1^* = 5$. So $\mathbf x^* = (5, 5)$.
+2. **Stability:** eigenvalues $0.5$ and $0.4$ (triangular), both of modulus $< 1$: **asymptotically stable**.
+3. **Solution:** $\mathbf x_n = \mathbf x^* + A^n(\mathbf x_0 - \mathbf x^*)$; every orbit converges to $(5, 5)$, eventually along the slow eigenvector (that of $0.5$, $\mathbf v = (1, 0)$).
 
 ## **5.6 Applications**
 
