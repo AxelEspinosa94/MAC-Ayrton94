@@ -471,21 +471,106 @@ $n = 4$: $5P_5 = 9xP_4 - 4P_3 = \frac{315x^5 - 270x^3 + 27x}{8} - \frac{80x^3 - 
 
 $\{P_0, \dots, P_{n-1}\}$ are $n$ polynomials of degrees $0, \dots, n - 1$, hence a basis of polynomials of degree $< n$: $q = \sum_{k<n}d_kP_k$. Then $\int P_nq = \sum d_k\int P_nP_k = 0$ by orthogonality. ∎ *(Alternative with Rodrigues: integrate by parts $n$ times; the boundary terms vanish because $(x^2-1)^n$ has zeros of order $n$ at $\pm1$, and $q^{(n)} = 0$.)*
 
+---
+
 **2.8** (Chebyshev) Using $T_n(\cos\theta) = \cos n\theta$:
+
 (a) derive $T_{n+1} = 2xT_n - T_{n-1}$ and compute $T_0, \dots, T_4$;
+
+$$
+\cos{((n+1)\theta)} + \cos{((n-1)\theta)} = 2\cos{(\theta)}\cos{(n\theta)}
+$$
+
+with $x = \cos\theta$: $T_{n+1} + T_{n-1} = 2xT_n$. 
+
+$T_0 = 1$, $T_1 = x$, $T_2 = 2x^2 - 1$, $T_3 = 4x^3 - 3x$, $T_4 = 8x^4 - 8x^2 + 1$.
+
 (b) find the zeros of $T_n$;
+
+$\cos{(n\theta)} = 0 \iff \theta = \frac{(2k-1)\pi}{2n}$: zeros $x_k = \cos{\left(\frac{(2k-1)\pi}{2n}\right)}$, $k = 1, \dots, n$ (all distinct, in $(-1, 1)$).
+
 (c) write $x^3$ in terms of $T_0, \dots, T_3$;
-(d) prove the orthogonality $\int_{-1}^1\frac{T_mT_n}{\sqrt{1 - x^2}}dx = 0$ ($m \ne n$) with the substitution $x = \cos\theta$.
+
+$T_3 = 4x^3 - 3x$
+
+$T_1 = x$
+
+$$
+\Rightarrow T_3 = 4x^{3} -3T_1
+$$
+
+$$
+\Rightarrow x^{3} = \frac{T_3+3T_1}{4}
+$$
+
+(d) prove the orthogonality $\int_{-1}^1\frac{T_mT_n}{\sqrt{1 - x^2}}dx = 0$ ($m \ne n$) with the substitution $x = \cos{(\theta)}$.
+
+$x = \cos{(\theta)}$, $dx = -\sin{(\theta)}\,d\theta$, $\sqrt{1 - x^2} = \sin{(\theta)}$: 
+
+$$
+\int_{-1}^1\frac{T_mT_n}{\sqrt{1-x^2}}dx = \int_0^\pi\cos m\theta\cos n\theta\,d\theta = 0
+$$ 
+
+for $m \ne n$ (orthogonality of cosines on $[0, \pi]$).
+
+---
 
 **2.9** $\star$ (Minimax) Among all monic cubic polynomials, which one has the smallest maximum of $\lvert p(x)\rvert$ on $[-1, 1]$? What is that maximum? Use it to find the best uniform approximation of $x^3$ on $[-1, 1]$ by polynomials of degree $\le 2$.
 
+The monic cubic of smallest sup-norm on $[-1, 1]$ is $2^{-2}T_3 = x^3 - \frac34x$, with maximum $\frac14$ (attained with alternating signs at $x = \pm1, \pm\frac12$). *Why:* if a monic cubic $p$ had $\max\lvert p\rvert < \frac14$, then $\frac14T_3 - p$ (degree $\le 2$) would alternate in sign at the 4 extrema of $T_3$, so it would have 3 zeros, hence be identically 0, a contradiction.
+For any $q$ of degree $\le 2$, $x^3 - q$ is a monic cubic, so $\max\lvert x^3 - q\rvert \ge \frac14$, with equality iff $x^3 - q = x^3 - \frac34x$. **Best uniform approximation: $q(x) = \frac34x$, error $\frac14$.**
+
+---
+
 **2.10** (Laguerre) Using Rodrigues' formula $L_n = \frac{e^x}{n!}\frac{d^n}{dx^n}(x^ne^{-x})$, compute $L_0, L_1, L_2$ and verify that $\int_0^\infty L_1L_2e^{-x}dx = 0$ and $\int_0^\infty L_2^2e^{-x}dx = 1$. (Use $\int_0^\infty x^ke^{-x}dx = k!$.)
 
-**2.11** (Hermite) (a) Expand the generating function $e^{2xt - t^2}$ to obtain $H_0, \dots, H_3$.
+$$
+L_0 = 1.\quad L_1 = e^x(xe^{-x})' = e^x(1 - x)e^{-x} = 1 - x
+$$
+
+$$
+L_2 = \frac{e^x}2(x^2e^{-x})'' = \frac{e^x}{2}(2 - 4x + x^2)e^{-x} = \frac{x^2 - 4x + 2}2
+$$
+
+$L_1L_2 = \frac{-x^3 + 5x^2 - 6x + 2}{2}$, and with 
+
+$$
+\int_0^\infty x^ke^{-x} = k!:\quad \frac{-6 + 10 - 6 + 2}{2} = 0
+$$
+
+$L_2^2 = \frac{x^4 - 8x^3 + 20x^2 - 16x + 4}{4}$: $\frac{24 - 48 + 40 - 16 + 4}{4} = 1$ ✓.
+
+---
+
+**2.11** (Hermite) 
+
+(a) Expand the generating function $e^{2xt - t^2}$ to obtain $H_0, \dots, H_3$.
+
+$e^{2xt}e^{-t^2} = \left(1 + 2xt + 2x^2t^2 + \frac43x^3t^3 + \cdots\right)\left(1 - t^2 + \cdots\right)$. 
+
+Coefficients: $t^0$: 1; $t^1$: $2x$; $t^2$: $2x^2 - 1$; 
+
+$t^3$: $\frac43x^3 - 2x$. Multiplying by $n!$: $H_0 = 1$, 
+
+$H_1 = 2x$, $H_2 = 4x^2 - 2$, $H_3 = 8x^3 - 12x$.
+
 (b) Differentiating the generating function, prove $H_n' = 2nH_{n-1}$ and $H_{n+1} = 2xH_n - 2nH_{n-1}$.
+
+$\partial_xg = 2tg$: $\sum H_n'\frac{t^n}{n!} = \sum 2H_n\frac{t^{n+1}}{n!}$; coefficient of $t^n$: $\frac{H_n'}{n!} = \frac{2H_{n-1}}{(n-1)!}$, so $H_n' = 2nH_{n-1}$.
+
+$\partial_tg = (2x - 2t)g$: $\sum H_{n+1}\frac{t^n}{n!} = 2x\sum H_n\frac{t^n}{n!} - 2\sum H_n\frac{t^{n+1}}{n!}$; coefficient of $t^n$: $H_{n+1} = 2xH_n - 2nH_{n-1}$.
+
 (c) Compute $\int_{-\infty}^{\infty}H_2^2e^{-x^2}dx$. (Use $\int x^{2k}e^{-x^2}dx = \frac{(2k)!}{4^kk!}\sqrt\pi$.)
 
+$H_2^2 = 16x^4 - 16x^2 + 4$; $\int x^4e^{-x^2} = \frac34\sqrt\pi$, $\int x^2e^{-x^2} = \frac12\sqrt\pi$, $\int e^{-x^2} = \sqrt\pi$: $16\cdot\frac34 - 16\cdot\frac12 + 4 = 8$, so $\int H_2^2e^{-x^2} = 8\sqrt\pi$ ($= 2^2\cdot2!\sqrt\pi$ ✓).
+
+---
+
 **2.12** Expand $f(x) = x^2$ in Hermite polynomials and in Laguerre polynomials.
+
+Hermite: $H_2 = 4x^2 - 2$ gives $x^2 = \frac14H_2 + \frac12H_0$.
+
+Laguerre: $x = 1 - L_1$ and $L_2 = \frac{x^2 - 4x + 2}{2}$ give $x^2 = 2L_2 + 4x - 2 = 2L_2 + 4(1 - L_1) - 2 = 2L_0 - 4L_1 + 2L_2$.
 
 **2.13** [PY] Compute the Legendre coefficients of $\lvert x\rvert$ up to $P_6$ with SymPy and the mean square error of the approximations of degree 0, 2, 4, 6. Does the error tend to 0? How fast?
 
