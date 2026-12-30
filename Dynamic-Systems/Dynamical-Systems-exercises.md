@@ -293,7 +293,21 @@ Integrate $\dot x = x^2$, $x(0) = 1$, on $[0, 2]$ with `solve_ivp`. What happens
 
 **a)** Compute $e^{tN}$ for $N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, $e^{tK}$ for $K = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ and $e^{tD}$ for $D = \operatorname{diag}(1, -2)$, using the series.
 
+- $N^2 = 0$: $e^{tN} = I + tN = \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix}$.
+- $K^2 = -I$, $K^3 = -K$, $K^4 = I$, …:
+$$
+e^{tK} = I\left(1 - \frac{t^2}{2!} + \frac{t^4}{4!} - \cdots\right) + K\left(t - \frac{t^3}{3!} + \cdots\right) = \begin{pmatrix} \cos t & \sin t \\ -\sin t & \cos t \end{pmatrix}.
+$$
+- $D^k = \operatorname{diag}(1, (-2)^k)$: $e^{tD} = \operatorname{diag}(e^t, e^{-2t})$.
+
+
 **b)** With $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$, show that $e^{A+B} \ne e^Ae^B$. Why does the property fail?
+
+$e^A = I + A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, $e^B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, so $e^Ae^B = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$.
+
+$A + B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ satisfies $(A + B)^2 = I$, so $e^{A+B} = \cosh(1)I + \sinh(1)(A + B) = \begin{pmatrix} 1.543 & 1.175 \\ 1.175 & 1.543 \end{pmatrix} \ne e^Ae^B$.
+
+The rule $e^{A+B} = e^Ae^B$ requires $AB = BA$; here $AB = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \ne \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = BA$.
 
 ---
 
@@ -302,9 +316,38 @@ For each matrix find the Jordan (real canonical) form $J$, a matrix $P$ with $A 
 
 **a)** $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
 
+$\lambda^2 - 2\lambda - 3 = 0 \Rightarrow \lambda = 3, -1$; eigenvectors $(1, 1)$ and $(1, -1)$.
+
+$$
+P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},\quad J = \begin{pmatrix} 3 & 0 \\ 0 & -1 \end{pmatrix},\quad
+e^{tA} = Pe^{tJ}P^{-1} = \frac{1}{2}\begin{pmatrix} e^{3t} + e^{-t} & e^{3t} - e^{-t} \\ e^{3t} - e^{-t} & e^{3t} + e^{-t} \end{pmatrix}.
+$$
+
 **b)** $A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$
 
+$\lambda^2 - 4\lambda + 4 = 0 \Rightarrow \lambda = 2$ (double). $A - 2I = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}$ has rank 1: one eigenvector $\mathbf v = (1, -1)$. Generalized: $(A - 2I)\mathbf w = \mathbf v \Rightarrow w_1 + w_2 = 1$, take $\mathbf w = (1, 0)$.
+
+$$
+P = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix},\quad J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}.
+$$
+
+Since $(A - 2I)^2 = 0$: $e^{tA} = e^{2t}\left[I + t(A - 2I)\right] = e^{2t}\begin{pmatrix} 1 + t & t \\ -t & 1 - t \end{pmatrix}$.
+
 **c)** $A = \begin{pmatrix} -1 & -2 \\ 2 & -1 \end{pmatrix}$
+
+$\lambda^2 + 2\lambda + 5 = 0 \Rightarrow \lambda = -1 \pm 2i$. For $\lambda = -1 + 2i$: $(A - \lambda I)\mathbf v = \mathbf 0$, first row $-2iv_1 - 2v_2 = 0 \Rightarrow \mathbf v = (1, -i) = (1, 0) + i(0, -1)$.
+
+$$
+P = [\mathbf v_1 \mid \mathbf v_2] = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix},\quad J = \begin{pmatrix} -1 & 2 \\ -2 & -1 \end{pmatrix}
+$$
+
+(check: $P^{-1}AP = PAP = J$). Then
+
+$$
+e^{tA} = Pe^{tJ}P^{-1} = P\,e^{-t}\begin{pmatrix} \cos 2t & \sin 2t \\ -\sin 2t & \cos 2t \end{pmatrix}P = e^{-t}\begin{pmatrix} \cos 2t & -\sin 2t \\ \sin 2t & \cos 2t \end{pmatrix}.
+$$
+
+(Check: the derivative at $t = 0$ is $A$ ✓.)
 
 ---
 
@@ -312,12 +355,33 @@ For each matrix find the Jordan (real canonical) form $J$, a matrix $P$ with $A 
 
 **a)** Compute $e^{tA}$ for $A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{pmatrix}$.
 
+$A = 2I + N$ with $N^3 = 0$:
+
+$$
+e^{tA} = e^{2t}\left(I + tN + \frac{t^2}{2}N^2\right) = e^{2t}\begin{pmatrix} 1 & t & \frac{t^2}{2} \\ 0 & 1 & t \\ 0 & 0 & 1 \end{pmatrix}.
+$$
+
 **b)** Compute $e^{tB}$ for $B = \begin{pmatrix} -1 & 0 & 0 \\ 0 & 0 & -2 \\ 0 & 2 & 0 \end{pmatrix}$ and describe the orbits. Is the origin stable? Asymptotically stable?
+
+$B$ is block-diagonal: $(-1)$ and $\begin{pmatrix} 0 & -2 \\ 2 & 0 \end{pmatrix}$ (eigenvalues $\pm 2i$):
+
+$$
+e^{tB} = \begin{pmatrix} e^{-t} & 0 & 0 \\ 0 & \cos 2t & -\sin 2t \\ 0 & \sin 2t & \cos 2t \end{pmatrix}.
+$$
+
+Orbits: $x_1 = x_{10}e^{-t} \to 0$ while $(x_2, x_3)$ rotates on a circle of constant radius (counterclockwise, period $\pi$). Orbits spiral onto the $x_2x_3$ plane along cylinders, approaching the circle of their initial radius. The origin is **stable but not asymptotically stable** (eigenvalues $-1, \pm 2i$: the pair with zero real part is semisimple).
 
 ---
 
 ### **Exercise 3.4 — Initial value problem**
 Solve $\dot{\mathbf x} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}\mathbf x$, $\mathbf x(0) = (1, 0)^{T}$, using $e^{tA}$, and sketch the phase portrait showing this orbit.
+
+$$
+\mathbf x(t) = e^{tA}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \frac{1}{2}\begin{pmatrix} e^{3t} + e^{-t} \\ e^{3t} - e^{-t} \end{pmatrix}.
+$$
+
+Phase portrait: **saddle**. Unstable line along $(1, 1)$ ($\lambda = 3$), stable line along $(1, -1)$ ($\lambda = -1$). The orbit starts at $(1, 0)$, between the two lines; for large $t$ it approaches the unstable line $y = x$ going to infinity (first quadrant); for $t \to -\infty$ it is asymptotic to the stable line $y = -x$ (fourth quadrant). Note $x^2 - y^2 = e^{2t}$: the orbit is the right branch of the hyperbola family, parametrized by $t$.
+
 
 ---
 
@@ -325,8 +389,28 @@ Solve $\dot{\mathbf x} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}\mathbf x$,
 Classify the origin (type and stability) using the trace–determinant diagram, and sketch the phase portrait:
 
 **a)** $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ **b)** $\begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix}$ **c)** $\begin{pmatrix} 1 & -5 \\ 1 & -1 \end{pmatrix}$ **d)** $\begin{pmatrix} -1 & 2 \\ -2 & -1 \end{pmatrix}$
-
 **e)** $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ **f)** $\begin{pmatrix} 3 & 0 \\ 0 & 3 \end{pmatrix}$ **g)** $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$
+
+| Matrix | $\tau$ | $\Delta$ | $\tau^2 - 4\Delta$ | Eigenvalues | Type |
+|---|---|---|---|---|---|
+| a | 2 | $-3$ | 16 | $3, -1$ | **saddle** (unstable) |
+| b | $-4$ | 3 | 4 | $-1, -3$ | **stable node** |
+| c | 0 | 4 | $-16$ | $\pm 2i$ | **center** (stable, not asymptotically) |
+| d | $-2$ | 5 | $-16$ | $-1 \pm 2i$ | **stable spiral** |
+| e | 4 | 4 | 0 | $2, 2$ (one eigenvector) | **unstable degenerate node** |
+| f | 6 | 9 | 0 | $3, 3$ ($A = 3I$) | **unstable star** |
+| g | 2 | 0 | 4 | $2, 0$ | **line of equilibria** (unstable) |
+
+Sketch notes:
+
+- **a:** eigenvectors $(1,1)$ (out) and $(1,-1)$ (in), hyperbolas between.
+- **b:** eigenvectors $(1, 1)$ ($\lambda = -1$, slow) and $(1, -1)$ ($\lambda = -3$, fast); orbits enter tangent to $y = x$.
+- **c:** ellipses; at $(1, 0)$, $\dot{\mathbf x} = (1, 1)$: counterclockwise.
+- **d:** at $(1, 0)$, $\dot{\mathbf x} = (-1, -2)$: clockwise inward spirals.
+- **e:** single eigenvector $(1, 0)$; all orbits leave the origin tangent to the $x$-axis and bend.
+- **f:** straight rays outward.
+- **g:** the line $x + y = 0$ ($\ker A$) consists of equilibria; other orbits are straight lines parallel to $(1, 1)$, moving away from that line ($\lambda = 2$).
+
 
 ---
 
@@ -335,6 +419,17 @@ Decide whether the origin is asymptotically stable, stable (not asymptotically) 
 
 **a)** $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ **b)** $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$ **c)** $\begin{pmatrix} 0 & 1 \\ -4 & 0 \end{pmatrix}$ **d)** $\begin{pmatrix} -1 & 1 \\ 0 & -1 \end{pmatrix}$ **e)** $\begin{pmatrix} 0 & 0 \\ 0 & -3 \end{pmatrix}$
 
+**a)** $\lambda = 0$ (double) with a Jordan block: $x = x_0 + y_0t$, $y = y_0$. Orbits with $y_0 \ne 0$ go to infinity: **unstable**.
+
+**b)** $A = 0$: every point is an equilibrium; solutions are constant: **stable, not asymptotically**.
+
+**c)** $\lambda = \pm 2i$: center: **stable, not asymptotically**.
+
+**d)** $\lambda = -1$ (double, Jordan block): $\operatorname{Re}\lambda < 0$: **asymptotically stable** (degenerate node; the factor $te^{-t}$ still decays).
+
+**e)** $\lambda = 0, -3$, diagonal (semisimple): the $x$-axis is a line of equilibria, other orbits approach it vertically: **stable, not asymptotically** (the origin attracts only the $y$-axis).
+
+
 ---
 
 ### **Exercise 3.7 — Trace–determinant bifurcation diagram**
@@ -342,7 +437,23 @@ For $A(a) = \begin{pmatrix} a & 1 \\ -4 & -2 \end{pmatrix}$, $a \in \mathbb R$:
 
 **a)** Express $\tau$ and $\Delta$ in terms of $a$ and draw the curve $(\tau(a), \Delta(a))$ in the trace–determinant plane.
 
+$\tau = a - 2$, $\Delta = -2a + 4 = 4 - 2a$. Eliminating $a = \tau + 2$: $\Delta = -2\tau$, a **straight line** through $(0, 0)$ with slope $-2$, traversed from upper left ($a \to -\infty$) to lower right.
+
+$$
+\tau^2 - 4\Delta = (a - 2)^2 - 4(4 - 2a) = a^2 + 4a - 12 = (a + 6)(a - 2).
+$$
+
 **b)** Find all values of $a$ where the type of the origin changes, and the type in each interval.
+
+| $a$ | $\tau$ | $\Delta$ | $\tau^2 - 4\Delta$ | Type |
+|---|---|---|---|---|
+| $a < -6$ | $< 0$ | $> 0$ | $> 0$ | stable node |
+| $a = -6$ | $-8$ | 16 | 0 | stable degenerate node |
+| $-6 < a < 2$ | $< 0$ | $> 0$ | $< 0$ | stable spiral |
+| $a = 2$ | 0 | 0 | 0 | $\lambda = 0$ double: $A^2 = 0$ (nilpotent); the line $2x + y = 0$ is made of equilibria and the other orbits are parallel lines (shear) |
+| $a > 2$ | $> 0$ | $< 0$ | $> 0$ | saddle |
+
+Bifurcation values: $a = -6$ (node ↔ spiral, no change of stability) and $a = 2$ (sink ↔ saddle: the curve crosses $\Delta = 0$; at $a = 2$ it passes through the origin of the plane).
 
 ---
 
@@ -358,6 +469,19 @@ A_5 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix},\
 A_6 = \begin{pmatrix} 3 & 0 \\ 0 & -1 \end{pmatrix}
 $$
 
+Hyperbolic classes are determined by the number of eigenvalues with negative real part:
+
+| Matrix | Eigenvalues | # with $\operatorname{Re} < 0$ | Class |
+|---|---|---|---|
+| $A_1$ | $-1, -3$ | 2 | sink |
+| $A_2$ | $-1 \pm 2i$ | 2 | sink |
+| $A_3$ | $3, -1$ | 1 | saddle |
+| $A_4$ | $2, 2$ | 0 | source |
+| $A_5$ | $\pm i$ | — | **non-hyperbolic** (center) |
+| $A_6$ | $3, -1$ | 1 | saddle |
+
+**Equivalent:** $A_1 \sim A_2$ (a node and a spiral are topologically equivalent), and $A_3 \sim A_6$. $A_4$ and $A_5$ are each in their own class.
+
 ---
 
 ### **Exercise 3.9 — Gradient systems**
@@ -365,9 +489,38 @@ Decide whether each system is a gradient system. If it is, find the potential $V
 
 **a)** $\dot x = -2x + y$, $\dot y = x - 2y$
 
+$\frac{\partial f}{\partial y} = 1 = \frac{\partial g}{\partial x}$: **gradient**. $-\frac{\partial V}{\partial x} = -2x + y \Rightarrow V = x^2 - xy + h(y)$; $-\frac{\partial V}{\partial y} = x - h'(y) = x - 2y \Rightarrow h = y^2$:
+
+$$
+V(x, y) = x^2 - xy + y^2.
+$$
+
+Only equilibrium $(0, 0)$, the minimum of $V$ (positive definite quadratic form); eigenvalues of $\begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix}$: $-1, -3$: **stable node**. Level curves: ellipses with axes along $y = \pm x$; orbits cross them perpendicularly toward the center.
+
 **b)** $\dot x = x - x^3$, $\dot y = -y$
 
+$$
+\frac{\partial f}{\partial y}=0=\frac{\partial g}{\partial x}
+$$
+
+therefore is gradient.
+
+$$
+\begin{align*}
+-\frac{\partial V}{\partial x}=x^{3}-x  \\
+\Rightarrow V=\frac{x^{4}}{4}-\frac{x^{2}}{2}+h(y)  \\
+-\frac{\partial V}{\partial y}=h'(y)=-y \\
+\Rightarrow h(y)=\frac{y^{2}}{2}
+\end{align*}
+$$
+
+$\therefore\quad V=\frac{x^{4}}{4}-\frac{x^{2}}{2}+\frac{y^{2}}{2}$
+
+Equilibria $(0, 0)$, $(\pm 1, 0)$. Jacobian $\operatorname{diag}(1 - 3x^2, -1)$: at $(0, 0)$: $\operatorname{diag}(1, -1)$, **saddle** (saddle point of $V$); at $(\pm 1, 0)$: $\operatorname{diag}(-2, -1)$, **stable nodes** (minima of $V$, a "double well"). The $y$-axis is the stable manifold of the saddle and separates the two basins of attraction.
+
 **c)** $\dot x = y$, $\dot y = -x$
+
+$\frac{\partial f}{\partial y} = 1 \ne -1 = \frac{\partial g}{\partial x}$: **not gradient** (consistent: it is a center with closed orbits, impossible for a gradient system).
 
 ---
 
@@ -375,7 +528,23 @@ Decide whether each system is a gradient system. If it is, find the potential $V
 
 **a)** Solve $\dot{\mathbf x} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\mathbf x + \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ and describe its orbits.
 
+$A^2 = -I$, so $A^{-1} = -A$ and $\mathbf x^* = -A^{-1}\mathbf b = A\mathbf b = (1, 0)$. With $e^{tA} = \begin{pmatrix} \cos t & \sin t \\ -\sin t & \cos t \end{pmatrix}$:
+
+$$
+\mathbf x(t) = \begin{pmatrix} 1 \\ 0 \end{pmatrix} + \begin{pmatrix} \cos t & \sin t \\ -\sin t & \cos t \end{pmatrix}\left(\mathbf x_0 - \begin{pmatrix} 1 \\ 0 \end{pmatrix}\right).
+$$
+
+Orbits: circles centered at $(1, 0)$, traversed clockwise with period $2\pi$ (a center shifted to $(1, 0)$).
+
 **b)** Solve $\dot x_1 = -x_1$, $\dot x_2 = -2x_2 + e^{-t}$, with $\mathbf x(0) = (x_{10}, x_{20})$. What happens as $t \to \infty$?
+
+$x_1 = x_{10}e^{-t}$. For $x_2$: integrating factor $e^{2t}$, $(x_2e^{2t})' = e^{t}$, $x_2e^{2t} = e^t + C$:
+
+$$
+x_2(t) = e^{-t} + (x_{20} - 1)e^{-2t}.
+$$
+
+Both components go to 0: every solution approaches the origin (now along the direction $(x_{10}, 1)$, dominated by $e^{-t}$).
 
 ---
 
@@ -384,9 +553,24 @@ A mass–spring system satisfies $\ddot x + c\dot x + 4x = 0$, $c \ge 0$.
 
 **a)** Write it as a first-order system and compute $\tau$ and $\Delta$.
 
+$y = \dot x$: $A = \begin{pmatrix} 0 & 1 \\ -4 & -c \end{pmatrix}$, $\tau = -c$, $\Delta = 4$, $\tau^2 - 4\Delta = c^2 - 16$.
+
 **b)** Classify the equilibrium for every $c \ge 0$ and interpret physically (undamped, underdamped, critically damped, overdamped).
 
+| $c$ | Type | Physical behavior |
+|---|---|---|
+| $0$ | center | undamped: oscillates forever with frequency 2 |
+| $0 < c < 4$ | stable spiral | underdamped: decaying oscillations |
+| $c = 4$ | stable degenerate node | critically damped: fastest return without oscillating |
+| $c > 4$ | stable node | overdamped: slow return without oscillation |
+
 **c)** For $c = 4$, find $e^{tA}$.
+
+$\lambda = -2$ (double), $A + 2I = \begin{pmatrix} 2 & 1 \\ -4 & -2 \end{pmatrix}$, $(A + 2I)^2 = 0$:
+
+$$
+e^{tA} = e^{-2t}\left[I + t(A + 2I)\right] = e^{-2t}\begin{pmatrix} 1 + 2t & t \\ -4t & 1 - 2t \end{pmatrix}.
+$$
 
 ---
 
@@ -422,7 +606,24 @@ $\dot x = x(3 - x - 2y)$, $\dot y = y(2 - x - y)$, $x, y \ge 0$.
 
 **a)** Find the equilibria and classify them by linearization.
 
+$x = 0$ or $x + 2y = 3$; $y = 0$ or $x + y = 2$. Equilibria: $(0, 0)$, $(3, 0)$, $(0, 2)$, and from $x + 2y = 3$, $x + y = 2$: $(1, 1)$.
+
+$$
+J = \begin{pmatrix} 3 - 2x - 2y & -2x \\ -y & 2 - x - 2y \end{pmatrix}.
+$$
+
+| Equilibrium | $J$ | Eigenvalues | Type |
+|---|---|---|---|
+| $(0, 0)$ | $\begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}$ | $3, 2$ | unstable node |
+| $(3, 0)$ | $\begin{pmatrix} -3 & -6 \\ 0 & -1 \end{pmatrix}$ | $-3, -1$ | stable node |
+| $(0, 2)$ | $\begin{pmatrix} -1 & 0 \\ -2 & -2 \end{pmatrix}$ | $-1, -2$ | stable node |
+| $(1, 1)$ | $\begin{pmatrix} -1 & -2 \\ -1 & -1 \end{pmatrix}$ | $-1 \pm \sqrt 2$ | **saddle** ($\Delta = -1$) |
+
+All are hyperbolic, so by Hartman–Grobman the classification holds for the nonlinear system.
+
 **b)** Draw the nullclines and the phase portrait. What is the biological outcome?
+
+Nullclines: $x$-nullclines $x = 0$ and $x + 2y = 3$; $y$-nullclines $y = 0$ and $x + y = 2$. The two interior lines cross at the saddle $(1, 1)$. The stable manifold of the saddle (a curve through $(1, 1)$ coming from the origin and from infinity) divides the quadrant into two **basins**: initial conditions on one side go to $(3, 0)$ (species $y$ dies out), on the other side to $(0, 2)$ (species $x$ dies out). **Competitive exclusion**: the winner depends on the initial populations; coexistence $(1, 1)$ is unstable.
 
 ---
 
@@ -431,7 +632,18 @@ $\dot x = x(2 - y)$, $\dot y = y(x - 1)$, $x, y \ge 0$.
 
 **a)** Find and classify the equilibria by linearization. Why is the linearization inconclusive at one of them?
 
+Equilibria $(0, 0)$ and $(1, 2)$. $J = \begin{pmatrix} 2 - y & -x \\ y & x - 1 \end{pmatrix}$.
+
+- $(0, 0)$: $\operatorname{diag}(2, -1)$: **saddle** (the axes are invariant: prey grows alone, predators die alone).
+- $(1, 2)$: $\begin{pmatrix} 0 & -1 \\ 2 & 0 \end{pmatrix}$, $\lambda = \pm i\sqrt 2$: **linear center**. It is non-hyperbolic, so Hartman–Grobman does not apply: the nonlinear system could have a center or a spiral there.
+
 **b)** Show that $H(x, y) = x - \ln x + y - 2\ln y$ is constant along orbits and conclude what the orbits look like.
+
+$$
+\dot H = \left(1 - \frac{1}{x}\right)\dot x + \left(1 - \frac{2}{y}\right)\dot y = \frac{x - 1}{x}x(2 - y) + \frac{y - 2}{y}y(x - 1) = (x - 1)(2 - y) + (y - 2)(x - 1) = 0.
+$$
+
+$H$ is constant along orbits, so they lie on level curves of $H$. $H$ is the sum of $x - \ln x$ (convex, minimum at $x = 1$) and $y - 2\ln y$ (convex, minimum at $y = 2$): it has a strict minimum at $(1, 2)$ and its level curves near it are **closed curves**. Hence $(1, 2)$ is a **nonlinear center** and every orbit in the open quadrant is a closed orbit: periodic oscillations of both populations.
 
 ---
 
@@ -440,7 +652,21 @@ Consider $\dot x = -y + ax(x^2 + y^2)$, $\dot y = x + ay(x^2 + y^2)$, with $a$ a
 
 **a)** Linearize at the origin and classify.
 
+$J(0, 0) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, $\lambda = \pm i$: linear **center** (counterclockwise), whatever $a$.
+
 **b)** Write the system in polar coordinates and determine the true behavior for $a > 0$, $a = 0$ and $a < 0$.
+
+$r\dot r = x\dot x + y\dot y = a(x^2 + y^2)^2 = ar^4$ and $r^2\dot\theta = x\dot y - y\dot x = x^2 + y^2 = r^2$:
+
+$$
+\dot r = ar^3,\qquad \dot\theta = 1.
+$$
+
+- $a > 0$: $r$ increases: **unstable spiral** (in fact $r$ blows up in finite time).
+- $a = 0$: $r$ constant: true **center**.
+- $a < 0$: $r$ decreases to 0 (slowly, $r \sim 1/\sqrt{2\lvert a\rvert t}$): **stable spiral**.
+
+The same linearization (a center) corresponds to three different nonlinear behaviors: for non-hyperbolic equilibria linearization does not decide.
 
 ---
 
@@ -449,7 +675,18 @@ $\dot\theta = \omega$, $\dot\omega = -\sin\theta - c\omega$, $c \ge 0$.
 
 **a)** Find the equilibria and classify them for $c = 0$, $0 < c < 2$ and $c > 2$.
 
+Equilibria: $\omega = 0$, $\sin\theta = 0$: $(k\pi, 0)$. $J = \begin{pmatrix} 0 & 1 \\ -\cos\theta & -c \end{pmatrix}$.
+
+- $k$ **odd** ($\cos\theta = -1$): $J = \begin{pmatrix} 0 & 1 \\ 1 & -c \end{pmatrix}$, $\Delta = -1 < 0$: **saddle** for every $c$ (inverted pendulum).
+- $k$ **even** ($\cos\theta = 1$): $J = \begin{pmatrix} 0 & 1 \\ -1 & -c \end{pmatrix}$, $\tau = -c$, $\Delta = 1$, $\tau^2 - 4\Delta = c^2 - 4$:
+    - $c = 0$: linear center (non-hyperbolic; see (b));
+    - $0 < c < 2$: **stable spiral** (damped oscillations around the bottom);
+    - $c > 2$: **stable node** (overdamped);
+    - ($c = 2$: stable degenerate node.)
+
 **b)** For $c = 0$, show that $E = \frac{1}{2}\omega^2 - \cos\theta$ is conserved and conclude that $(0, 0)$ is a nonlinear center.
+
+$\dot E = \omega\dot\omega + \sin\theta\,\dot\theta = \omega(-\sin\theta) + \sin\theta\,\omega = 0$. Near $(0, 0)$, $E \approx -1 + \frac{\omega^2}{2} + \frac{\theta^2}{2}$ has a strict minimum, so its level curves are closed curves around $(0, 0)$: **nonlinear center** (small oscillations are periodic). For larger energies ($E > 1$) the orbits are rotations (the pendulum goes over the top), separated from oscillations by the separatrices through the saddles ($E = 1$).
 
 ---
 
