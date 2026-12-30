@@ -804,10 +804,28 @@ Read the table right to left for a min primal (its dual is a max). Mnemonic: in 
 
 ### **Example 4.1.1 (symmetric pair — running example)**
 
-Primal: $\max z = 5x_1 + 4x_2$ s.t. $6x_1 + 4x_2 \le 24\ (y_1)$, $x_1 + 2x_2 \le 6\ (y_2)$, $x \ge 0$. Transpose $A$, swap $\mathbf b$ and $\mathbf c$:
+Primal: 
 
 $$
-\min w = 24y_1 + 6y_2\quad\text{s.t.}\quad 6y_1 + y_2 \ge 5\ (x_1),\quad 4y_1 + 2y_2 \ge 4\ (x_2),\quad y_1, y_2 \ge 0.
+\begin{aligned}
+\max z = 5x_1 + 4x_2 \\
+\text{s.t.} \\
+6x_1 + 4x_2 \le 24\ (y_1)  \\
+x_1 + 2x_2 \le 6\ (y_2) \\
+x \ge 0
+\end{aligned}
+$$ 
+
+Transpose $A$, swap $\mathbf b$ and $\mathbf c$:
+
+$$
+\begin{aligned}
+\min w = 24y_1 + 6y_2   \\
+\text{s.t.} \\
+6y_1 + y_2 \ge 5\ (x_1),\\
+4y_1 + 2y_2 \ge 4\ (x_2) \\
+y_1, y_2 \ge 0
+\end{aligned}
 $$
 
 *Reading:* $y_i$ is the value of one ton of raw material $i$. Each dual constraint says that the raw materials used by one ton of paint must be worth at least the profit of that ton.
@@ -863,7 +881,15 @@ $$
 \mathbf c^{T}\mathbf x \le \mathbf b^{T}\mathbf y.
 $$
 
-**Proof.** $\mathbf c^{T}\mathbf x \le (A^{T}\mathbf y)^{T}\mathbf x = \mathbf y^{T}A\mathbf x \le \mathbf y^{T}\mathbf b$, using $\mathbf x \ge \mathbf 0$, $A^{T}\mathbf y \ge \mathbf c$ and $\mathbf y \ge \mathbf 0$, $A\mathbf x \le \mathbf b$. ∎
+**Proof.** 
+
+$$
+\begin{aligned}
+\mathbf c^{T}\mathbf x \le (A^{T}\mathbf y)^{T}\mathbf x = \mathbf y^{T}A\mathbf x \le \mathbf y^{T}\mathbf b \\
+\text{using}\quad \mathbf x \ge \mathbf 0\quad\text{and}\quad A^{T}\mathbf y \ge \mathbf c,    \\
+\mathbf y \ge \mathbf 0\quad \text{and}\quad A\mathbf x \le \mathbf b
+\end{aligned}
+$$. ∎
 
 **Corollaries**
 

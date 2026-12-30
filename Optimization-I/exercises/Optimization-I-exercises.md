@@ -653,11 +653,77 @@ $$
 
 **a)** The dual of Exercise 3.2.
 
-**b)** $\max z = 5x_1 + 12x_2 + 4x_3$ s.t. $x_1 + 2x_2 + x_3 \le 10$, $2x_1 - x_2 + 3x_3 = 8$, $x_1, x_2, x_3 \ge 0$.
+$$
+\max z = 3x_1 + 2x_2 + 5x_3\quad\text{s.t.}\quad
+\begin{cases}
+x_1 + 2x_2 + x_3 \le 430 \\
+3x_1 + 2x_3 \le 460 \\
+x_1 + 4x_2 \le 420 \\
+x_1, x_2, x_3 \ge 0
+\end{cases}
+$$
+
+The dual would be
+
+$$
+\min w = 430y_1 + 460y_2 + 420y_3\quad\text{s.t.}\quad
+\begin{cases}
+y_1 + 3y_2 + y_3 \ge 3 \\
+2y_1 + 4y_3  \ge 2 \\
+y_1 + 2y_2 \ge 5 \\
+y_1, y_2, y_3 \ge 0
+\end{cases}
+$$
+
+**b)** 
+
+$$
+\max z = 5x_1 + 12x_2 + 4x_3\quad\text{s.t.}\quad
+\begin{cases}
+x_1 + 2x_2 + x_3 \le 10 \\
+2x_1 - x_2 + 3x_3 = 8   \\
+x_1, x_2, x_3 \ge 0
+\end{cases}
+$$
+
+$$
+\max z = 10y_1 + 8y_2\quad\text{s.t.}\quad
+\begin{cases}
+y_1 + 2y_2 \ge 5 \\
+2y_1 - y_2 \ge 8   \\
+y_1 + 3y_2 \ge 4
+y_1\ge 0,\quad y_2\quad\text{free}
+\end{cases}
+$$
 
 **c)** $\min z = 3x_1 + 2x_2$ s.t. $3x_1 + x_2 \ge 3$, $4x_1 + 3x_2 \ge 6$, $x_1 + x_2 \le 3$, $x_1, x_2 \ge 0$.
 
+The primal is a min: read the table from right to left. In a min, "$\ge$" is natural ($y \ge 0$) and "$\le$" is unnatural ($y \le 0$):
+
+$$
+\max\ w = 3y_1 + 6y_2 + 3y_3\quad\text{s.t.}\quad
+\begin{cases}
+3y_1 + 4y_2 + y_3 \le 3 \\
+y_1 + 3y_2 + y_3 \le 2 \\
+y_1, y_2 \ge 0,\ y_3 \le 0
+\end{cases}
+$$
+
 **d)** $\max z = x_1 - 2x_2 + 3x_3$ s.t. $x_1 + x_2 + x_3 \le 6$, $2x_1 - x_2 \ge 1$, $x_1 \ge 0$, $x_2 \le 0$, $x_3$ free.
+
+Constraint 1 ($\le$): $y_1 \ge 0$; constraint 2 ($\ge$, unnatural in a max): $y_2 \le 0$. $x_1 \ge 0$: dual constraint $\ge$; $x_2 \le 0$: dual constraint $\le$; $x_3$ free: dual constraint $=$:
+
+$$
+\min\ w = 6y_1 + y_2\quad\text{s.t.}\quad
+\begin{cases}
+y_1 + 2y_2 \ge 1 \\
+y_1 - y_2 \le -2 \\
+y_1 = 3 \\
+y_1 \ge 0,\ y_2 \le 0
+\end{cases}
+$$
+
+(Bonus: $y_1 = 3$ and $y_1 - y_2 \le -2$ give $y_2 \ge 5$, impossible with $y_2 \le 0$. The dual is infeasible, and indeed the primal is unbounded: $x = (0, -t, 6 + t)$ is feasible for $t \ge 1$ with $z = 18 + 5t$.)
 
 ---
 
@@ -665,7 +731,27 @@ $$
 
 **a)** From the optimal tableau of Exercise 3.2, read the optimal dual solution, check that it is dual feasible and that $w^* = z^*$.
 
+The $z$-row under $s_1, s_2, s_3$ in the optimal tableau of 3.2 is $(1, 2, 0)$, so $\mathbf y^* = (1, 2, 0)$.
+
+Dual constraints: $1 + 6 + 0 = 7 \ge 3$ ✓; $2 + 0 = 2 \ge 2$ ✓; $1 + 4 = 5 \ge 5$ ✓; $\mathbf y \ge \mathbf 0$ ✓.
+
+$w^* = 430(1) + 460(2) + 420(0) = 1350 = z^*$ ✓. (The surplus of dual constraint 1, $7 - 3 = 4$, is the $z$-row coefficient of $x_1$.)
+
 **b)** From the optimal Big M tableau of Exercise 3.7, find the optimal dual solution (careful with the artificial and surplus columns) and verify strong duality.
+
+The dual of 3.7 is $\max w = 3y_1 + 6y_2 + 4y_3$ s.t. $3y_1 + 4y_2 + y_3 \le 4$, $y_1 + 3y_2 + 2y_3 \le 1$, $y_1$ free, $y_2 \ge 0$, $y_3 \le 0$.
+
+In the final tableau, $z_j - c_j = \mathbf y^{T}\mathbf a_j - c_j$:
+
+- $R_1$ (column $\mathbf e_1$, cost $M$): $y_1 - M = -M + \frac{7}{5} \Rightarrow y_1 = \frac{7}{5}$.
+- $x_3$ (surplus, column $-\mathbf e_2$, cost 0): $-y_2 = 0 \Rightarrow y_2 = 0$ (also from $R_2$: $y_2 - M = -M$).
+- $x_4$ (slack, column $\mathbf e_3$, cost 0): $y_3 = -\frac{1}{5}$.
+
+$\mathbf y^* = \left(\frac{7}{5}, 0, -\frac{1}{5}\right)$. Check: $3\cdot\frac{7}{5} - \frac{1}{5} = 4 \le 4$ ✓; $\frac{7}{5} - \frac{2}{5} = 1 \le 1$ ✓; signs ✓.
+
+$$
+w^* = 3\cdot\tfrac{7}{5} + 0 + 4\cdot\left(-\tfrac{1}{5}\right) = \tfrac{21 - 4}{5} = \tfrac{17}{5} = z^*.\ ✓
+$$
 
 ---
 
@@ -683,7 +769,41 @@ $$
 
 **a)** Write the dual and solve it graphically.
 
+Dual:
+
+$$
+\max\ w = 4y_1 + 3y_2\quad\text{s.t.}\quad
+\begin{cases}
+y_1 + 2y_2 \le 2 & (x_1) \\
+y_1 - 2y_2 \le 3 & (x_2) \\
+2y_1 + 3y_2 \le 5 & (x_3) \\
+y_1 + y_2 \le 2 & (x_4) \\
+3y_1 + y_2 \le 3 & (x_5) \\
+y_1, y_2 \ge 0
+\end{cases}
+$$
+
+Vertices of the dual region: $(0,0)$: 0; $(1, 0)$: 4 (on $3y_1 + y_2 = 3$); $(0, 1)$: 3 (on $y_1 + 2y_2 = 2$); and the intersection of $y_1 + 2y_2 = 2$ with $3y_1 + y_2 = 3$: $y_1 = \frac{4}{5}$, $y_2 = \frac{3}{5}$, $w = \frac{16 + 9}{5} = 5$. The other constraints are not binding there. **Dual optimum:** $\mathbf y^* = \left(\frac{4}{5}, \frac{3}{5}\right)$, $w^* = 5$.
+
 **b)** Use complementary slackness to find the optimal primal solution.
+
+Check each dual constraint at $\mathbf y^*$:
+
+| Dual constraint | Value | Binding? | Consequence |
+|---|---|---|---|
+| ($x_1$) $y_1 + 2y_2$ | $2 = 2$ | yes | $x_1$ may be $> 0$ |
+| ($x_2$) $y_1 - 2y_2$ | $-\frac{2}{5} < 3$ | no | $x_2 = 0$ |
+| ($x_3$) $2y_1 + 3y_2$ | $\frac{17}{5} < 5$ | no | $x_3 = 0$ |
+| ($x_4$) $y_1 + y_2$ | $\frac{7}{5} < 2$ | no | $x_4 = 0$ |
+| ($x_5$) $3y_1 + y_2$ | $3 = 3$ | yes | $x_5$ may be $> 0$ |
+
+Since $y_1, y_2 > 0$, both primal constraints are **binding**:
+
+$$
+x_1 + 3x_5 = 4,\qquad 2x_1 + x_5 = 3 \Rightarrow x_1 = 1,\ x_5 = 1.
+$$
+
+**Primal optimum:** $\mathbf x^* = (1, 0, 0, 0, 1)$, $z^* = 2 + 3 = 5 = w^*$ ✓.
 
 ---
 
@@ -692,13 +812,33 @@ For the furniture problem (Exercises 2.1 and 3.3):
 
 **a)** Find the shadow price of each resource and interpret it.
 
+From the optimal tableau of 3.3, under $s_1, s_2, s_3$: $\mathbf y^* = (0, 10, 10)$.
+
+- Lumber: \$0 per board foot (24 board feet are left over; more lumber adds nothing).
+- Finishing: \$10 per hour.
+- Carpentry: \$10 per hour.
+
 **b)** Should the company buy extra finishing hours at \$8 per hour? And extra lumber at \$1 per board foot?
+
+Finishing: yes, $8 < 10$: each extra hour bought gives a net gain of \$2 (within the range of (c)). Lumber: no, its shadow price is 0.
 
 **c)** Within what range of finishing hours does its shadow price remain valid?
 
+$B^{-1}$ is read under $s_1, s_2, s_3$ (rows $s_1, x_3, x_1$):
+
+$$
+B^{-1} = \begin{pmatrix} 1 & 2 & -8 \\ 0 & 2 & -4 \\ 0 & -\frac{1}{2} & \frac{3}{2} \end{pmatrix}.
+$$
+
+With $b_2 = 20 + \Delta$: $\mathbf x_B = (24 + 2\Delta,\; 8 + 2\Delta,\; 2 - \tfrac{1}{2}\Delta) \ge \mathbf 0 \Rightarrow -4 \le \Delta \le 4$. So the shadow price \$10 is valid for **16 ≤ finishing hours ≤ 24** (at most 4 extra hours are worth buying at that price).
+
 **d)** Tables are not produced. Explain why using the dual prices, and find the minimum price of a table that would make it worth producing.
 
+The reduced cost of $x_2$ (tables) is 5: the resources a table uses are worth $6(0) + 2(10) + 1.5(10) = 35$, but a table earns only 30. Producing one would reduce profit by \$5. Tables become worth producing if their profit is **at least \$35**.
+
 **e)** Verify that the total profit equals the total value of the resources.
+
+$\sum b_iy_i = 48(0) + 20(10) + 8(10) = 280 = z^*$ ✓
 
 ---
 
@@ -706,9 +846,20 @@ For the furniture problem (Exercises 2.1 and 3.3):
 
 **a)** Prove the weak duality theorem for the symmetric pair.
 
+See Theorem 4.2 of the notes: for feasible $\mathbf x$, $\mathbf y$,
+$\mathbf c^{T}\mathbf x \le (A^{T}\mathbf y)^{T}\mathbf x = \mathbf y^{T}(A\mathbf x) \le \mathbf y^{T}\mathbf b$. The first inequality uses $\mathbf c \le A^{T}\mathbf y$ and $\mathbf x \ge \mathbf 0$; the second uses $A\mathbf x \le \mathbf b$ and $\mathbf y \ge \mathbf 0$. ∎
+
 **b)** Prove that the dual of the dual is the primal (symmetric pair).
 
+The dual $\min\ \mathbf b^{T}\mathbf y$ s.t. $A^{T}\mathbf y \ge \mathbf c$, $\mathbf y \ge \mathbf 0$ can be written as $\max\ (-\mathbf b)^{T}\mathbf y$ s.t. $(-A^{T})\mathbf y \le -\mathbf c$, $\mathbf y \ge \mathbf 0$ (canonical max form). Its dual by the symmetric rule is $\min\ (-\mathbf c)^{T}\mathbf x$ s.t. $(-A^{T})^{T}\mathbf x \ge -\mathbf b$, $\mathbf x \ge \mathbf 0$, i.e. $\max\ \mathbf c^{T}\mathbf x$ s.t. $A\mathbf x \le \mathbf b$, $\mathbf x \ge \mathbf 0$: the primal. ∎
+
 **c)** Write the dual of Exercise 3.4 and show that it is infeasible. Which theorem does this illustrate?
+
+$$
+\min\ w = 10y_1 + 40y_2\quad\text{s.t.}\quad y_1 + 2y_2 \ge 2,\quad -y_1 \ge 1,\quad y_1, y_2 \ge 0.
+$$
+
+The second constraint requires $y_1 \le -1$, incompatible with $y_1 \ge 0$: the dual is **infeasible**. This illustrates the corollary of weak duality (and the table of Theorem 4.3): if the primal is unbounded, the dual is infeasible.
 
 ---
 
