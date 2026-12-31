@@ -748,27 +748,104 @@ $$
 
 Which are unbiased? Find their variances and the efficiency of $\hat\mu_2$ relative to $\hat\mu_1$. Which ones are consistent?
 
+| Estimator | Mean | Unbiased? | Variance |
+|---|---|---|---|
+| $\hat\mu_1 = \bar X$ | $\mu$ | yes | $\sigma^2/n$ |
+| $\hat\mu_2 = \frac{X_1 + X_n}{2}$ | $\mu$ | yes | $\sigma^2/2$ |
+| $\hat\mu_3 = \frac{X_1 + 2X_2}{3}$ | $\mu$ | yes | $\frac{1 + 4}{9}\sigma^2 = \frac{5}{9}\sigma^2$ |
+| $\hat\mu_4 = \frac{X_1 + X_2 + X_3}{2}$ | $\frac{3}{2}\mu$ | no (bias $\frac{\mu}{2}$) | $\frac{3}{4}\sigma^2$ |
+
+Efficiency of $\hat\mu_2$ relative to $\hat\mu_1$: $\dfrac{\operatorname{Var}(\hat\mu_1)}{\operatorname{Var}(\hat\mu_2)} = \dfrac{\sigma^2/n}{\sigma^2/2} = \dfrac{2}{n}$; for $n = 10$, $\hat\mu_2$ is only 20% as efficient as $\bar X$.
+
+Only $\bar X$ is consistent: the variances of $\hat\mu_2$ and $\hat\mu_3$ do not go to 0 (they use a fixed number of observations), and $\hat\mu_4$ is biased as well.
+
+---
+
 ### **Exercise 5.2 — Estimating $\theta$ in $U(0, \theta)$**
 Compare $\hat\theta_1 = 2\bar X$, $\hat\theta_2 = Y_{(n)}$ and $\hat\theta_3 = \frac{n+1}{n}Y_{(n)}$: bias, variance, MSE and consistency. Which would you use?
+
+Using $E[\bar X] = \theta/2$, $\operatorname{Var}(X) = \theta^2/12$ and Exercise 2.4(d):
+
+| Estimator | Bias | Variance | MSE |
+|---|---|---|---|
+| $2\bar X$ | 0 | $\dfrac{\theta^2}{3n}$ | $\dfrac{\theta^2}{3n}$ |
+| $Y_{(n)}$ | $-\dfrac{\theta}{n+1}$ | $\dfrac{n\theta^2}{(n+1)^2(n+2)}$ | $\dfrac{2\theta^2}{(n+1)(n+2)}$ |
+| $\frac{n+1}{n}Y_{(n)}$ | 0 | $\dfrac{\theta^2}{n(n+2)}$ | $\dfrac{\theta^2}{n(n+2)}$ |
+
+(MSE of $Y_{(n)}$: $\frac{n\theta^2}{(n+1)^2(n+2)} + \frac{\theta^2}{(n+1)^2} = \frac{\theta^2(2n + 2)}{(n+1)^2(n+2)}$.)
+
+All three MSEs go to 0, so all three are **consistent**. For $n > 1$:
+
+- $\frac{1}{n(n+2)} < \frac{1}{3n}$ because $n + 2 > 3$;
+- $\frac{1}{n(n+2)} < \frac{2}{(n+1)(n+2)}$ because $n + 1 < 2n$.
+
+**Use $\frac{n+1}{n}Y_{(n)}$**: unbiased and with MSE of order $1/n^2$ instead of $1/n$ (it is the UMVUE).
+
+---
 
 ### **Exercise 5.3 — MSE and admissibility**
 For a sample from $N(\mu, \sigma^2)$ consider the estimators $cS^2$ of $\sigma^2$.
 
 **a)** Find $\operatorname{MSE}(cS^2)$ and the value of $c$ that minimizes it.
 
+$E[cS^2] = c\sigma^2$, $\operatorname{Var}(cS^2) = \frac{2c^2\sigma^4}{n - 1}$:
+
+$$
+\operatorname{MSE}(cS^2) = \sigma^4\left[\frac{2c^2}{n - 1} + (c - 1)^2\right].
+$$
+
+Derivative in $c$: $\frac{4c}{n-1} + 2(c - 1) = 0 \Rightarrow c = \dfrac{n - 1}{n + 1}$.
+
 **b)** Compare the MSE of $S^2$ and of the MLE $\hat\sigma^2 = \frac{n-1}{n}S^2$.
 
+$$
+\operatorname{MSE}(S^2) = \frac{2\sigma^4}{n - 1},\qquad
+\operatorname{MSE}(\hat\sigma^2) = \sigma^4\left[\frac{2(n-1)}{n^2} + \frac{1}{n^2}\right] = \frac{(2n - 1)\sigma^4}{n^2}.
+$$
+
+$\frac{2n - 1}{n^2} < \frac{2}{n - 1} \iff (2n - 1)(n - 1) < 2n^2 \iff -3n + 1 < 0$, true for all $n \ge 1$: the biased MLE has **smaller** MSE than $S^2$.
+
 **c)** Under squared error loss, is $S^2$ admissible?
+
+No. Under squared error loss the risk is the MSE, and $\hat\sigma^2$ (or $\frac{n-1}{n+1}S^2$) has smaller risk for **every** $\sigma^2$, so it dominates $S^2$: $S^2$ is inadmissible. (Unbiasedness has a price in MSE.)
+
+---
 
 ### **Exercise 5.4 — Fisher information and Cramér–Rao**
 
 **a)** For $X \sim \text{Poisson}(\lambda)$, find $I(\lambda)$, the Cramér–Rao bound for unbiased estimators of $\lambda$, and show that $\bar X$ is efficient.
 
+$\ln f = -\lambda + x\ln\lambda - \ln x!$; $\dfrac{\partial^2}{\partial\lambda^2}\ln f = -\dfrac{x}{\lambda^2}$.
+
+$$
+I(\lambda) = \frac{E[X]}{\lambda^2} = \frac{1}{\lambda},\qquad \text{CRLB} = \frac{\lambda}{n}.
+$$
+
+$\bar X$ is unbiased with $\operatorname{Var}(\bar X) = \lambda/n$: it attains the bound, so it is efficient.
+
 **b)** Same for $X \sim \text{Exp}$ with mean $\theta$.
+
+$\ln f = -\ln\theta - \dfrac{x}{\theta}$; $\dfrac{\partial^2}{\partial\theta^2}\ln f = \dfrac{1}{\theta^2} - \dfrac{2x}{\theta^3}$.
+
+$$
+I(\theta) = -\frac{1}{\theta^2} + \frac{2\theta}{\theta^3} = \frac{1}{\theta^2},\qquad \text{CRLB} = \frac{\theta^2}{n} = \operatorname{Var}(\bar X).
+$$
+
+$\bar X$ is efficient.
 
 **c)** For $X \sim \text{Bernoulli}(p)$, find the bound for unbiased estimators of $\tau(p) = p(1-p)$.
 
+$I(p) = \dfrac{1}{p(1-p)}$ and $\tau'(p) = 1 - 2p$:
+
+$$
+\operatorname{Var}(\hat\tau) \ge \frac{(1 - 2p)^2\,p(1-p)}{n}.
+$$
+
 **d)** Why does the Cramér–Rao bound not apply to $U(0, \theta)$?
+
+The support $(0, \theta)$ depends on $\theta$, so differentiation under the integral sign fails (a regularity condition). Indeed $\frac{n+1}{n}Y_{(n)}$ has variance $\frac{\theta^2}{n(n+2)}$, smaller than any bound of order $1/n$ for large $n$.
+
+---
 
 ### **Exercise 5.5 — Maximum likelihood**
 
